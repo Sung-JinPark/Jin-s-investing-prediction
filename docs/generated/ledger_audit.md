@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-11-28T17:14:05+00:00`
+- Generated: `2026-11-28T22:58:17+00:00`
 - Latest completed NYSE day: `2026-11-27`
 - Result: accumulating 89 · frozen 2 · stalled 4 · inactive 12 · violation 0 · planned 10
 
@@ -71,7 +71,7 @@
 | `timeseries_v8_development_experiments` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_shadow_forecasts` | weekly | 1 | 2026-11-24 | **accumulating** | — |
 | `timeseries_v15_issuance_forecasts` | weekly | 1 | 2026-11-16 | **stalled** | — |
-| `timeseries_v15_shadow_resolutions` | weekly | 1 | 2026-11-25 | **accumulating** | — |
+| `timeseries_v15_shadow_resolutions` | weekly | 1 | 2026-11-28 | **accumulating** | — |
 | `timeseries_v15_attempts` | event | 1 | 2026-11-23 | **accumulating** | — |
 | `timeseries_v15_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_v15_prereg` | event | 9 | 2026-11-06 | **accumulating** | — |
@@ -109,8 +109,8 @@
 | `timeseries_v14_ladder_results` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_v15_vol_arming` | event | 1 | 2026-11-11 | **accumulating** | — |
-| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-11-26 | **accumulating** | writer settles within 24h of the close; expects 2026-11-25 |
-| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-11-25 | **accumulating** | writer settles within 24h of the close; expects 2026-11-25 |
+| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-11-28 | **accumulating** | writer settles within 24h of the close; expects 2026-11-27 |
+| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-11-27 | **accumulating** | writer settles within 24h of the close; expects 2026-11-27 |
 | `timeseries_v15_vol_constants` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_prereg` | event | 1 | — | **accumulating** | — |
 | `mts_research_events` | event | 0 | — | **planned** | — |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T17:14:05+00:00",
+  "generated_at": "2026-11-28T22:58:17+00:00",
   "market_cutoff": "2026-11-27",
   "summary": {
     "accumulating": 89,
@@ -2586,7 +2586,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-11-25",
+      "latest_date": "2026-11-28",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -2602,6 +2602,10 @@
         {
           "date": "2026-11-25",
           "count": 2
+        },
+        {
+          "date": "2026-11-28",
+          "count": 3
         }
       ]
     },
@@ -3509,8 +3513,8 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-11-26",
-      "expected_date": "2026-11-25",
+      "latest_date": "2026-11-28",
+      "expected_date": "2026-11-27",
       "settle_hours": 24,
       "missing_trading_days": [],
       "immutable_changes": [],
@@ -3537,6 +3541,10 @@
         {
           "date": "2026-11-26",
           "count": 5
+        },
+        {
+          "date": "2026-11-28",
+          "count": 6
         }
       ]
     },
@@ -3549,8 +3557,8 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-11-25",
-      "expected_date": "2026-11-25",
+      "latest_date": "2026-11-27",
+      "expected_date": "2026-11-27",
       "settle_hours": 24,
       "missing_trading_days": [],
       "immutable_changes": [],
@@ -3577,6 +3585,10 @@
         {
           "date": "2026-11-25",
           "count": 5
+        },
+        {
+          "date": "2026-11-27",
+          "count": 6
         }
       ]
     },
