@@ -1,4 +1,5 @@
 """시계열 예측 뷰 재설계 (docs/design/timeseries_view_redesign_260903.md) 마크업 계약."""
+import json
 import re
 import shutil
 import subprocess
@@ -281,7 +282,9 @@ def test_phase2_projection_shape_and_honesty(tmp_path) -> None:
         assert sum(bins["counts"]) == bins["n"]
     gfc = [r for r in sealed["regimes"] if r["key"] == "great_financial_crisis_2008"][0]
     assert gfc["origins"] == 0 and gfc["coverage_p10_p90"] is None, "원점 0개는 0%가 아니라 None"
-    assert sealed["forward"]["matured_origins"] == 0
+    latest = json.loads((Path(config.ROOT) / "data/timeseries_v8/multivariate_v8_latest.json").read_text(encoding="utf-8"))
+    expected = int(((latest.get("operational") or {}).get("monitoring") or {}).get("matured_shadow_origins") or 0)
+    assert sealed["forward"]["matured_origins"] == expected
 
 
 def test_compacted_bundle_rejects_trailing_line_comments() -> None:

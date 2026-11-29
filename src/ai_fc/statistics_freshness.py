@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import calendar
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +26,7 @@ STATUS_LABELS = {
 # Exact newest-publication checks are the collector's native full-source fetch.
 PERIOD_MAX_AGE_DAYS = {"daily": 10, "weekly": 21, "monthly": 75, "quarterly": 180, "annual": 400}
 SERIES_MAX_AGE_DAYS = {
-    "M2SL": 45, "UNRATE": 45, "GS10": 35, "HQMCB10YR": 45,
+    "UNRATE": 45, "GS10": 35, "HQMCB10YR": 45,
     "GDP": 135, "Y034RC1Q027SBEA": 135, "Y001RC1Q027SBEA": 135,
     # This explicitly selected Financial Accounts DSR series is published later
     # than TDSP. They cannot be substituted merely to obtain a newer date.
@@ -63,6 +64,25 @@ def _period_end(observed: date, frequency: str) -> date:
     if frequency in {"quarterly", "monthly"}:
         return date(observed.year, month, calendar.monthrange(observed.year, month)[1])
     return observed
+
+
+def _m2_next_release_deadline(observed: date) -> datetime:
+    """Next H.6 release: fourth Tuesday two months after the observation month.
+
+    H.6 publishes the previous month's M2 at 13:00 ET. Allow two distribution
+    hours, shift federal holidays to the next Board business day, and still
+    require a fresh, matching raw receipt independently of this calendar.
+    Source: https://www.federalreserve.gov/releases/h6/
+    """
+    from .forecast_source_freshness import board_business_day
+
+    month_index = observed.year * 12 + observed.month - 1 + 2
+    year, month = divmod(month_index, 12)
+    first = date(year, month + 1, 1)
+    fourth_tuesday = first + timedelta(days=(1 - first.weekday()) % 7 + 21)
+    while not board_business_day(fourth_tuesday):
+        fourth_tuesday += timedelta(days=1)
+    return datetime.combine(fourth_tuesday, time(15), ZoneInfo("America/New_York")).astimezone(timezone.utc)
 
 
 def load_source_checks(root: Path, payload: dict[str, Any]) -> dict[str, str]:
@@ -117,7 +137,7 @@ def _source_health(source: dict[str, Any], *, now: datetime,
     observed = _date(source.get("latest_observation"))
     checked = _timestamp(successful_check if require_receipt else successful_check or source.get("available_at"))
     frequency = _frequency(source)
-    age_limit = SERIES_MAX_AGE_DAYS.get(sid, PERIOD_MAX_AGE_DAYS.get(frequency))
+    age_limit = None if sid == "M2SL" else SERIES_MAX_AGE_DAYS.get(sid, PERIOD_MAX_AGE_DAYS.get(frequency))
     age = (now.date() - _period_end(observed, frequency)).days if observed else None
     if source.get("refresh_status") == "verified_cache_waiting_source":
         status = "source_waiting"
@@ -125,7 +145,9 @@ def _source_health(source: dict[str, Any], *, now: datetime,
         status = "unverified"
     elif (now - checked).total_seconds() > CHECK_MAX_HOURS * 3600:
         status = "check_overdue"
-    elif age_limit is not None and age is not None and age > age_limit:
+    elif sid == "M2SL" and now >= _m2_next_release_deadline(observed):
+        status = "observation_overdue"
+    elif sid != "M2SL" and age_limit is not None and age is not None and age > age_limit:
         status = "observation_overdue"
     else:
         status = "current"
@@ -133,7 +155,9 @@ def _source_health(source: dict[str, Any], *, now: datetime,
             "latest_observation": source.get("latest_observation"),
             "last_successful_check": checked.isoformat(timespec="seconds") if checked else None,
             "status": status, "period_age_days": age, "max_period_age_days": age_limit,
-            "source_url": source.get("source_url")}
+            "source_url": source.get("source_url"),
+            **({"next_release_deadline": _m2_next_release_deadline(observed).isoformat()}
+               if sid == "M2SL" and observed is not None else {})}
 
 
 def build_indicator_freshness(

@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install statistics pipeline
-        run: pip install -e "." pytest
+        run: pip install -e ".[pit,timeseries]" "exchange-calendars>=4.6,<5" pytest
       - name: Check academic IPO sources for current-era batch updates
         run: python -m ai_fc ipo-reference-batch
       - name: Refresh monthly IPO counts (Ritter confirmed + Nasdaq provisional)

@@ -172,10 +172,10 @@ def cmd_timeseries_bootstrap() -> None:
 @app.command("timeseries-refresh")
 def cmd_timeseries_refresh() -> None:
     """ALFRED 신규 원문과 수정 빈티지를 append한다."""
-    from .timeseries.pipeline import refresh_timeseries
+    from .alfred_refresh import refresh_alfred_operational
 
     result = _timeseries_exit(
-        refresh_timeseries, config.ROOT, api_key=os.environ.get("FRED_API_KEY", ""),
+        refresh_alfred_operational, config.ROOT, api_key=os.environ.get("FRED_API_KEY", ""),
     )
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
 
@@ -397,13 +397,24 @@ def cmd_timeseries_v2_refresh() -> None:
     """공식 시장 아카이브의 신규 관측·수정치를 V2에 append한다.
 
     FRED 계열은 약관 준수 경로(공식 API, DECISIONS 12-6)로만 수집한다 —
-    봉인된 수집기의 fredgraph 스크랩은 451로 거부되고, 같은 계열이
+    봉인된 수집기의 fredgraph 경로는 호출하지 않고, 같은 계열이
     official_api_transport를 통해 키 없는 영수증과 함께 append된다.
     """
     from .timeseries_v2.official_api_transport import refresh_timeseries_v2_official
 
     result = _timeseries_exit(refresh_timeseries_v2_official, config.ROOT)
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+@app.command("timeseries-v2-source-health")
+def cmd_timeseries_v2_source_health() -> None:
+    """원천 영수증과 관측 연결만 검증한다. 모델 생성·공식 예측 쓰기 없음."""
+    from .timeseries_v2.market_archive import verify_market_lineage
+
+    result = _timeseries_exit(verify_market_lineage, config.ROOT)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    if result.get("ok") is not True:
+        raise typer.Exit(code=1)
 
 
 @app.command("timeseries-v2-prepare")

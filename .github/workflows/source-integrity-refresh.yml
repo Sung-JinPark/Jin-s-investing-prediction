@@ -1,0 +1,79 @@
+name: source-integrity-refresh
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: investing-data-writer
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Install existing declared source dependencies
+        run: pip install -e ".[pit,timeseries]" "numpy==2.5.4" "scipy==1.18.1" "pandas==2.3.3" "exchange-calendars>=4.6,<5" pytest
+      - name: Test source recovery and immutable capture rules
+        run: pytest src/tests/test_source_error_recovery.py src/tests/test_timeseries_v2_official_api.py -q
+      - name: Capture native vintages without fitting or forecasts
+        run: |
+          mkdir -p .tmp
+          python -m ai_fc timeseries-refresh | tee .tmp/alfred-source-report.json
+      - name: Capture registered market sources without fitting or forecasts
+        run: python -m ai_fc timeseries-v2-refresh | tee .tmp/market-source-report.json
+      - name: Verify raw lineage and unresolved acquisition failures
+        run: |
+          python -m ai_fc timeseries-v2-source-health
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          native = json.loads(Path('.tmp/alfred-source-report.json').read_text())
+          market = json.loads(Path('.tmp/market-source-report.json').read_text())
+          assert not native['failures'], native['failures']
+          assert market['market']['ok'] and market['fred_official_api']['ok']
+          PY
+      - name: Commit only verified source evidence
+        id: commit
+        run: |
+          echo "committed=false" >> "$GITHUB_OUTPUT"
+          python -m ai_fc inventory
+          git add data/timeseries data/timeseries_v2 docs/generated/inventory.generated.md
+          unexpected="$(git diff --cached --name-only | grep -Ev '^(data/timeseries/(raw/.*|facts/.*|ledgers/(raw_receipts|observations|observation_chunks)\.jsonl)|data/timeseries_v2/(raw/.*|parquet/.*|ledgers/market_(raw_receipts|observations)\.jsonl)|docs/generated/inventory.generated.md)$' || true)"
+          test -z "$unexpected" || { echo "unexpected source paths: $unexpected"; exit 1; }
+          test -z "$(git diff --cached --name-only --diff-filter=D)"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: verified source-only recovery checkpoint"
+            git push origin HEAD:main
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish existing read models after source verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Preserve source verification evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-integrity-evidence
+          path: .tmp/*-source-report.json
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: warn
