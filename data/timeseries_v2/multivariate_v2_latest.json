@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-20",
-  "content_hash": "00fde6ee15bf42e63e0b57e1abdcaf4558668ea480200acaa214f85b2093e73b",
+  "content_hash": "f7c903ee441708faffb8d3df727387f3f9340babcb96c335154b84df0343d348",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 26.926388888888887,
+          "age_hours": 47.46222222222222,
           "available_at": "2026-11-28T13:39:53.677749+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-11-27",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 26.926388888888887,
+          "age_hours": 47.46222222222222,
           "available_at": "2026-11-28T02:54:49+00:00",
           "group": "VIX",
           "observation_time": "2026-11-27",
@@ -37,23 +37,23 @@
           "status": "fresh"
         },
         {
-          "age_hours": 30.548055555555557,
+          "age_hours": 51.083888888888886,
           "available_at": "2026-11-27T20:22:41+00:00",
           "group": "DGS2",
           "observation_time": "2026-11-27",
           "selected_series": "DGS2",
-          "status": "fresh"
+          "status": "stale"
         },
         {
-          "age_hours": 30.548055555555557,
+          "age_hours": 51.083888888888886,
           "available_at": "2026-11-27T20:22:41+00:00",
           "group": "DGS10",
           "observation_time": "2026-11-27",
           "selected_series": "DGS10",
-          "status": "fresh"
+          "status": "stale"
         },
         {
-          "age_hours": 194.92638888888888,
+          "age_hours": 215.4622222222222,
           "available_at": "2026-11-23T22:17:03.466197+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-11-20",
@@ -64,6 +64,8 @@
       "maximum_age_hours": 48.0,
       "ok": false,
       "stale_groups": [
+        "DGS2",
+        "DGS10",
         "DTWEXBGS_or_DTWEXB"
       ]
     },
@@ -83,10 +85,12 @@
       "최근 26개 원점 CRPS가 기준선보다 5% 이상 악화",
       "최근 21일 p10-p90 적중률이 계약 범위를 이탈",
       "최근 63일 p10-p90 적중률이 계약 범위를 이탈",
+      "필수 시장 입력 48시간 SLA 초과: DGS2",
+      "필수 시장 입력 48시간 SLA 초과: DGS10",
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-11-29T02:55:34+00:00",
+  "knowledge_cutoff": "2026-11-29T23:27:43+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
