@@ -5,7 +5,7 @@
   "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
   "source_field": "CLOSE",
   "observed_date": "2026-11-27",
-  "generated_at": "2026-11-28T22:56:10+00:00",
+  "generated_at": "2026-11-29T23:19:55+00:00",
   "level": 23.81,
   "band": "watch",
   "band_label": "경계",
@@ -588,5 +588,5 @@
     "distance": 1.19,
     "breached": false
   },
-  "stale_days": 2
+  "stale_days": 3
 }
