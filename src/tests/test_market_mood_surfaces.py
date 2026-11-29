@@ -63,6 +63,7 @@ def test_a_changed_same_day_reading_is_an_append_only_correction(tmp_path: Path)
         "observed_date": "2026-09-15", "fetched_at": "2026-09-15T00:00:00+00:00", "value": 31,
     }
     assert fg.projection(tmp_path)["value"] == 44
+    assert fg._daily_tail(tmp_path, "2026-09-13", ["2026-09-14"]) == [("2026-09-14", 44.0)]
 
 
 def test_a_same_value_retry_is_not_a_new_revision(tmp_path: Path) -> None:
@@ -255,8 +256,19 @@ def test_the_real_ledger_carries_a_year_of_history_with_provenance() -> None:
     seeded = [row for row in history if row.get("seeded")]
     assert seeded and all(row.get("source_id") == "cnn_graphdata" for row in seeded)
     assert all(0 <= row["value"] <= 100 for row in history)
-    dates = [row["observed_date"] for row in history]
+    # The durable ledger includes explicit source corrections. Uniqueness is a
+    # read-model invariant, not a reason to delete superseded original rows.
+    dates = [row["observed_date"] for row in fg._latest_by_date(history)]
     assert dates == sorted(dates) and len(dates) == len(set(dates))
+    seen = {}
+    for row in history:
+        day = row["observed_date"]
+        if day in seen:
+            previous = seen[day]
+            assert row["supersedes"] == {"observed_date": day,
+                                         "fetched_at": previous.get("fetched_at"),
+                                         "value": previous["value"]}
+        seen[day] = row
 
 
 # ── 구성요소 실험실 (통계 탭) ─────────────────────────────────────

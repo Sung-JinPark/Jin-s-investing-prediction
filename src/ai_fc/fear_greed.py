@@ -350,7 +350,7 @@ def _daily_tail(root: Path, after: str, sessions: list[str]) -> list[tuple[str, 
     if not sessions or not after:
         return []
     out: dict[str, float] = {}
-    for row in load_history(root):
+    for row in _latest_by_date(load_history(root)):
         if row.get("seeded"):
             continue
         observed = str(row.get("observed_date") or "")
