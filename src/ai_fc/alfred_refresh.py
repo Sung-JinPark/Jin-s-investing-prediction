@@ -30,6 +30,8 @@ def recover_inventory(root: Path, *, series_id: str, api_key: str,
                                      payload=payload, retrieved_at=captured, request_url=spec.url)
         receipts.append(receipt)
         body = json.loads(payload)
+        if not isinstance(body, dict):
+            raise ValueError("ALFRED wide inventory response must be an object")
         page, count = body.get("vintage_dates"), body.get("count")
         if (status != 200 or not isinstance(page, list) or type(count) is not int
                 or count < offset + len(page) or (not page and count != offset)

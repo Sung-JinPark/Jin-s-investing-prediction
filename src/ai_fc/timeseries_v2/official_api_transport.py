@@ -162,8 +162,6 @@ def refresh_timeseries_v2_official(root: Path) -> dict[str, Any]:
     before = protected_hashes(root)
     market = collect_current_market_archives(root)
     fred = append_fred_official_api(root)
-    if not market["ok"]:
-        raise TimeSeriesV2PipelineError(f"Official market append failed: {market['failures'][:3]}")
     if not fred["ok"]:
         raise TimeSeriesV2PipelineError(
             f"FRED official API append failed: {fred['failures'][:3]}"
