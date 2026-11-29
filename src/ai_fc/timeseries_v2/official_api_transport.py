@@ -24,6 +24,7 @@ from typing import Any
 import xml.etree.ElementTree as ET
 
 from ..fred_api import FredApiError, observations_csv, observations_public_url
+from ..ebp_csv import parse_ebp_csv
 from ..scenario_v5.contracts import compare_protected_hashes, protected_hashes
 from .market_archive import (
     _append_observations,
@@ -103,17 +104,15 @@ def collect_current_market_archives(root: Path, *, retrieved_at: str | None = No
                                    fetcher=None) -> dict[str, Any]:
     """Raw-first adapter; sealed collector bytes and model hashes stay intact.
 
-    EBP's two official date formats are already validated by the audited sidecar
-    parser. Canonical rows use the existing append writer, with actual capture
+    EBP's two official date formats match the audited parser in a pure adapter.
+    Canonical rows use the existing append writer, with actual capture
     availability, and do not promote EBP into any selected model.
     """
-    from ..mts_research.fed_ebp_sidecar import parse_ebp_csv_any
-
     fetcher = fetcher or _fetch
     retrieved = retrieved_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
     report = {"retrieved_at": retrieved, "series": {}, "failures": [],
               "replaced_routes": list(FRED_API_SERIES),
-              "ebp_parser": "fed_ebp_sidecar_iso_mdy_v1"}
+              "ebp_parser": "fed_ebp_iso_mdy_v1"}
     for key in ("VIX", "TREASURY", "FED_EBP"):
         spec = MARKET_ARCHIVE_SPECS[key]
         try:
@@ -132,8 +131,7 @@ def collect_current_market_archives(root: Path, *, retrieved_at: str | None = No
                     groups = [("DGS2", [(d, a) for d, a, _ in rows], "percentage_point"),
                               ("DGS10", [(d, b) for d, _, b in rows], "percentage_point")]
                 elif key == "FED_EBP":
-                    groups = [(key, [(r.observation_time, r.ebp)
-                                     for r in parse_ebp_csv_any(raw.decode("utf-8-sig"))], "percentage_point")]
+                    groups = [(key, parse_ebp_csv(raw), "percentage_point")]
                 else:
                     groups = [(key, parse_cboe_vix_csv(raw), "index")]
                 for sid, values, unit in groups:
@@ -156,8 +154,8 @@ def refresh_timeseries_v2_official(root: Path) -> dict[str, Any]:
     """Terms-compliant forward refresh: sealed collector minus the scrape, plus the API.
 
     Mirrors the sealed ``refresh_timeseries_v2`` guard sequence (protected
-    hashes, lineage, parquet) while injecting the refusal fetcher and the
-    official-API append.  The sealed module is imported, never modified.
+    hashes, lineage, parquet) while collecting registered routes and the
+    official-API append. The sealed module is imported, never modified.
     """
     before = protected_hashes(root)
     market = collect_current_market_archives(root)

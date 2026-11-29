@@ -16,6 +16,28 @@ from ai_fc.timeseries_v2 import official_api_transport as T
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.parametrize("payload", [
+    b"date,ebp\n2026-10-01,-0.25\n", b"date,ebp\n10/1/2026,-0.25\n",
+    b"date,ebp,gz_spread,est_prob\n2026-10-01,-0.25,0.3,0.1\n",
+])
+def test_pure_ebp_parser_matches_audited_reference_without_research_import(payload):
+    from ai_fc.ebp_csv import parse_ebp_csv
+    from ai_fc.mts_research.fed_ebp_sidecar import parse_ebp_csv_any
+    assert parse_ebp_csv(payload) == [(r.observation_time, r.ebp)
+                                     for r in parse_ebp_csv_any(payload.decode())]
+
+
+@pytest.mark.parametrize("payload", [
+    b"date,value\n2026-10-01,0.1\n", b"date,ebp\n10-01-2026,0.1\n",
+    b"date,ebp\n2026-10-01,0.1\n10/1/2026,0.2\n",
+    b"date,ebp,gz_spread\n2026-10-01,0.1,nan\n",
+])
+def test_pure_ebp_parser_rejects_incomplete_ambiguous_or_nonfinite_rows(payload):
+    from ai_fc.ebp_csv import parse_ebp_csv
+    with pytest.raises(ValueError):
+        parse_ebp_csv(payload)
+
+
 @pytest.mark.parametrize("dates", [[], ["2026-11-01", "2026-11-24"]])
 def test_wide_inventory_proves_empty_or_collects_only_requested_vintages(tmp_path, monkeypatch, dates):
     originals = []
