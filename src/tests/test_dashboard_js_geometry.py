@@ -1091,6 +1091,20 @@ console.log(JSON.stringify({results:checks.map(item=>buildOriginalDailyFlowModel
     assert 'class="sr-only" role="status" aria-live="polite" data-daily-flow-readout' in source
 
 
+def test_original_daily_event_labels_add_lanes_instead_of_overlapping() -> None:
+    source = _dashboard_source()
+    renderer = re.search(r"function drawOriginalDailyFlow\([\s\S]+?\n}\n", source)
+    layout = re.search(r"function flowEventLayout\([\s\S]+?\n}\n", source)
+    assert renderer and layout
+    assert "Math.max(1,events.length)" in renderer.group(0)
+    result = _run_js_file(layout.group(0) + r"""
+const events=Array.from({length:9},(_,i)=>[i,'1/27 실적']),X=index=>500+index;
+const rows=flowEventLayout(events,8,X,58,1050,events.length);
+console.log(JSON.stringify({lanes:rows.map(row=>row.lane)}));
+""")
+    assert result["lanes"] == list(range(9))
+
+
 def test_original_daily_details_remain_available_on_touch_and_keyboard() -> None:
     source = _dashboard_source()
     renderer = re.search(r"function drawOriginalDailyFlow\([\s\S]+?\n}\n", source)
