@@ -4041,9 +4041,12 @@ function drawOriginalWeeklyFlow(host,sc,showSamples=false,scenarioKey='S1',horiz
   drawOriginalDailyFlow(host,sc,model,showSamples);
 }
 function drawOriginalDailyFlow(host,sc,model,showSamples=false){
-  const NS='http://www.w3.org/2000/svg',W=1160,H=600,ML=58,MR=110,MT=116,MB=78,PW=W-ML-MR,PH=H-MT-MB;
+  const NS='http://www.w3.org/2000/svg',W=1160,ML=58,MR=110,MB=78,PW=W-ML-MR,PH=406;
   const {dates,values,conditionalBands,actual,events,riskValues,riskLevels,calendarEnd,scenario:key}=model,n=dates.length;
   const dateX=day=>ML+PW*(trackDay(day)-model.startDay)/Math.max(1,model.endDay-model.startDay),X=index=>dateX(dates[index]);
+  // 일정 라벨이 몰리면 줄을 늘리고 그만큼 그림을 아래로 내린다 — 라벨끼리 겹치지 않게.
+  const eventLabels=flowEventLayout(events.map(event=>[event.index,event.short_label]),n-1,X,ML,ML+PW,Math.max(1,events.length));
+  const MT=116+Math.max(0,...eventLabels.map(row=>row.lane-5))*17,H=MT+PH+MB;
   const samples=showSamples?(sc.path_realism?.[key]?.sample_paths||[]).map((row,index)=>({index,points:(sc.week_dates||[]).map((day,i)=>[day,row.values?.[i]]).filter(point=>point[0]<=calendarEnd&&Number.isFinite(point[1]))})):[];
   const chartValues=[Number(sc.ath),Number(sc.corr10),...values,...conditionalBands.p10,...conditionalBands.p90,...actual.map(point=>Number(point[1])),...samples.flatMap(row=>row.points.map(point=>point[1]))].filter(Number.isFinite);
   const step=500,pad=Math.max(step,(Math.max(...chartValues)-Math.min(...chartValues))*.05),Y0=Math.floor((Math.min(...chartValues)-pad)/step)*step,Y1=Math.ceil((Math.max(...chartValues)+pad)/step)*step;
@@ -4057,7 +4060,7 @@ function drawOriginalDailyFlow(host,sc,model,showSamples=false){
   const gridStep=Math.max(step,Math.ceil((Y1-Y0)/6/step)*step);
   for(let value=Math.ceil(Y0/gridStep)*gridStep;value<=Y1;value+=gridStep){svg.appendChild(mk('line',{x1:ML,x2:ML+PW,y1:Y(value),y2:Y(value),stroke:'rgba(17,17,15,.09)'}));svg.appendChild(tx(ML-8,Y(value)+4,num(value),{'text-anchor':'end'}));}
   for(const [value,color] of [[sc.ath,'rgba(17,17,15,.28)'],[sc.corr10,'rgba(201,0,45,.35)']])svg.appendChild(mk('line',{x1:ML,x2:ML+PW,y1:Y(value),y2:Y(value),stroke:color,'stroke-dasharray':'5 4'}));
-  flowEventLayout(events.map(event=>[event.index,event.short_label]),n-1,X,ML,ML+PW,6).forEach(({label,eventX,labelX,lane})=>{
+  eventLabels.forEach(({label,eventX,labelX,lane})=>{
     const y=20+lane*17;svg.appendChild(mk('line',{x1:eventX,x2:eventX,y1:y+8,y2:MT+PH,stroke:'rgba(17,17,15,.13)','stroke-dasharray':'2 4','data-daily-event':'true'}));
     svg.appendChild(tx(labelX,y,label,{'text-anchor':'middle','font-size':10,'font-weight':650}));
   });
