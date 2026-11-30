@@ -1046,6 +1046,24 @@ console.log(JSON.stringify({status:m.status,end:m.calendarEnd,last:m.dates.at(-1
         assert fixture["dates"][event["index"]] == event["mapped_date"]
 
 
+def test_original_daily_flow_lists_only_core_events() -> None:
+    fixture = _original_daily_fixture("2026-11-27", "2027-05-27")
+    program = _original_daily_flow_helpers() + "const daily=" + json.dumps(fixture) + r""";
+const sc={asof:daily.asof,anchor:daily.anchor,corr10:90,snapshot_id:daily.source_snapshot_id};
+const kinds=['fomc','cpi','pce','nfp','ppi','jolts','pmi','services_pmi','hmi','consumer_confidence','gdp','other'];
+const events=kinds.map(kind=>({date:'2026-12-09',kind,title:kind}));
+for(const ticker of ['NVDA','MSFT','GOOGL','META','AAPL','AMZN','MU','TSM','ASML','005930'])
+  events.push({date:'2027-02-24',kind:'earnings',ticker,title:ticker});
+const m=buildOriginalDailyFlowModel(sc,daily,null,'S1','six_months',events);
+console.log(JSON.stringify({events:m.events}));
+"""
+    events = _run_js_file(program)["events"]
+    assert sorted(e["short_label"] for e in events if e["date"] == "2026-12-09") == [
+        "12/9 CPI", "12/9 FOMC", "12/9 PCE", "12/9 고용"]
+    earnings = " · ".join(e["full_label"] for e in events if e["date"] == "2027-02-24")
+    assert sorted(earnings.split(" · ")) == ["AAPL", "AMZN", "GOOGL", "META", "MSFT", "NVDA"]
+
+
 def test_original_daily_model_fails_closed_for_mixed_snapshots_units_and_bad_grid() -> None:
     fixture = _original_daily_fixture()
     program = _original_daily_flow_helpers() + "const daily=" + json.dumps(fixture) + r""";

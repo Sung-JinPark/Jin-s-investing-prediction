@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from ai_fc.mts_research import fed_ebp_sidecar
 from ai_fc.mts_research.artifacts import MtsArtifactError, read_chain
 from ai_fc.mts_research.fed_ebp_sidecar import (
     LEDGER_RELATIVE,
@@ -94,6 +95,17 @@ def real_rows() -> list[dict]:
     return replay_receipts(ROOT, retrieved_until=ORACLE_CUTOFF)
 
 
+@pytest.fixture
+def oracle_v2_archive(tmp_path, monkeypatch):
+    """V2 아카이브 대조도 오라클 시점으로 묶는다 — 이후 갱신이 기대값을 바꾸지 않게."""
+    cutoff = datetime.fromisoformat(ORACLE_CUTOFF)
+    lines = [line for line in (ROOT / V2_FACTS_RELATIVE).read_text(encoding="utf-8").splitlines()
+             if "FED_EBP" in line and datetime.fromisoformat(json.loads(line)["available_at"]) <= cutoff]
+    path = tmp_path / "market_observations.jsonl"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    monkeypatch.setattr(fed_ebp_sidecar, "V2_FACTS_RELATIVE", path)
+
+
 def _first_receipt_at(digest: str) -> str:
     rows = [json.loads(line) for line in (ROOT / RECEIPTS_RELATIVE).read_text(encoding="utf-8").splitlines()
             if line.strip()]
@@ -138,7 +150,7 @@ def test_real_available_at_is_first_receipt_retrieved_at(real_rows):
     assert before_iso["1973-01-01"]["ebp"] == -0.046854494
 
 
-def test_real_vintage1_bit_identical_to_v2_archive(real_rows):
+def test_real_vintage1_bit_identical_to_v2_archive(real_rows, oracle_v2_archive):
     report = compare_with_v2(ROOT, real_rows)
     assert report["comparable"] is True
     assert report["compared_through_vintage_seq"] == 1
@@ -166,7 +178,7 @@ def test_committed_ledger_matches_replay(real_rows):
         assert body == row
 
 
-def test_real_dry_run_reports_sealed_parser_failure_without_writing():
+def test_real_dry_run_reports_sealed_parser_failure_without_writing(oracle_v2_archive):
     before = (ROOT / LEDGER_RELATIVE).read_bytes() if (ROOT / LEDGER_RELATIVE).is_file() else None
     code, payload = run_cli(ROOT, _args(now=ORACLE_CUTOFF))
     after = (ROOT / LEDGER_RELATIVE).read_bytes() if (ROOT / LEDGER_RELATIVE).is_file() else None
