@@ -1,8 +1,8 @@
 # Ledger accumulation audit
 
-- Generated: `2026-11-29T23:22:40+00:00`
+- Generated: `2026-11-30T00:40:11+00:00`
 - Latest completed NYSE day: `2026-11-27`
-- Result: accumulating 89 · frozen 2 · stalled 4 · inactive 12 · violation 0 · planned 10
+- Result: accumulating 88 · frozen 2 · stalled 5 · inactive 12 · violation 0 · planned 10
 
 | Ledger | Cadence | Files / rows | Latest | Status | Finding |
 |---|---:|---:|---:|---:|---|
@@ -60,12 +60,12 @@
 | `raw_receipts` | event | 0 | — | **planned** | — |
 | `quarantine` | event | 0 | — | **planned** | — |
 | `bitemporal_facts` | event | 0 | — | **planned** | — |
-| `forecast_timestamp_proof` | weekly | 1 | 2026-11-29 | **accumulating** | — |
+| `forecast_timestamp_proof` | weekly | 1 | 2026-11-30 | **accumulating** | — |
 | `research_pack` | monthly | 5 | — | **accumulating** | — |
 | `scenario_v5_2_distinctness_shadow` | trading_daily | 1 | — | **accumulating** | — |
 | `scenario_v5_2_sensitivity_grid` | event | 1 | — | **accumulating** | — |
 | `timeseries_v8_sealed_evaluations` | event | 1 | — | **accumulating** | — |
-| `timeseries_v8_shadow_forecasts` | weekly | 1 | 2026-11-19 | **accumulating** | — |
+| `timeseries_v8_shadow_forecasts` | weekly | 1 | 2026-11-19 | **stalled** | — |
 | `timeseries_v8_shadow_resolutions` | weekly | 1 | 2026-11-20 | **accumulating** | — |
 | `timeseries_v8_holdout_scorings` | event | 1 | — | **accumulating** | — |
 | `timeseries_v8_development_experiments` | event | 1 | — | **accumulating** | — |

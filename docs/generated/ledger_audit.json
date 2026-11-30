@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T23:22:40+00:00",
+  "generated_at": "2026-11-30T00:40:11+00:00",
   "market_cutoff": "2026-11-27",
   "summary": {
-    "accumulating": 89,
-    "stalled": 4,
+    "accumulating": 88,
+    "stalled": 5,
     "inactive": 12,
     "violation": 0,
     "planned": 10,
@@ -275,10 +275,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 57
-        },
-        {
           "date": "2026-11-02",
           "count": 58
         },
@@ -544,10 +540,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 10
-        },
-        {
           "date": "2026-11-03",
           "count": 11
         },
@@ -640,10 +632,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 10
-        },
-        {
           "date": "2026-11-03",
           "count": 11
         },
@@ -731,10 +719,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-10-30",
-          "count": 10
-        },
         {
           "date": "2026-11-03",
           "count": 11
@@ -1193,10 +1177,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 54
-        },
-        {
           "date": "2026-11-02",
           "count": 55
         },
@@ -1333,10 +1313,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 14
-        },
-        {
           "date": "2026-11-06",
           "count": 15
         },
@@ -1372,10 +1348,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-10-30",
-          "count": 14
-        },
         {
           "date": "2026-11-06",
           "count": 15
@@ -1685,10 +1657,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-10-30",
-          "count": 83
-        },
         {
           "date": "2026-10-31",
           "count": 84
@@ -2045,10 +2013,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 44
-        },
-        {
           "date": "2026-10-31",
           "count": 45
         },
@@ -2260,7 +2224,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-11-29",
+      "latest_date": "2026-11-30",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -2270,7 +2234,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "count": 1
         }
       ]
@@ -2357,7 +2321,7 @@
       "kind": "jsonl",
       "cadence": "weekly",
       "criticality": "high",
-      "status": "accumulating",
+      "status": "stalled",
       "file_count": 1,
       "row_count": null,
       "latest_date": "2026-11-19",
@@ -2369,10 +2333,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-10-30",
-          "count": 11
-        },
         {
           "date": "2026-11-06",
           "count": 12
@@ -2405,10 +2365,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-10-30",
-          "count": 23
-        },
         {
           "date": "2026-11-02",
           "count": 24
@@ -2718,10 +2674,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-10-30",
-          "count": 36
-        },
-        {
           "date": "2026-11-03",
           "count": 37
         },
@@ -2961,10 +2913,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-10-30",
-          "count": 32
-        },
         {
           "date": "2026-11-02",
           "count": 33
