@@ -4017,7 +4017,7 @@ function buildOriginalDailyFlowModel(sc,daily,track=null,key='S1',horizon='six_m
   const dates=allDates.slice(0,end+1),series=values.slice(0,end+1),conditionalBands=Object.fromEntries(Object.entries(bands).map(([q,points])=>[q,points.slice(0,end+1)]));
   const actual=track?.status==='ok'?(track.actual||[]).filter(point=>point[0]<=calendarEnd):[];
   const sourceEvents=calendarEvents.length?calendarEvents:(sc.calendar_events||sc.event_calendar||[]);
-  const visibleEvents=sourceEvents.filter(event=>event.date>=sc.asof&&event.date<=calendarEnd);
+  const visibleEvents=sourceEvents.filter(event=>event.date>=sc.asof&&event.date<=calendarEnd&&isCoreFlowEvent(event));
   const events=groupFlowCalendarEvents(visibleEvents).map(event=>{
     const next=dates.findIndex(day=>day>=event.date),index=next<0?dates.length-1:next;
     const members=event.kind==='earnings'?visibleEvents.filter(row=>row.date===event.date&&row.kind==='earnings'&&earningsGroup(row)===event.earningsGroup):[event];
@@ -4875,6 +4875,11 @@ function earningsGroup(event){
   if(['MU','NVDA','AMD','INTC','AVGO','QCOM','TSM','ASML','005930','000660'].includes(ticker))return 'semiconductor';
   if(['MSFT','GOOGL','META','AAPL','AMZN'].includes(ticker))return 'bigtech';
   return 'company';
+}
+// 단일 시나리오 일간 흐름에는 FOMC·CPI·PCE·고용과 NVIDIA·빅테크 실적만 싣는다.
+function isCoreFlowEvent(event){
+  if(['fomc','cpi','pce','nfp'].includes(event.kind))return true;
+  return event.kind==='earnings'&&(String(event.ticker||'').toUpperCase()==='NVDA'||earningsGroup(event)==='bigtech');
 }
 function earningsCompanyName(event){
   const ticker=String(event.ticker||'').toUpperCase(),names={
