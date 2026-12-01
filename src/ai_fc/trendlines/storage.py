@@ -67,9 +67,48 @@ def _within(parent: Path, relative: str, base: Path | None) -> Path:
     return target
 
 
+PACK_SUFFIX = ".pack"
+
+
+def packed_path(path: Path) -> Path:
+    """Where packing.py keeps an immutable artifact that is not stored as itself."""
+    return path.with_name(path.name + PACK_SUFFIX)
+
+
+def is_file(path: Path) -> bool:
+    """Whether the artifact is stored, plain or packed."""
+    # The third look covers an artifact unpacked between the first two.
+    return path.is_file() or packed_path(path).is_file() or path.is_file()
+
+
+def read_bytes(path: Path) -> bytes:
+    """The artifact's original bytes, plain or packed; the plain file wins if both exist."""
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        from . import packing
+        try:
+            return packing.load(path)
+        except FileNotFoundError:
+            return path.read_bytes()
+
+
+def glob(directory: Path, pattern: str) -> list[Path]:
+    """Sorted artifact paths matching a pattern, each once however it is stored."""
+    found = set(directory.glob(pattern))
+    found.update(item.with_name(item.name[:-len(PACK_SUFFIX)]) for item in directory.glob(pattern + PACK_SUFFIX))
+    return sorted(found)
+
+
 def read_json(path: Path) -> dict[str, Any]:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            text = path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            text = read_bytes(path).decode("utf-8")
+        value = json.loads(text)
+    except TrendlinesStorageError:
+        raise
     except (OSError, ValueError) as exc:
         raise TrendlinesStorageError("invalid JSON artifact: " + path.name) from exc
     if not isinstance(value, dict):
@@ -79,8 +118,8 @@ def read_json(path: Path) -> dict[str, Any]:
 
 def atomic_json(path: Path, value: dict[str, Any], *, immutable: bool = False) -> None:
     body = encode(value)
-    if immutable and path.is_file():
-        if path.read_bytes() != body:
+    if immutable and is_file(path):
+        if read_bytes(path) != body:
             raise TrendlinesStorageError("immutable artifact collision: " + path.name)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,8 +129,8 @@ def atomic_json(path: Path, value: dict[str, Any], *, immutable: bool = False) -
         handle.flush()
         os.fsync(handle.fileno())
     try:
-        if immutable and path.is_file():
-            if path.read_bytes() != body:
+        if immutable and is_file(path):
+            if read_bytes(path) != body:
                 raise TrendlinesStorageError("immutable artifact collision: " + path.name)
         else:
             os.replace(temporary, path)

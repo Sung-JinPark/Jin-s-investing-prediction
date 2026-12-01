@@ -123,7 +123,7 @@ foreach ($file in (Get-ChildItem -LiteralPath $sourcePackage -Recurse -File)) {
     Copy-CodeFile $file.FullName $relative
 }
 foreach ($relative in @('tools\run_private_trendlines.py', 'tools\refresh_private_trendlines.py',
-    'tools\preview_trendlines.py', 'tools\install_private_trendlines.ps1')) {
+    'tools\preview_trendlines.py', 'tools\pack_trendline_store.py', 'tools\install_private_trendlines.ps1')) {
     $source = Join-Path $projectDirectory $relative
     Copy-CodeFile $source $relative
 }
@@ -154,6 +154,14 @@ if (Test-Path -LiteralPath $seedDirectory -PathType Container) {
         if (Test-Path -LiteralPath $target) {
             if (-not $mutable -and (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash -ne
                 (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash) {
+                throw "Existing immutable evidence differs; left unchanged: $relative"
+            }
+            continue
+        }
+        # A migrated store keeps older evidence packed; compare its original bytes.
+        if (-not $mutable -and (Test-Path -LiteralPath ($target + '.pack'))) {
+            $original = & $pythonPath (Join-Path $appDirectory 'tools\pack_trendline_store.py') logical-sha $target
+            if ($LASTEXITCODE -ne 0 -or $original -ne (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash) {
                 throw "Existing immutable evidence differs; left unchanged: $relative"
             }
             continue

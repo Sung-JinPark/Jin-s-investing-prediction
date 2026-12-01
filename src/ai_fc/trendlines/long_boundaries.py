@@ -363,7 +363,7 @@ def _read_snapshot(root,sid,now=None,*,reparse=False):
     identity={k:v for k,v in snapshot.items() if k not in {'snapshot_id','content_hash'}}
     if (snapshot.get('snapshot_id')!=sid or SNAPSHOT_PREFIX+C.canonical_hash(identity)!=sid
             or snapshot.get('contract_id')!='trendlines_private_long_boundaries_snapshot_v1' or snapshot.get('policy')!=POLICY
-            or path.read_bytes()!=S.encode(snapshot)): raise C.TrendlinesError('long_boundaries_snapshot_identity_invalid')
+            or S.read_bytes(path)!=S.encode(snapshot)): raise C.TrendlinesError('long_boundaries_snapshot_identity_invalid')
     representative,source,full=V._read_snapshot(root,snapshot['source_representative_snapshot_id'],now,reparse=reparse)
     envelope=V._export(representative)
     if (any(snapshot[k]!=representative[k] for k in REFERENCE_FIELDS)
@@ -393,19 +393,19 @@ def verify(root,*,asset_id=None,replay=True,now=None):
     decoded={}
     try:
         load_policy(root);snapshots={}
-        for path,data,digest in R._audit_reads(sorted(S.safe_path(root,(ROOT/'snapshots').as_posix()).glob('*.json'))):
+        for path,data,digest in R._audit_reads(S.glob(S.safe_path(root,(ROOT/'snapshots').as_posix()),'*.json')):
             evidence_key=('long_boundaries_evidence',resolved,path.name,digest,tuple(id(f) for f in evidence_functions))
             recalled=cache._recall(evidence_key,evidence_functions) if cache is not None else None
             # Another asset's snapshot is skipped whatever its dependencies hold; identify it before rereading them.
-            if asset_id is not None and (recalled or R._checked_bytes(data,path.name)).get('asset_id')!=asset_id: continue
+            if asset_id is not None and (recalled or R._checked_bytes(R._audit_data(path,data,digest),path.name)).get('asset_id')!=asset_id: continue
             bound=R._evidence_current(root,recalled)
             if bound is not None and S.aware_time(bound['capture_asof'])>S.aware_time(now): bound=None
             snapshot=source=full=representative=None
             if bound is None:
                 snapshot,source,full,representative=_read_snapshot(root,path.stem,now,reparse=replay)
-                if S.encode(snapshot)!=data: raise C.TrendlinesError('long_boundaries_snapshot_identity_invalid')
+                if S.encode(snapshot)!=R._audit_data(path,data,digest): raise C.TrendlinesError('long_boundaries_snapshot_identity_invalid')
                 export=S.safe_path(root,(ROOT/'exports'/snapshot['snapshot_id']/'detail.json').as_posix())
-                if export.read_bytes()!=S.encode(_export(snapshot)): raise C.TrendlinesError('long_boundaries_export_binding_invalid')
+                if S.read_bytes(export)!=S.encode(_export(snapshot)): raise C.TrendlinesError('long_boundaries_export_binding_invalid')
                 decode_envelope(S.read_json(export));bound=_evidence(root,snapshot,source,full,representative)
                 if cache is not None: decoded[evidence_key]=(evidence_functions,bound)
             key=('long_boundaries',resolved,bound['content_hash'],digest,bound['source_content_hash'],
@@ -413,7 +413,7 @@ def verify(root,*,asset_id=None,replay=True,now=None):
             if replay and (cache is None or not cache._contains(key,functions)):
                 if source is None:
                     snapshot,source,full,representative=_read_snapshot(root,path.stem,now,reparse=replay)
-                    if S.encode(snapshot)!=data: raise C.TrendlinesError('long_boundaries_snapshot_identity_invalid')
+                    if S.encode(snapshot)!=R._audit_data(path,data,digest): raise C.TrendlinesError('long_boundaries_snapshot_identity_invalid')
                 actual=_calculate(source,full,representative)
                 if any(snapshot.get(k)!=v for k,v in actual.items()): raise C.TrendlinesError('long_boundaries_replay_differs')
                 pending[key]=functions
