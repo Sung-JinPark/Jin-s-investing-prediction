@@ -303,7 +303,7 @@ function trendRouteAlias(hash){
   if(/^#timeseries(?:\/|$)/.test(hash))hash=hash.replace('#timeseries','#future/timeseries');
   if(/^#future\/(history|cross-asset|liquidity)(?:\/|$)/.test(hash))hash=hash.replace(/^#future\/(history|cross-asset|liquidity)/,(_,key)=>'#statistics/'+(key==='liquidity'?'market-liquidity':key));
   if(/^#statistics\/(ipo|liquidity|rates|economy|valuation|credit)(?:\/|$)/.test(hash))hash=hash.replace('#statistics/','#statistics/dotcom/');
-  if(/^#future\/trendlines(?:\/|$)/.test(hash))hash=hash.replace('#future/trendlines','#trendlines');return hash==='#trendlines'||hash==='#trendlines/'||hash==='#trendlines/mag7'?'#trendlines/sk-hynix':hash;}
+  if(/^#future\/trendlines(?:\/|$)/.test(hash))hash=hash.replace('#future/trendlines','#trendlines');return hash==='#trendlines'||hash==='#trendlines/'||hash==='#trendlines/mag7'?'#trendlines/nasdaq':hash;}
 const UI_KEY='jin-investing-ui-v1',UI_DEFAULTS={version:4,density:'comfortable',motion:'adaptive',pins:[],recent:[],notes:{},compare:[],compareCollapsed:false,compareAutoExpanded:false,lastSeenGeneratedAt:null,questionView:{preset:'all',sort:'priority',layout:'table',domain:'',driver:'',status:''}};
 function loadUIState(){
   try{
@@ -1062,7 +1062,7 @@ function currentMidCategory(section,rawHash){
 const COMMAND_ROUTES=[
   {hash:'#today',code:'01',title:'오늘',hint:'시장 판단과 핵심 신호'},
   {hash:'#future',code:'02',title:'미래 탐색',hint:'시나리오 경로와 위험 구간'},
-  {hash:'#trendlines/sk-hynix',code:'03',title:'상·하방 추세선',hint:'10개 자산의 추세선과 내 빗각 편집'},
+  {hash:'#trendlines/nasdaq',code:'03',title:'상·하방 추세선',hint:'10개 자산의 추세선과 내 빗각 편집'},
   {hash:'#statistics',code:'04',title:'통계',hint:'닷컴·과거 사이클·유동성·교차자산·시장 심리'},
   {hash:'#records',code:'05',title:'기록',hint:'예측·성적·변경·데이터'},
   ...['ipo','liquidity','rates','economy','valuation','credit'].map((key,index)=>({hash:'#statistics/dotcom/'+key,code:midCategoryCode(index),title:'닷컴과 지금 · '+({ipo:'IPO·상장',liquidity:'유동성',rates:'금리',economy:'경기·물가',valuation:'기업가치',credit:'신용'})[key],hint:'부문별 비교'})),
@@ -2915,7 +2915,7 @@ function parseCanonicalRoute(rawHash){
   if(rawParts[0]==='trendlines'||rawParts[0]==='future'&&rawParts[1]==='trendlines'){
     const assetParts=rawParts[0]==='trendlines'?rawParts.slice(1):rawParts.slice(2);
     let asset='invalid-asset';
-    try{if(assetParts.length<=1)asset=decodeURIComponent(assetParts[0]||'sk-hynix');}catch(_){/* Explicit invalid asset; no numeric substitution. */}
+    try{if(assetParts.length<=1)asset=decodeURIComponent(assetParts[0]||'nasdaq');}catch(_){/* Explicit invalid asset; no numeric substitution. */}
     return {section:'trendlines',view:'trendlines',arg:{asset}};
   }
   const parts=rawHash.slice(1).split('/').map(part=>decodeURIComponent(part));
@@ -2928,7 +2928,7 @@ function parseCanonicalRoute(rawHash){
   if(parts[0]==='timeseries')return {section:'future',view:'timeseries',arg:{tsTab:parts[1]||null}};
   if(parts[0]==='future'){
     if(parts[1]==='timeseries')return {section:'future',view:'timeseries',arg:{tsTab:parts[2]||null}};
-    if(parts[1]==='trendlines')return {section:'trendlines',view:'trendlines',arg:{asset:parts[2]||'sk-hynix'}};
+    if(parts[1]==='trendlines')return {section:'trendlines',view:'trendlines',arg:{asset:parts[2]||'nasdaq'}};
     if(parts[1]==='champion')return {section:'future',view:'flow',arg:{modelView:'champion'}};
     if(parts[1]==='research')return {section:'future',view:'flow',arg:{modelView:'research'}};
     if(parts[1]==='original')return {section:'future',view:'flow',arg:{futureGraph:'original'}};
@@ -3013,7 +3013,7 @@ async function route(){
   if(v==='trendlines'){
     try{await ensureTrendlineAssets();}catch(error){if(epoch!==ROUTE_EPOCH)return;mount(el(`<section class="page-heading"><div><p class="eyebrow">상·하방 추세선 · 03</p><h1>추세선을 불러오지 못했습니다</h1><p>${esc(error.message)}</p><button type="button" data-trend-ui-retry>다시 불러오기</button></div></section>`));app().querySelector('[data-trend-ui-retry]').onclick=()=>route();return;}
     if(epoch!==ROUTE_EPOCH)return;
-    const assetId=arg?.asset||'sk-hynix',summary=DATA?.trendlines?.assets?.find(row=>row.asset_id===assetId);
+    const assetId=arg?.asset||'nasdaq',summary=DATA?.trendlines?.assets?.find(row=>row.asset_id===assetId);
     if(summary?.deferred_data?.required&&!summary.deferred_data.loaded){
       renderTrendlines(arg,{loading:true});
       try{await ensureTrendlines(assetId);}

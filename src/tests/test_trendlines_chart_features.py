@@ -141,10 +141,10 @@ save({type:'<x>',interval:'9q',layout:9,indexed:'yes',indicators:['nope','rsi','
 memory.set(TREND_WS_PREFS_KEY,'{not json');const broken=trendWsPrefs();save({interval:'5m',percent:true,indexed:true});const mixed=trendWsPrefs();
 process.stdout.write(JSON.stringify({old,junk,broken,mixed}));
 ''', FIXTURE)
-    assert out['old']['interval'] == 'W' and out['old']['percent'] is True and out['old']['indicators'] == ['ma20'] and out['old']['layout'] == 1
+    assert out['old']['interval'] == 'W' and out['old']['percent'] is True and out['old']['indicators'] == ['ma20', 'ma200', 'bb'] and out['old']['layout'] == 1
     junk = out['junk']
     assert junk['type'] == 'candle' and junk['interval'] == 'D' and junk['layout'] == 1 and junk['indexed'] is False
-    assert junk['indicators'] == ['rsi'] and [row['id'] for row in junk['custom']] == ['custom:ok']
+    assert junk['indicators'] == ['ma200', 'bb', 'rsi'] and [row['id'] for row in junk['custom']] == ['custom:ok']
     assert [row['symbol'] for row in junk['compare']] == ['MSFT'] and len(junk['compare'][0]['name']) == 80
     assert out['broken']['interval'] == 'D'
     assert out['mixed']['interval'] == '5m' and out['mixed']['percent'] is True and out['mixed']['indexed'] is False

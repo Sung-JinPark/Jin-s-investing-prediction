@@ -109,7 +109,7 @@ setPermission({value:'granted'});setService(true);
 for(const asset of [...assets,'mag7'])renderTrendlinePage({asset});await settle();
 process.stdout.write(JSON.stringify({targets,requests,unchanged:before===JSON.stringify(DATA),privateCache:TREND_PRIVATE_DETAILS.size}));''')
     assert out['targets'] == ['http://127.0.0.1:8878/#future/trendlines/' + asset for asset in
-                              ['sk-hynix', 'soxx', 'nasdaq', 'sp500', 'bitcoin', 'dow', 'sk-hynix']]
+                              ['sk-hynix', 'soxx', 'nasdaq', 'sp500', 'bitcoin', 'dow', 'nasdaq']]
     assert out['requests'] == [{'url': 'http://127.0.0.1:8878/api/private-trendlines/status', 'credentials': 'omit',
                                 'mode': 'cors', 'space': 'loopback'}] * 7
     assert out['unchanged'] and out['privateCache'] == 0
@@ -688,7 +688,7 @@ def test_independent_route_keeps_future_data_failure_from_blocking_trendlines(tm
     assert "const futurePathsRequested=v==='flow'||statisticsStudyRequested;" in source
     categories = source[source.index('const MID_CATEGORIES='):source.index('function midCategories')]
     assert "hash:'#future/trendlines'" not in categories
-    assert "{hash:'#trendlines/sk-hynix',code:'03'" in source
+    assert "{hash:'#trendlines/nasdaq',code:'03'" in source
 
 
 @pytest.mark.parametrize('raw_hash,asset', [
@@ -696,7 +696,7 @@ def test_independent_route_keeps_future_data_failure_from_blocking_trendlines(tm
     ('#future/trendlines/%E0%A4%A', 'invalid-asset'),
     ('#future/trendlines/sk-hynix/unexpected', 'invalid-asset'),
     ('#future/trendlines/sk%2Dhynix', 'sk-hynix'),
-    ('#future/trendlines', 'sk-hynix'),
+    ('#future/trendlines', 'nasdaq'),
 ])
 def test_malformed_asset_hash_does_not_throw_or_leave_another_asset_selected(tmp_path, raw_hash, asset):
     source = MAIN_SOURCE.read_text(encoding='utf-8')
@@ -1654,7 +1654,7 @@ const original=JSON.stringify({version:4,pins:[{hash:'#future/trendlines/soxx',t
 globalThis.localStorage={getItem:()=>original};const state=loadUIState();process.stdout.write(JSON.stringify({state,old:trendRouteAlias('#future/trendlines/bitcoin'),mag7:trendRouteAlias('#trendlines/mag7')}));
 ''', state)
     assert result['state']['pins'][0]['hash'] == '#trendlines/soxx'
-    assert result['state']['recent'][0]['hash'] == '#trendlines/sk-hynix'
+    assert result['state']['recent'][0]['hash'] == '#trendlines/nasdaq'
     assert result['state']['notes']['#future/trendlines/soxx'] == 'old note'
     assert result['state']['notes']['#trendlines/soxx'] == 'new note\nold note'
-    assert result['old'] == '#trendlines/bitcoin' and result['mag7'] == '#trendlines/sk-hynix'
+    assert result['old'] == '#trendlines/bitcoin' and result['mag7'] == '#trendlines/nasdaq'
