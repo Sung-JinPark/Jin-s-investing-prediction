@@ -21,7 +21,7 @@ import yaml
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
-from ai_fc.trendlines import contracts as C, research as R, storage as S, full_history as F, critical as K, representative as V, long_boundaries as B, delivery as D
+from ai_fc.trendlines import contracts as C, research as R, storage as S, full_history as F, critical as K, representative as V, long_boundaries as B, delivery as D, pack_store as P
 
 
 def private_root(output: Path) -> Path:
@@ -162,11 +162,24 @@ def _run(options) -> dict:
     ready = all(item.get('status') != 'unavailable' for item in (full, critical, representative, long_boundaries))
     S.atomic_json(destination, exported)
     delivery = D.publish(root, options.asset, exported) if ready else None
+    packing = pack_superseded(root)
     return {**result, "publication_scope": "private_only", "public_prices_published": False,
             "independent_replay": audit, "browser_import_file": str(destination),
             "import_file_bytes": destination.stat().st_size, "full_history": full, "critical": critical,
             "representative": representative, "long_boundaries": long_boundaries, "delivery": delivery,
-            "delivery_committed": ready}
+            "delivery_committed": ready, **({} if packing is None else {"storage_packing": packing})}
+
+
+def pack_superseded(root: Path) -> dict | None:
+    """In a migrated store only, pack captures this refresh superseded.
+
+    The chart is already published; a packing failure leaves originals in place
+    and is reported without failing the refresh.
+    """
+    try:
+        return P.pack(root) if P.enabled(root) else None
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return {"status": "failed", "error": str(exc)[:256]}
 
 
 def main() -> None:

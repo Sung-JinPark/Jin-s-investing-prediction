@@ -46,7 +46,7 @@ def load_selected(root, asset_id, *, now=None):
             or pointer_bytes!=S.encode(pointer)):
         raise C.TrendlinesError('private_delivery_pointer_invalid')
     snapshot_path = S.safe_path(Path(root), pointer['snapshot_path'])
-    raw = snapshot_path.read_bytes()
+    raw = S.read_bytes(snapshot_path)
     if len(raw) > MAX_BYTES or hashlib.sha256(raw).hexdigest() != pointer.get('snapshot_sha256'):
         raise C.TrendlinesError('private_delivery_snapshot_bytes_invalid')
     value = R._checked(snapshot_path)
@@ -82,10 +82,10 @@ def read_envelope(root, selected, kind, *, now=None):
     export_relative = module.ROOT/'exports'/sid/('manifest.json' if kind=='full' else 'detail.json')
     key = 'manifest' if kind=='full' else 'detail'
     if (row['snapshot_path'] != snapshot_relative.as_posix() or row[key+'_path'] != export_relative.as_posix()
-            or row['snapshot_sha256'] != hashlib.sha256(S.safe_path(Path(root),snapshot_relative.as_posix()).read_bytes()).hexdigest()):
+            or row['snapshot_sha256'] != hashlib.sha256(S.read_bytes(S.safe_path(Path(root),snapshot_relative.as_posix()))).hexdigest()):
         raise C.TrendlinesError('private_delivery_model_pointer_invalid')
     path = S.safe_path(Path(root),export_relative.as_posix())
-    raw = path.read_bytes()
+    raw = S.read_bytes(path)
     envelope = S.read_json(path)
     expected = module._exports(snapshot)[0] if kind=='full' else module._export(snapshot)
     if envelope != expected or raw != S.encode(expected) or hashlib.sha256(raw).hexdigest()!=row[key+'_sha256']:

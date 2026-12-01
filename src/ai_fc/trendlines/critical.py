@@ -599,7 +599,7 @@ def _read_snapshot(root, sid, now=None):
     snapshot = R._checked(path)
     identity = {key: value for key, value in snapshot.items() if key not in {"content_hash", "snapshot_id"}}
     if (snapshot.get("snapshot_id") != sid or sid != SNAPSHOT_PREFIX + C.canonical_hash(identity)
-            or path.read_bytes() != S.encode(snapshot) or snapshot.get("contract_id") != "trendlines_private_critical_snapshot_v1"
+            or S.read_bytes(path) != S.encode(snapshot) or snapshot.get("contract_id") != "trendlines_private_critical_snapshot_v1"
             or snapshot.get("publication_scope") != "private_only" or snapshot.get("official_forecast_write") is not False
             or snapshot.get("policy") != POLICY or snapshot.get("verified_source") is not False
             or snapshot.get("historical_signals_available") is not False):
@@ -607,7 +607,7 @@ def _read_snapshot(root, sid, now=None):
     full, source = F._read_snapshot(root, snapshot["source_full_snapshot_id"])
     source_path = S.safe_path(root, snapshot["source_snapshot_path"])
     if (source["snapshot_id"] != snapshot["source_snapshot_id"] or source["asset_id"] != snapshot["asset_id"]
-            or _sha(source_path.read_bytes()) != snapshot["source_archive_sha256"]
+            or _sha(S.read_bytes(source_path)) != snapshot["source_archive_sha256"]
             or full["content_hash"] != snapshot["source_full_content_hash"]
             or source["engine_snapshot"]["content_hash"] != snapshot["source_engine_content_hash"]
             or S.aware_time(source["capture_asof"]) > S.aware_time(now)):
@@ -747,7 +747,7 @@ def verify(root, *, asset_id=None, replay=True, now=None):
     try:
         policy = load_policy(root)
         pointer = _latest(root)
-        for path, data, digest in R._audit_reads(sorted(_path(root, ROOT / "snapshots").glob("*.json"))):
+        for path, data, digest in R._audit_reads(S.glob(_path(root, ROOT / "snapshots"), "*.json")):
             evidence_key = ("critical_evidence", resolved, path.name, digest,
                             tuple(id(f) for f in evidence_functions))
             bound = R._evidence_recall(root, evidence_key, evidence_functions) if cache is not None else None
@@ -761,10 +761,10 @@ def verify(root, *, asset_id=None, replay=True, now=None):
                 scoped_asset = R._checked(path)["asset_id"]
                 cutoff = now if R._replay_includes(scoped_asset) else None
                 snapshot, source, full = _read_snapshot(root, path.stem, cutoff)
-                if snapshot["asset_id"] != scoped_asset or S.encode(snapshot) != data:
+                if snapshot["asset_id"] != scoped_asset or S.encode(snapshot) != R._audit_data(path, data, digest):
                     raise C.TrendlinesError("critical_snapshot_changed_during_scope_check")
                 export_path = _path(root, ROOT / "exports" / snapshot["snapshot_id"] / "detail.json")
-                if export_path.read_bytes() != S.encode(_export(snapshot)):
+                if S.read_bytes(export_path) != S.encode(_export(snapshot)):
                     raise C.TrendlinesError("critical_export_binding_invalid")
                 bound = _evidence(root, snapshot, source, full)
                 if cache is not None:
@@ -774,7 +774,7 @@ def verify(root, *, asset_id=None, replay=True, now=None):
             if replay and R._replay_includes(bound["asset_id"]) and (cache is None or not cache._contains(key, functions)):
                 if source is None:
                     snapshot, source, full = _read_snapshot(root, path.stem, now)
-                    if S.encode(snapshot) != data:
+                    if S.encode(snapshot) != R._audit_data(path, data, digest):
                         raise C.TrendlinesError("critical_snapshot_changed_during_scope_check")
                 computation = _calculate(source, full, policy)
                 if any(snapshot.get(field) != value for field, value in computation.items()):
@@ -872,8 +872,8 @@ def load_detail(root, asset_id, now=None):
     expected = ROOT / "exports" / snapshot["snapshot_id"] / "detail.json"
     envelope = S.read_json(path)
     if (row["detail_path"] != expected.as_posix() or envelope != _export(snapshot)
-            or _sha(path.read_bytes()) != row["detail_sha256"]
-            or row["snapshot_sha256"] != _sha(_path(root, ROOT / "snapshots" / (snapshot["snapshot_id"] + ".json")).read_bytes())):
+            or _sha(S.read_bytes(path)) != row["detail_sha256"]
+            or row["snapshot_sha256"] != _sha(S.read_bytes(_path(root, ROOT / "snapshots" / (snapshot["snapshot_id"] + ".json"))))):
         raise C.TrendlinesError("critical_export_latest_binding_invalid")
     decode_envelope(envelope)
     return envelope
