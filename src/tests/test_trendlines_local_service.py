@@ -274,6 +274,17 @@ def test_status_freshness_uses_now_not_frozen_payload_quality(tmp_path):
     status = companion.status()
     assert len(S.encode(status)) < L.STATUS_BUDGET and len(status["assets"]) == len(C.ASSET_IDS)
     assert status["assets"][-1]["asset_id"] == "mag7" and status["assets"][-1]["status"] == "hold"
+    selected = companion.status("bitcoin")
+    assert [row["asset_id"] for row in selected["assets"]] == ["bitcoin", "mag7"]
+    assert selected["assets"][0] == row
+
+
+def test_start_does_not_wait_for_every_asset_status(tmp_path, monkeypatch):
+    companion = service(tmp_path, startup=False)
+    monkeypatch.setattr(companion, "status", lambda: pytest.fail("startup must not scan all assets"))
+    companion.start(scheduler=False)
+    assert companion._running
+    companion.stop()
 
 
 def test_last_attempt_success_survive_restart_without_a_new_capture(tmp_path):
@@ -293,6 +304,9 @@ def test_preview_callback_and_static_whitelist_expose_no_receipts(server):
     (site / "assets/trendlines.js").write_text("/* local chart */")
     (site / "raw.json").write_text("secret original")
     assert request(server, "/")[0] == 200
+    status, _, body = request(server, "/api/private-trendlines/status/bitcoin")
+    assert status == 200
+    assert [row["asset_id"] for row in json.loads(body)["assets"]] == ["bitcoin", "mag7"]
     assert request(server, "/assets/trendlines.js")[0] == 200
     assert request(server, "/raw.json")[0] == 404
 
@@ -398,13 +412,13 @@ def test_validly_signed_v2_still_requires_atomic_ohlc_containment(server):
     assert request(server, "/api/private-trendlines/bitcoin")[0] == 503
 
 
-def test_start_warms_readonly_status_before_any_collection(tmp_path, monkeypatch):
+def test_refresh_order_reads_status_before_any_collection(tmp_path, monkeypatch):
     events = []
     companion = service(tmp_path, callback=lambda _asset: events.append("refresh") or verified_report())
     original = companion.status
-    monkeypatch.setattr(companion, "status", lambda: events.append("warmup") or original())
+    monkeypatch.setattr(companion, "status", lambda: events.append("status") or original())
     companion.start(scheduler=False); assert companion.wait_idle(); companion.stop()
-    assert events == ["warmup", "warmup", "refresh"]  # Startup warmup, then fresh ordering.
+    assert events == ["status", "refresh"]  # One read, by the worker, to order the refresh.
 
 
 def test_aborted_http_socket_is_closed_without_second_error_write(tmp_path):

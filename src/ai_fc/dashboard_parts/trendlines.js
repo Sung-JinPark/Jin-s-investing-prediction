@@ -96,11 +96,15 @@ async function refreshTrendLocalSession(session){
   const sequence=++session.sequence,controller=new AbortController();session.controller=controller;session.phase='checking';
   const deadline=setTimeout(()=>controller.abort(),30000),options={method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',targetAddressSpace:'loopback',signal:controller.signal};
   const pending=(async()=>{
-    const status=JSON.parse(await readTrendLocalResponse(await fetch(TREND_LOCAL_BASE+'status',options),32768));
+    const [statusRaw,raw]=await Promise.all([
+      fetch(TREND_LOCAL_BASE+'status/'+session.assetId,options).then(response=>readTrendLocalResponse(response,32768)),
+      fetch(TREND_LOCAL_BASE+session.assetId,options).then(response=>readTrendLocalResponse(response,524288))
+    ]);
+    const status=JSON.parse(statusRaw);
     if(!trendLocalCurrent(session,sequence))return;if(controller.signal.aborted)throw new DOMException('Aborted','AbortError');
     const row=validateTrendLocalStatus(status,session.assetId);session.row=row;
     if(!status.running)throw new Error('이 PC의 로컬 갱신 서비스를 실행해 주세요');
-    const raw=await readTrendLocalResponse(await fetch(TREND_LOCAL_BASE+session.assetId,options),524288),incoming=await parseTrendPrivateImport(raw,session.assetId);
+    const incoming=await parseTrendPrivateImport(raw,session.assetId);
     if(!trendLocalCurrent(session,sequence))return;if(controller.signal.aborted)throw new DOMException('Aborted','AbortError');
     const current=TREND_PRIVATE_DETAILS.get(session.assetId);assertTrendLocalRevision(current,incoming,row);
     const changed=current?.content_hash!==incoming.content_hash;
@@ -2302,7 +2306,7 @@ async function trendLocalPermission(){
 }
 async function probeTrendLocalApp(){
   const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),30000);
-  try{return (await fetch(TREND_LOCAL_BASE+'status',{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',targetAddressSpace:'loopback',signal:controller.signal})).ok;}catch(_){return false;}finally{clearTimeout(deadline);}
+  try{return (await fetch('http://127.0.0.1:8878/',{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',targetAddressSpace:'loopback',signal:controller.signal})).ok;}catch(_){return false;}finally{clearTimeout(deadline);}
 }
 const TREND_ENTRY_COPY={checking:['로컬 갱신기 확인 중','연결되면 차트로 이동합니다.'],idle:['로컬 갱신기에서 열립니다','이 PC에서 실행 중인 갱신기의 차트를 엽니다.'],offline:['로컬 갱신기에 연결하지 못했습니다','이 PC에서 갱신기를 켠 뒤 다시 확인하세요.']};
 function trendEntryMarkup(phase,target){

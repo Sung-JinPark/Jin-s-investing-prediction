@@ -110,7 +110,7 @@ for(const asset of [...assets,'mag7'])renderTrendlinePage({asset});await settle(
 process.stdout.write(JSON.stringify({targets,requests,unchanged:before===JSON.stringify(DATA),privateCache:TREND_PRIVATE_DETAILS.size}));''')
     assert out['targets'] == ['http://127.0.0.1:8878/#future/trendlines/' + asset for asset in
                               ['sk-hynix', 'soxx', 'nasdaq', 'sp500', 'bitcoin', 'dow', 'nasdaq']]
-    assert out['requests'] == [{'url': 'http://127.0.0.1:8878/api/private-trendlines/status', 'credentials': 'omit',
+    assert out['requests'] == [{'url': 'http://127.0.0.1:8878/', 'credentials': 'omit',
                                 'mode': 'cors', 'space': 'loopback'}] * 7
     assert out['unchanged'] and out['privateCache'] == 0
 
@@ -1477,7 +1477,7 @@ def test_automatic_entry_is_bounded_fixed_readonly_and_keeps_public_data(tmp_pat
     envelope, status = private_import_envelope, local_status_fixture(private_import_envelope)
     program = local_browser_stub() + 'const raw=' + json.dumps(json.dumps(envelope)) + ';const status=' + json.dumps(status) + r''';
 const requests=[],publicData={trendlines:{status:'hold'}},before=JSON.stringify(publicData);
-globalThis.DATA=publicData;globalThis.fetch=async(url,options)=>{requests.push({url,method:options.method,credentials:options.credentials,mode:options.mode,cache:options.cache,redirect:options.redirect,space:options.targetAddressSpace});return response(url.endsWith('/status')?JSON.stringify(status):raw);};
+globalThis.DATA=publicData;globalThis.fetch=async(url,options)=>{requests.push({url,method:options.method,credentials:options.credentials,mode:options.mode,cache:options.cache,redirect:options.redirect,space:options.targetAddressSpace});return response(url.includes('/status/')?JSON.stringify(status):raw);};
 (async()=>{globalThis.location={origin:'https://sung-jinpark.github.io'};TREND_LOCAL_ENABLED=readTrendLocalPreference();const session=bindTrendLocalConnection(root,{asset:'bitcoin'});let paints=0;session.onData=()=>paints++;TREND_VIEW_OPTIONS.set('bitcoin',{period:252,scale:'log'});await Promise.resolve();await session.inflight;const data=TREND_PRIVATE_DETAILS.get('bitcoin');stopTrendLocalSession();process.stdout.write(JSON.stringify({requests,paints,status:data.status,hash:data.content_hash,storageKeys:Object.keys(storage),view:TREND_VIEW_OPTIONS.get('bitcoin'),unchanged:before===JSON.stringify(publicData)}));})();'''
     out = run(tmp_path, program)
     assert out['paints'] == 1 and out['unchanged']
@@ -1485,21 +1485,21 @@ globalThis.DATA=publicData;globalThis.fetch=async(url,options)=>{requests.push({
     assert out['view'] == {'period': 252, 'scale': 'log'} and out['storageKeys'] == []
     assert out['requests'] == [{'url': f'http://127.0.0.1:8878/api/private-trendlines/{suffix}', 'method': 'GET',
                                'credentials': 'omit', 'mode': 'cors', 'cache': 'no-store', 'redirect': 'error', 'space': 'loopback'}
-                              for suffix in ('status', 'bitcoin')]
+                                  for suffix in ('status/bitcoin', 'bitcoin')]
 
 
 def test_local_overlap_abort_and_old_reply_do_not_change_another_route(tmp_path, private_import_envelope):
     status = local_status_fixture(private_import_envelope)
     program = local_browser_stub() + 'const status=' + json.dumps(status) + r''';
-let calls=0,finish;globalThis.fetch=()=>{calls++;return new Promise(resolve=>finish=resolve);};
-(async()=>{TREND_LOCAL_ENABLED=false;const session=bindTrendLocalConnection(root,{asset:'bitcoin'});await Promise.resolve();TREND_LOCAL_ENABLED=true;const one=refreshTrendLocalSession(session);const two=refreshTrendLocalSession(session);const inflight=calls,signal=session.controller.signal;stopTrendLocalSession();TREND_LOCAL_ENABLED=false;const next=bindTrendLocalConnection(root,{asset:'soxx'});await Promise.resolve();finish(response(JSON.stringify(status)));await Promise.all([one,two]);stopTrendLocalSession();process.stdout.write(JSON.stringify({inflight,calls,aborted:signal.aborted,details:TREND_PRIVATE_DETAILS.size,nextAsset:next.assetId}));})();'''
-    assert run(tmp_path, program) == {'inflight': 1, 'calls': 1, 'aborted': True, 'details': 0, 'nextAsset': 'soxx'}
+let calls=0,finish=[];globalThis.fetch=()=>{calls++;return new Promise(resolve=>finish.push(resolve));};
+(async()=>{TREND_LOCAL_ENABLED=false;const session=bindTrendLocalConnection(root,{asset:'bitcoin'});await Promise.resolve();TREND_LOCAL_ENABLED=true;const one=refreshTrendLocalSession(session);const two=refreshTrendLocalSession(session);const inflight=calls,signal=session.controller.signal;stopTrendLocalSession();TREND_LOCAL_ENABLED=false;const next=bindTrendLocalConnection(root,{asset:'soxx'});await Promise.resolve();for(const resolve of finish)resolve(response(JSON.stringify(status)));await Promise.all([one,two]);stopTrendLocalSession();process.stdout.write(JSON.stringify({inflight,calls,aborted:signal.aborted,details:TREND_PRIVATE_DETAILS.size,nextAsset:next.assetId}));})();'''
+    assert run(tmp_path, program) == {'inflight': 2, 'calls': 2, 'aborted': True, 'details': 0, 'nextAsset': 'soxx'}
 
 
 def test_invalid_reply_retains_last_good_and_route_cleanup_stops_polling(tmp_path, private_import_envelope):
     envelope, status = private_import_envelope, local_status_fixture(private_import_envelope)
     program = local_browser_stub() + 'const envelope=' + json.dumps(envelope) + ';const status=' + json.dumps(status) + r''';
-(async()=>{const original=await parseTrendPrivateImport(JSON.stringify(envelope),'bitcoin');TREND_PRIVATE_DETAILS.set('bitcoin',original);TREND_LOCAL_ENABLED=false;const session=bindTrendLocalConnection(root,{asset:'bitcoin'});session.onData=()=>{throw new Error('bad reply must not repaint')};await Promise.resolve();TREND_LOCAL_ENABLED=true;const broken={...envelope,payload_json:envelope.payload_json+' '};let calls=0;globalThis.fetch=async url=>{calls++;return response(url.endsWith('/status')?JSON.stringify(status):JSON.stringify(broken));};await refreshTrendLocalSession(session);const phase=session.phase,kept=TREND_PRIVATE_DETAILS.get('bitcoin')===original,notice=nodes['[data-trend-local-message]'].textContent;stopTrendLocalSession();await refreshTrendLocalSession(session);process.stdout.write(JSON.stringify({phase,kept,calls,storageKeys:Object.keys(storage),notice:notice.includes('자료 검증 보류')&&notice.includes('확인 자료 유지')}));})();'''
+(async()=>{const original=await parseTrendPrivateImport(JSON.stringify(envelope),'bitcoin');TREND_PRIVATE_DETAILS.set('bitcoin',original);TREND_LOCAL_ENABLED=false;const session=bindTrendLocalConnection(root,{asset:'bitcoin'});session.onData=()=>{throw new Error('bad reply must not repaint')};await Promise.resolve();TREND_LOCAL_ENABLED=true;const broken={...envelope,payload_json:envelope.payload_json+' '};let calls=0;globalThis.fetch=async url=>{calls++;return response(url.includes('/status/')?JSON.stringify(status):JSON.stringify(broken));};await refreshTrendLocalSession(session);const phase=session.phase,kept=TREND_PRIVATE_DETAILS.get('bitcoin')===original,notice=nodes['[data-trend-local-message]'].textContent;stopTrendLocalSession();await refreshTrendLocalSession(session);process.stdout.write(JSON.stringify({phase,kept,calls,storageKeys:Object.keys(storage),notice:notice.includes('자료 검증 보류')&&notice.includes('확인 자료 유지')}));})();'''
     assert run(tmp_path, program) == {'phase': 'invalid', 'kept': True, 'calls': 2, 'storageKeys': [], 'notice': True}
 
 
@@ -1508,7 +1508,7 @@ def test_local_source_refresh_failure_uses_plain_reason_and_keeps_valid_chart(tm
     row = next(row for row in status['assets'] if row['asset_id'] == 'bitcoin')
     row.update(status='stale', stale=True, error='refresh_failed')
     program = local_browser_stub() + 'const envelope=' + json.dumps(private_import_envelope) + ';const status=' + json.dumps(status) + r''';
-globalThis.fetch=async url=>response(url.endsWith('/status')?JSON.stringify(status):JSON.stringify(envelope));
+globalThis.fetch=async url=>response(url.includes('/status/')?JSON.stringify(status):JSON.stringify(envelope));
 (async()=>{TREND_LOCAL_ENABLED=false;const session=bindTrendLocalConnection(root,{asset:'bitcoin'});session.onData=()=>{};await Promise.resolve();TREND_LOCAL_ENABLED=true;await refreshTrendLocalSession(session);const notice=nodes['[data-trend-local-message]'].textContent;const out={phase:session.phase,chart:TREND_PRIVATE_DETAILS.has('bitcoin'),plain:notice.includes('갱신 지연')&&notice.includes('확인 자료 유지')&&!notice.includes('마지막 확인 자료를 표시합니다'),noCode:!notice.includes('refresh_failed')};stopTrendLocalSession();process.stdout.write(JSON.stringify(out));})();'''
     assert run(tmp_path, program) == {'phase': 'stale', 'chart': True, 'plain': True, 'noCode': True}
 
@@ -1518,7 +1518,7 @@ def test_local_hidden_pause_resumes_without_overlap_and_uses_8s_timeout(tmp_path
 const timers=new Map();let next=0;globalThis.setTimeout=(fn,delay)=>{const id=++next;timers.set(id,{fn,delay});return id};globalThis.clearTimeout=id=>timers.delete(id);
 let calls=0;globalThis.fetch=async(_url,options)=>{calls++;return new Promise((_resolve,reject)=>options.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}));};
 (async()=>{TREND_LOCAL_ENABLED=false;const session=bindTrendLocalConnection(root,{asset:'bitcoin'});await Promise.resolve();TREND_LOCAL_ENABLED=true;document.visibilityState='hidden';await refreshTrendLocalSession(session);const hiddenCalls=calls;document.visibilityState='visible';const pending=refreshTrendLocalSession(session);const deadline=[...timers.values()].find(row=>row.delay===30000);deadline.fn();await pending;const phase=session.phase,poll=[...timers.values()].some(row=>row.delay===60000);document.visibilityState='hidden';listeners.visibilitychange();const paused=session.phase,pausedTimers=timers.size;stopTrendLocalSession();process.stdout.write(JSON.stringify({hiddenCalls,calls,phase,poll,paused,pausedTimers}));})();'''
-    assert run(tmp_path, program) == {'hiddenCalls': 0, 'calls': 1, 'phase': 'offline', 'poll': True, 'paused': 'paused', 'pausedTimers': 0}
+    assert run(tmp_path, program) == {'hiddenCalls': 0, 'calls': 2, 'phase': 'offline', 'poll': True, 'paused': 'paused', 'pausedTimers': 0}
 
 
 @pytest.mark.parametrize('problem', ['scope', 'duplicate', 'state', 'timestamp', 'stale_type'])

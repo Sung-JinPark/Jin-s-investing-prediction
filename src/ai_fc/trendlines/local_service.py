@@ -343,9 +343,6 @@ class LocalTrendlinesService:
         return min(slot for slot in self._slots(now) if slot > now).isoformat()
 
     def start(self, *, scheduler: bool = True):
-        # Calendar construction must happen before a browser's short request
-        # deadline. This is a read-only warmup, never a history replay/collect.
-        self.status()
         with self._lock:
             if self._running:
                 return
@@ -491,18 +488,20 @@ class LocalTrendlinesService:
             else:
                 self._stop.wait(min(.01, remaining))
 
-    def status(self) -> dict[str, Any]:
+    def status(self, asset_id: str | None = None) -> dict[str, Any]:
+        if asset_id is not None and asset_id not in ASSET_IDS:
+            raise LocalServiceError("private_asset_not_registered")
         now, next_due = self._now(), self.next_refresh()
         with self._lock:
             state = deepcopy(self._assets)
             running, working = self._running, self._worker is not None
         rows = []
-        for asset_id in ASSET_IDS:
-            row = state[asset_id]
+        for current_asset_id in (ASSET_IDS if asset_id is None else (asset_id,)):
+            row = state[current_asset_id]
             detail = None
             failure = None
             try:
-                _raw, detail = self._read_asset_detail(asset_id)
+                _raw, detail = self._read_asset_detail(current_asset_id)
             except FileNotFoundError:
                 failure = "private_capture_missing"
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
@@ -516,7 +515,7 @@ class LocalTrendlinesService:
             status = "missing" if detail is None else "stale" if stale else "ready"
             if row["refreshing"]:
                 status = "refreshing"
-            rows.append({"asset_id": asset_id, "status": status, "last_success": row["last_success"],
+            rows.append({"asset_id": current_asset_id, "status": status, "last_success": row["last_success"],
                          "last_attempt": row["last_attempt"], "source_asof": detail.get("as_of") if detail else None,
                          "observation_through": detail.get("observation_through") if detail else None,
                          "stale": stale, "reason": failure, "error": row["error"], "full_error": row["full_error"],
@@ -605,6 +604,8 @@ def make_http_server(service: LocalTrendlinesService, *, host: str = HOST, port:
                 return None
             if self.path in STATIC_ROUTES or self.path == "/api/private-trendlines/status":
                 return self.path
+            if self.path in {"/api/private-trendlines/status/" + asset_id for asset_id in ASSET_IDS}:
+                return self.path
             if self.path in {"/api/private-trendlines/" + asset_id for asset_id in ASSET_IDS}:
                 return self.path
             if self.path in {"/api/private-trendlines/" + asset_id + "/critical" for asset_id in ASSET_IDS}:
@@ -629,6 +630,8 @@ def make_http_server(service: LocalTrendlinesService, *, host: str = HOST, port:
             try:
                 if route == "/api/private-trendlines/status":
                     return self._reply(200, S.encode(service.status()))
+                if route.startswith("/api/private-trendlines/status/"):
+                    return self._reply(200, S.encode(service.status(route.rsplit("/", 1)[-1])))
                 if "/symbol-search/" in route:
                     return self._reply(200, S.encode(lookup.search(_symbol_argument(route))))
                 if "/symbol-bars/" in route:
