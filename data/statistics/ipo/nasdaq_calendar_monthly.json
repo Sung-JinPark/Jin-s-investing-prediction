@@ -43,10 +43,18 @@
   "status": "current",
   "months": {
     "2026-11": {
-      "priced_total": 6,
+      "priced_total": 5,
       "operating_approx": 4,
-      "fetched_at": "2026-11-30T19:16:38+00:00",
-      "response_sha256": "8d00572d54f604340a28189b13f8f1591a3bb53b479caa96df393049d2374cdc",
+      "fetched_at": "2026-12-01T17:38:10+00:00",
+      "response_sha256": "40e0059596c416b97877396918e2d6fd55783619059da6fe4dca85cafdffe39c",
+      "complete": true,
+      "stale": false
+    },
+    "2026-12": {
+      "priced_total": 0,
+      "operating_approx": 0,
+      "fetched_at": "2026-12-01T17:38:10+00:00",
+      "response_sha256": "f015d0e00d551b241716ee43f3964681bc62856a353e050f2def6dab7235db37",
       "complete": false,
       "stale": false
     }
