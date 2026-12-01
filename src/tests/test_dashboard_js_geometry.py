@@ -1058,10 +1058,8 @@ const m=buildOriginalDailyFlowModel(sc,daily,null,'S1','six_months',events);
 console.log(JSON.stringify({events:m.events}));
 """
     events = _run_js_file(program)["events"]
-    assert sorted(e["short_label"] for e in events if e["date"] == "2026-12-09") == [
-        "12/9 CPI", "12/9 FOMC", "12/9 PCE", "12/9 고용"]
-    earnings = " · ".join(e["full_label"] for e in events if e["date"] == "2027-02-24")
-    assert sorted(earnings.split(" · ")) == ["AAPL", "AMZN", "GOOGL", "META", "MSFT", "NVDA"]
+    assert sorted(e["short_label"] for e in events) == [
+        "12/9 CPI", "12/9 FOMC", "12/9 고용"]
 
 
 def test_original_daily_model_fails_closed_for_mixed_snapshots_units_and_bad_grid() -> None:

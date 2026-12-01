@@ -4020,9 +4020,8 @@ function buildOriginalDailyFlowModel(sc,daily,track=null,key='S1',horizon='six_m
   const visibleEvents=sourceEvents.filter(event=>event.date>=sc.asof&&event.date<=calendarEnd&&isCoreFlowEvent(event));
   const events=groupFlowCalendarEvents(visibleEvents).map(event=>{
     const next=dates.findIndex(day=>day>=event.date),index=next<0?dates.length-1:next;
-    const members=event.kind==='earnings'?visibleEvents.filter(row=>row.date===event.date&&row.kind==='earnings'&&earningsGroup(row)===event.earningsGroup):[event];
     return {index,date:event.date,mapped_date:dates[index],label:flowCalendarEventLabel(event),
-      full_label:members.map(row=>row.title||row.label||flowCalendarEventLabel(row)).join(' · '),
+      full_label:event.title||event.label||flowCalendarEventLabel(event),
       short_label:`${Number(event.date.slice(5,7))}/${Number(event.date.slice(8,10))} ${EVENT_KIND_META[event.kind]?.[0]||'일정'}`};
   });
   return {status:'ok',asof:sc.asof,anchor:Number(sc.anchor),calendarEnd,dates,values:series,conditionalBands,actual,events,
@@ -4879,10 +4878,9 @@ function earningsGroup(event){
   if(['MSFT','GOOGL','META','AAPL','AMZN'].includes(ticker))return 'bigtech';
   return 'company';
 }
-// 단일 시나리오 일간 흐름에는 FOMC·CPI·PCE·고용과 NVIDIA·빅테크 실적만 싣는다.
+// 단일 시나리오 일간 흐름에는 FOMC·CPI·고용만 싣는다.
 function isCoreFlowEvent(event){
-  if(['fomc','cpi','pce','nfp'].includes(event.kind))return true;
-  return event.kind==='earnings'&&(String(event.ticker||'').toUpperCase()==='NVDA'||earningsGroup(event)==='bigtech');
+  return ['fomc','cpi','nfp'].includes(event.kind);
 }
 function earningsCompanyName(event){
   const ticker=String(event.ticker||'').toUpperCase(),names={
