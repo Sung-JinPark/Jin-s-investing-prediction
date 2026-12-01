@@ -491,7 +491,7 @@ def test_five_section_information_architecture_contract() -> None:
     rail_order = [
         'href="#today" data-v="today"',
         'href="#future" data-v="future"',
-        'href="#trendlines/sk-hynix" data-v="trendlines"',
+        'href="#trendlines/nasdaq" data-v="trendlines"',
         'href="#statistics" data-v="statistics"',
         'href="#records" data-v="records"',
     ]
