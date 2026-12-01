@@ -1,45 +1,45 @@
 {
-  "bundle_id": "ts-inputs-fb925d7a2c387f672d040883",
-  "capture_completed_at": "2026-11-30T23:43:54.865004+00:00",
+  "bundle_id": "ts-inputs-dd390d0e25b4eb1521da79aa",
+  "capture_completed_at": "2026-12-01T12:17:32.502224+00:00",
   "changed": true,
-  "checked_at": "2026-11-30T23:45:28.153301+00:00",
-  "content_hash": "206c7a419c56bd1249c40d1422b4692148d98e2fde712ab93040c505ee504292",
+  "checked_at": "2026-12-01T12:18:45.157920+00:00",
+  "content_hash": "2e6a9068ce7cd22f6a4e6b28159da106bac4a3f2fd170d643f44bffd2e106659",
   "contract_id": "timeseries_inputs_refresh_v1",
   "eligibility_changed": true,
-  "eligibility_hash": "e9df0300a97810e22fcd1c55e98606374ffc5e07e4762f277eede705e7dbba51",
+  "eligibility_hash": "12f54016a019fa08b45c320ab26eab979c75711b2729805e2c7b42258aa79554",
   "eligibility_status": "hold",
   "eligible_native_latest": {
     "DGS2": {
-      "available_at": "2026-11-28T04:59:59+00:00",
-      "observation_time": "2026-11-25",
+      "available_at": "2026-12-01T04:59:59+00:00",
+      "observation_time": "2026-11-27",
       "series_id": "DGS2",
-      "source_hash": "a3e1a6c16859fc094cb216c883be7e8dc871081daf7b4eb5d5ca218584acf1f0",
-      "value": 4.61,
-      "vintage_start": "2026-11-28T04:59:59+00:00"
+      "source_hash": "3f1634fc6047a56fe7c0fc656cb2f4bba362a1caece7897331ccfa2c96140318",
+      "value": 4.69,
+      "vintage_start": "2026-12-01T04:59:59+00:00"
     },
     "DTWEXBGS": {
-      "available_at": "2026-11-24T04:59:59+00:00",
-      "observation_time": "2026-11-20",
+      "available_at": "2026-12-01T04:59:59+00:00",
+      "observation_time": "2026-11-27",
       "series_id": "DTWEXBGS",
-      "source_hash": "e2e635de982e7407eaa9c8c6a42aec1e21aa89ebb46f8e69942c07fe86c3ced8",
-      "value": 123.5978,
-      "vintage_start": "2026-11-24T04:59:59+00:00"
+      "source_hash": "b0b5a6c009cd354629489e5eb21c571c47dec0c30b1c1080507649cee4f360a8",
+      "value": 123.9881,
+      "vintage_start": "2026-12-01T04:59:59+00:00"
     },
     "NASDAQCOM": {
-      "available_at": "2026-11-28T04:59:59+00:00",
-      "observation_time": "2026-11-27",
+      "available_at": "2026-12-01T04:59:59+00:00",
+      "observation_time": "2026-11-30",
       "series_id": "NASDAQCOM",
-      "source_hash": "55f53487ee9c59b843c9415bb1ade340584586e455a732a13af29e6a098a2955",
-      "value": 24129.5,
-      "vintage_start": "2026-11-28T04:59:59+00:00"
+      "source_hash": "d42198e0321419e3b806b58b7e336360a55880b841a37ba8e47897ac02957134",
+      "value": 24479.21,
+      "vintage_start": "2026-12-01T04:59:59+00:00"
     },
     "T10Y2Y": {
-      "available_at": "2026-11-28T04:59:59+00:00",
-      "observation_time": "2026-11-27",
+      "available_at": "2026-12-01T04:59:59+00:00",
+      "observation_time": "2026-11-30",
       "series_id": "T10Y2Y",
-      "source_hash": "1d865b052ae47060d4697da5d459878e9937954ef3c79b36e596ac714a95ef71",
-      "value": 0.25,
-      "vintage_start": "2026-11-28T04:59:59+00:00"
+      "source_hash": "4d7a1dfe0971af676e564fd904c75903e35f9ab90a6fdac4e300fbaf44c33859",
+      "value": 0.19,
+      "vintage_start": "2026-12-01T04:59:59+00:00"
     },
     "VIXCLS": {
       "available_at": "2026-11-28T04:59:59+00:00",
@@ -52,20 +52,20 @@
   },
   "expected_session": "2026-11-30",
   "native_watermarks": {
-    "DGS2": "2026-11-30T23:43:50.509701+00:00",
-    "DTWEXBGS": "2026-11-30T23:43:52.541477+00:00",
-    "NASDAQCOM": "2026-11-30T23:43:48.095437+00:00",
-    "T10Y2Y": "2026-11-30T23:43:51.663352+00:00",
-    "VIXCLS": "2026-11-30T23:43:49.391093+00:00"
+    "DGS2": "2026-12-01T12:17:27.143158+00:00",
+    "DTWEXBGS": "2026-12-01T12:17:28.926222+00:00",
+    "NASDAQCOM": "2026-12-01T12:17:24.161583+00:00",
+    "T10Y2Y": "2026-12-01T12:17:28.145658+00:00",
+    "VIXCLS": "2026-12-01T12:17:25.885834+00:00"
   },
   "publication_allowed": true,
   "schema_version": 1,
-  "semantic_changed": true,
+  "semantic_changed": false,
   "source_failures": [],
   "source_status": [
     {
       "series_id": "NASDAQCOM",
-      "status": "stale"
+      "status": "fresh"
     },
     {
       "series_id": "VIXCLS",
@@ -77,11 +77,11 @@
     },
     {
       "series_id": "T10Y2Y",
-      "status": "stale"
+      "status": "fresh"
     },
     {
       "series_id": "DTWEXBGS",
-      "status": "stale"
+      "status": "fresh"
     }
   ],
   "status": "ready"
