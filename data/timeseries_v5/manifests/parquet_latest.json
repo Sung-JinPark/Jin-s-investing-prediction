@@ -1,130 +1,123 @@
 {
-  "content_hash": "cc8ea5672dee5d723b6bf37d4a740b6a2fb19e7b9eb6507ef8e0d63824a00ddc",
+  "content_hash": "a3c4f616252e37d7978857bbcd9d0b25952edd3c706fbec6eedad44070b82094",
   "files": [
     {
-      "rows": 9280,
+      "rows": 9281,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "98ad00370d91a8bbfd840c3c6d673ce948f71e854eedf7c3b29bcae000d5e02d",
+      "sha256": "3c51d03072bf040f4bdce7e1d83e0e8e38d3696b79d01be51b9f4bb1ac07d232",
       "source_id": "cboe_skew",
       "uri": "private://observations/source_id=cboe_skew/observations.parquet"
     },
     {
-      "rows": 9327,
+      "rows": 9328,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "2a16d58234fe07ea0386efa36698b397a39256686c5acdafaf1c18a22bb64ff9",
+      "sha256": "23bfd80f4476e6d3042f19cfd35a721d3c3aad942ed6cfdf7fa0494a4981685a",
       "source_id": "cboe_vix",
       "uri": "private://observations/source_id=cboe_vix/observations.parquet"
     },
     {
-      "rows": 4326,
+      "rows": 4327,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "cd57b0fab2e46b3c2bc82fe6be3592db75f0ce0b5912b4badb25dd3ebf2dfbfb",
+      "sha256": "56f00f139d15b9be4e0afdc347ac66f5cf58d03db0bcb41bb3deb1123df87b38",
       "source_id": "cboe_vix3m",
       "uri": "private://observations/source_id=cboe_vix3m/observations.parquet"
     },
     {
-      "rows": 4000,
+      "rows": 4001,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "a61c2472517117cc86f1043fa2ff8c78757664c80cc4b88c6fc00c6de05b1ea6",
+      "sha256": "b10f3caf216f081e5d0444d47a0694c748d12d0aa64c690f37bc4b75286a0462",
       "source_id": "cboe_vix9d",
       "uri": "private://observations/source_id=cboe_vix9d/observations.parquet"
     },
     {
-      "rows": 5157,
+      "rows": 5158,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "f7e7da45a32f2718f9f7335cb317db7bb44cac59092dcf664cab2276b4dbea5b",
+      "sha256": "e6db6b1338664cd444c17a878847415e64890cc49b627486815bea168855924a",
       "source_id": "cboe_vvix",
       "uri": "private://observations/source_id=cboe_vvix/observations.parquet"
     },
     {
-      "rows": 2916,
+      "rows": 2917,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "7b98479101934ea075f403f329ff41ca8d9739555423555bedf3da550eb0313d",
+      "sha256": "eea6d1f61321a3e4d0752cd3475fe76a937db3fc1dda8093b8598f6da9be65a1",
       "source_id": "chicago_fed_nfci",
       "uri": "private://observations/source_id=chicago_fed_nfci/observations.parquet"
     },
     {
       "rows": 1938,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "4948ab9ed85f015c41bc24d4e741ff510b8487e4714939a1e7ade956f567ae8f",
+      "sha256": "f549a0deb6e74e5bf079d866bd4e3ac2ad431bf0a1aac300ea008d3b21221a40",
       "source_id": "fed_ebp",
       "uri": "private://observations/source_id=fed_ebp/observations.parquet"
     },
     {
       "rows": 1091,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "a4655c02e2eb0c79f76fee0ed7753c21f738906ab7dba40eda411019da05de56",
+      "sha256": "b5752bf7598e48f648327dfff9097092ecea6308a164ad244395ff7b438188b2",
       "source_id": "fed_h41_walcl",
       "uri": "private://observations/source_id=fed_h41_walcl/observations.parquet"
     },
     {
       "rows": 5240,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "817f7748eb8f6eed5d358f2d4534ded15c8ee968fb9ba065e633a963b1c0003b",
+      "sha256": "20a8c424a7ae4f5669dbed128076edd9f40d4850f8423b0941fbbb1e19f4928e",
       "source_id": "fred_h10_dollar",
       "uri": "private://observations/source_id=fred_h10_dollar/observations.parquet"
     },
     {
-      "rows": 8032,
+      "rows": 8033,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "0c5c070406728bacb230d92e0051297f8ece5172979915eef34028baa76e5d76",
+      "sha256": "272a6f9a47847f1c4a70a88fafbe428827c7afd402efc1aa90f4aff4edc09d4d",
       "source_id": "fred_nasdaqcom",
       "uri": "private://observations/source_id=fred_nasdaqcom/observations.parquet"
     },
     {
       "rows": 1091,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "c138003d2616341343e61fa7d142387a976b02e8715affa9d329935c62c4846a",
+      "sha256": "01db0362f18492741afea0649d3065c2aa08c5120a4977adb44a3d2c59b02416",
       "source_id": "fred_tga",
       "uri": "private://observations/source_id=fred_tga/observations.parquet"
     },
     {
       "rows": 36,
       "schema_hash": "2e5835a9e39214e39059c621b6ef25ec78921537730459ccb3347a3a64efd4d5",
-      "sha256": "980f82c05618bab1c52e585b2b8fe7da8ea990015b85e338d1a73cd048a7fc64",
+      "sha256": "f2c94f93c7d43204cfa2265ac6a49855ccedbdbc11fb9ca2677edcb9cbca4de5",
       "source_id": "nyfed_reference_rates",
       "uri": "private://observations/source_id=nyfed_reference_rates/observations.parquet"
     },
     {
-      "rows": 3365,
+      "rows": 3366,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "68c1669174b91ee5ae0902c3de71e757a8604fe7ec627b3e487a8fbbda900b37",
+      "sha256": "488a2c1bc9a3d24d1572d6164f79d20489847e8e64373a97a314d57f484b5ef1",
       "source_id": "nyfed_rrp",
       "uri": "private://observations/source_id=nyfed_rrp/observations.parquet"
     },
     {
-      "rows": 61299,
+      "rows": 61317,
       "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "43f05848b86cb5d819d5578e5f953860582efca9a18fd1a4f5ce81600b26d516",
+      "sha256": "1f6771e8d4c99f862edef5446360926afb8d376238df099cca5263cac804eba7",
       "source_id": "ofr_fsi",
       "uri": "private://observations/source_id=ofr_fsi/observations.parquet"
     },
     {
-      "rows": 105376,
+      "rows": 105372,
       "schema_hash": "ec27a11a3dc76136c44eda8d6868e0bd9228558ab69c89f609ab04ed92a8dd90",
-      "sha256": "9be36274814be33568030c4f33432796f7b22b9fd0bfc92207ecfba867d60039",
+      "sha256": "275f093ab1e002d158667c96c5e95e3bd899ceef1a6f2602a43261b423e16131",
       "source_id": "treasury_dts",
       "uri": "private://observations/source_id=treasury_dts/observations.parquet"
-    },
-    {
-      "rows": 63272,
-      "schema_hash": "1c5421e941cee5eb771dc4634510f936734dcb0f756758dac646628d514a50e1",
-      "sha256": "0eaf51705c71823b3c2deae91c3ec3a15134ee276333e0b5c852b46377cb689b",
-      "source_id": "treasury_yield_curve",
-      "uri": "private://observations/source_id=treasury_yield_curve/observations.parquet"
     }
   ],
   "lineage": {
     "errors": [],
-    "link_count": 285746,
-    "observation_count": 285746,
+    "link_count": 222496,
+    "observation_count": 222496,
     "observation_linkage": 1.0,
     "ok": true,
     "pit_leakage_count": 0,
     "pit_mapping_rule": "available_at_to_first_xnas_close_at_or_after",
-    "receipt_count": 35,
+    "receipt_count": 15,
     "receipt_linkage": 1.0,
     "terminal_outcome_coverage": 1.0
   },
-  "row_count": 285746
+  "row_count": 222496
 }
