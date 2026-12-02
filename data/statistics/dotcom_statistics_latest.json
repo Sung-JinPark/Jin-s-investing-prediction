@@ -5,10 +5,10 @@
   "probability_space": "reference_only",
   "model_use": false,
   "official_forecast_input": false,
-  "generated_at": "2026-12-02T12:52:30+00:00",
-  "knowledge_cutoff": "2026-12-02T12:52:30+00:00",
-  "observation_through": "2026-12-01",
-  "as_of": "2026-12-01",
+  "generated_at": "2026-12-02T22:58:17+00:00",
+  "knowledge_cutoff": "2026-12-02T22:58:17+00:00",
+  "observation_through": "2026-12-02",
+  "as_of": "2026-12-02",
   "source_refresh": {
     "state": "current",
     "waiting_series": [],
@@ -1038,7 +1038,7 @@
       ],
       "theme_listing_watch": {
         "path": "data/statistics/ipo/theme_listing_watch.json",
-        "checked_at": "2026-12-02T12:51:42+00:00",
+        "checked_at": "2026-12-02T22:57:34+00:00",
         "watch_start": "2026-10-01",
         "census_through": "2026-10-22",
         "summary": {
@@ -3110,8 +3110,8 @@
           "points": [
             {
               "period": 0,
-              "date": "2026-11-30",
-              "value": 7.236581794077734
+              "date": "2026-12-01",
+              "value": 8.683430628112788
             },
             {
               "period": 1,
@@ -3245,8 +3245,8 @@
           "metrics": [
             {
               "label": "S&P 500",
-              "value": 7.236581794077734,
-              "display_value": "+7.2%"
+              "value": 8.683430628112788,
+              "display_value": "+8.7%"
             },
             {
               "label": "NASDAQ",
@@ -5411,6 +5411,11 @@
               "period": 46,
               "date": "2026-11-01",
               "value": 0.28789473684210526
+            },
+            {
+              "period": 47,
+              "date": "2026-12-01",
+              "value": 0.215
             }
           ]
         },
@@ -5960,6 +5965,11 @@
               "period": 46,
               "date": "2026-11-01",
               "value": 0.6731578947368421
+            },
+            {
+              "period": 47,
+              "date": "2026-12-01",
+              "value": 0.74
             }
           ]
         }
@@ -5974,7 +5984,7 @@
       },
       "scope_note": "*미국 국채 기준",
       "insight": "금리차가 음수면 역전입니다. 침체 예측 연구와 Fed 확률 모델의 표준은 10년−3개월 스프레드이고, 10년−2년은 시장 관행입니다.",
-      "conclusion": "10년−2년 금리차는 현재 +0.29%p, 침체 연구의 표준인 10년−3개월은 +0.67%p입니다. 둘 다 양수로 정상화됐지만 역전 해소 직후에는 성장 둔화가 뒤따를 수 있어 경기 경계는 아직 남아 있습니다.",
+      "conclusion": "10년−2년 금리차는 현재 +0.21%p, 침체 연구의 표준인 10년−3개월은 +0.74%p입니다. 둘 다 양수로 정상화됐지만 역전 해소 직후에는 성장 둔화가 뒤따를 수 있어 경기 경계는 아직 남아 있습니다.",
       "metric_source_ids": [
         "T10Y2Y",
         "T10Y3M"
@@ -9397,7 +9407,7 @@
             {
               "period": 0,
               "date": "1995-01-01",
-              "value": -0.45699999999999996
+              "value": -0.45675
             },
             {
               "period": 1,
@@ -9407,137 +9417,137 @@
             {
               "period": 2,
               "date": "1995-03-01",
-              "value": -0.6372
+              "value": -0.6378
             },
             {
               "period": 3,
               "date": "1995-04-01",
-              "value": -0.65425
+              "value": -0.65525
             },
             {
               "period": 4,
               "date": "1995-05-01",
-              "value": -0.7
+              "value": -0.701
             },
             {
               "period": 5,
               "date": "1995-06-01",
-              "value": -0.6891999999999999
+              "value": -0.6904
             },
             {
               "period": 6,
               "date": "1995-07-01",
-              "value": -0.67025
+              "value": -0.6715
             },
             {
               "period": 7,
               "date": "1995-08-01",
-              "value": -0.7
+              "value": -0.701
             },
             {
               "period": 8,
               "date": "1995-09-01",
-              "value": -0.7043999999999999
+              "value": -0.7055999999999999
             },
             {
               "period": 9,
               "date": "1995-10-01",
-              "value": -0.70175
+              "value": -0.7032499999999999
             },
             {
               "period": 10,
               "date": "1995-11-01",
-              "value": -0.73825
+              "value": -0.73975
             },
             {
               "period": 11,
               "date": "1995-12-01",
-              "value": -0.7468
+              "value": -0.7478
             },
             {
               "period": 12,
               "date": "1996-01-01",
-              "value": -0.76825
+              "value": -0.7695000000000001
             },
             {
               "period": 13,
               "date": "1996-02-01",
-              "value": -0.8162499999999999
+              "value": -0.81725
             },
             {
               "period": 14,
               "date": "1996-03-01",
-              "value": -0.7614
+              "value": -0.7626000000000001
             },
             {
               "period": 15,
               "date": "1996-04-01",
-              "value": -0.68875
+              "value": -0.68975
             },
             {
               "period": 16,
               "date": "1996-05-01",
-              "value": -0.7045999999999999
+              "value": -0.7053999999999999
             },
             {
               "period": 17,
               "date": "1996-06-01",
-              "value": -0.70675
+              "value": -0.7075
             },
             {
               "period": 18,
               "date": "1996-07-01",
-              "value": -0.70175
+              "value": -0.7024999999999999
             },
             {
               "period": 19,
               "date": "1996-08-01",
-              "value": -0.7348
+              "value": -0.7354
             },
             {
               "period": 20,
               "date": "1996-09-01",
-              "value": -0.73425
+              "value": -0.73525
             },
             {
               "period": 21,
               "date": "1996-10-01",
-              "value": -0.7475
+              "value": -0.7484999999999999
             },
             {
               "period": 22,
               "date": "1996-11-01",
-              "value": -0.7776
+              "value": -0.7788
             },
             {
               "period": 23,
               "date": "1996-12-01",
-              "value": -0.7284999999999999
+              "value": -0.7295
             },
             {
               "period": 24,
               "date": "1997-01-01",
-              "value": -0.6968
+              "value": -0.6978
             },
             {
               "period": 25,
               "date": "1997-02-01",
-              "value": -0.72825
+              "value": -0.72875
             },
             {
               "period": 26,
               "date": "1997-03-01",
-              "value": -0.71075
+              "value": -0.711
             },
             {
               "period": 27,
               "date": "1997-04-01",
-              "value": -0.65475
+              "value": -0.655
             },
             {
               "period": 28,
               "date": "1997-05-01",
-              "value": -0.6282
+              "value": -0.6285999999999999
             },
             {
               "period": 29,
@@ -9547,37 +9557,37 @@
             {
               "period": 30,
               "date": "1997-07-01",
-              "value": -0.65075
+              "value": -0.65125
             },
             {
               "period": 31,
               "date": "1997-08-01",
-              "value": -0.6534000000000001
+              "value": -0.6536000000000001
             },
             {
               "period": 32,
               "date": "1997-09-01",
-              "value": -0.62775
+              "value": -0.62825
             },
             {
               "period": 33,
               "date": "1997-10-01",
-              "value": -0.5549999999999999
+              "value": -0.5558
             },
             {
               "period": 34,
               "date": "1997-11-01",
-              "value": -0.47924999999999995
+              "value": -0.47975
             },
             {
               "period": 35,
               "date": "1997-12-01",
-              "value": -0.49275
+              "value": -0.4935
             },
             {
               "period": 36,
               "date": "1998-01-01",
-              "value": -0.5628
+              "value": -0.5634
             },
             {
               "period": 37,
@@ -9597,102 +9607,102 @@
             {
               "period": 40,
               "date": "1998-05-01",
-              "value": -0.583
+              "value": -0.5833999999999999
             },
             {
               "period": 41,
               "date": "1998-06-01",
-              "value": -0.5575
+              "value": -0.55775
             },
             {
               "period": 42,
               "date": "1998-07-01",
-              "value": -0.5378000000000001
+              "value": -0.538
             },
             {
               "period": 43,
               "date": "1998-08-01",
-              "value": -0.398
+              "value": -0.39875
             },
             {
               "period": 44,
               "date": "1998-09-01",
-              "value": -0.15425
+              "value": -0.1555
             },
             {
               "period": 45,
               "date": "1998-10-01",
-              "value": 0.0027999999999999995
+              "value": 0.0006000000000000004
             },
             {
               "period": 46,
               "date": "1998-11-01",
-              "value": -0.071
+              "value": -0.07175
             },
             {
               "period": 47,
               "date": "1998-12-01",
-              "value": -0.161
+              "value": -0.16175
             },
             {
               "period": 48,
               "date": "1999-01-01",
-              "value": -0.2358
+              "value": -0.23679999999999998
             },
             {
               "period": 49,
               "date": "1999-02-01",
-              "value": -0.32075
+              "value": -0.32125
             },
             {
               "period": 50,
               "date": "1999-03-01",
-              "value": -0.386
+              "value": -0.38625
             },
             {
               "period": 51,
               "date": "1999-04-01",
-              "value": -0.4164
+              "value": -0.4168
             },
             {
               "period": 52,
               "date": "1999-05-01",
-              "value": -0.4125
+              "value": -0.413
             },
             {
               "period": 53,
               "date": "1999-06-01",
-              "value": -0.35675
+              "value": -0.35725
             },
             {
               "period": 54,
               "date": "1999-07-01",
-              "value": -0.2584
+              "value": -0.259
             },
             {
               "period": 55,
               "date": "1999-08-01",
-              "value": -0.166
+              "value": -0.16699999999999998
             },
             {
               "period": 56,
               "date": "1999-09-01",
-              "value": -0.1165
+              "value": -0.11775000000000001
             },
             {
               "period": 57,
               "date": "1999-10-01",
-              "value": -0.0922
+              "value": -0.09319999999999999
             },
             {
               "period": 58,
               "date": "1999-11-01",
-              "value": -0.1485
+              "value": -0.149
             },
             {
               "period": 59,
               "date": "1999-12-01",
-              "value": -0.1678
+              "value": -0.16820000000000002
             }
           ]
         },
@@ -9704,237 +9714,237 @@
             {
               "period": 0,
               "date": "2023-01-01",
-              "value": -0.27525
+              "value": -0.27749999999999997
             },
             {
               "period": 1,
               "date": "2023-02-01",
-              "value": -0.29425
+              "value": -0.29675
             },
             {
               "period": 2,
               "date": "2023-03-01",
-              "value": -0.18319999999999997
+              "value": -0.18539999999999998
             },
             {
               "period": 3,
               "date": "2023-04-01",
-              "value": -0.16849999999999998
+              "value": -0.17099999999999999
             },
             {
               "period": 4,
               "date": "2023-05-01",
-              "value": -0.20325
+              "value": -0.20625
             },
             {
               "period": 5,
               "date": "2023-06-01",
-              "value": -0.2162
+              "value": -0.21880000000000002
             },
             {
               "period": 6,
               "date": "2023-07-01",
-              "value": -0.25425000000000003
+              "value": -0.25625
             },
             {
               "period": 7,
               "date": "2023-08-01",
-              "value": -0.31375
+              "value": -0.31675
             },
             {
               "period": 8,
               "date": "2023-09-01",
-              "value": -0.3262
+              "value": -0.32920000000000005
             },
             {
               "period": 9,
               "date": "2023-10-01",
-              "value": -0.288
+              "value": -0.29125
             },
             {
               "period": 10,
               "date": "2023-11-01",
-              "value": -0.30125
+              "value": -0.30425
             },
             {
               "period": 11,
               "date": "2023-12-01",
-              "value": -0.3458
+              "value": -0.3478
             },
             {
               "period": 12,
               "date": "2024-01-01",
-              "value": -0.382
+              "value": -0.385
             },
             {
               "period": 13,
               "date": "2024-02-01",
-              "value": -0.4105
+              "value": -0.41325
             },
             {
               "period": 14,
               "date": "2024-03-01",
-              "value": -0.4314
+              "value": -0.4342
             },
             {
               "period": 15,
               "date": "2024-04-01",
-              "value": -0.4145
+              "value": -0.42025
             },
             {
               "period": 16,
               "date": "2024-05-01",
-              "value": -0.40759999999999996
+              "value": -0.4138
             },
             {
               "period": 17,
               "date": "2024-06-01",
-              "value": -0.387
+              "value": -0.39325
             },
             {
               "period": 18,
               "date": "2024-07-01",
-              "value": -0.362
+              "value": -0.3685
             },
             {
               "period": 19,
               "date": "2024-08-01",
-              "value": -0.3668
+              "value": -0.3734
             },
             {
               "period": 20,
               "date": "2024-09-01",
-              "value": -0.4105
+              "value": -0.41725
             },
             {
               "period": 21,
               "date": "2024-10-01",
-              "value": -0.43374999999999997
+              "value": -0.43975
             },
             {
               "period": 22,
               "date": "2024-11-01",
-              "value": -0.46040000000000003
+              "value": -0.4662
             },
             {
               "period": 23,
               "date": "2024-12-01",
-              "value": -0.476
+              "value": -0.4815
             },
             {
               "period": 24,
               "date": "2025-01-01",
-              "value": -0.49539999999999995
+              "value": -0.5008
             },
             {
               "period": 25,
               "date": "2025-02-01",
-              "value": -0.49175
+              "value": -0.49675
             },
             {
               "period": 26,
               "date": "2025-03-01",
-              "value": -0.43125
+              "value": -0.4365
             },
             {
               "period": 27,
               "date": "2025-04-01",
-              "value": -0.38325
+              "value": -0.38925
             },
             {
               "period": 28,
               "date": "2025-05-01",
-              "value": -0.43200000000000005
+              "value": -0.43740000000000007
             },
             {
               "period": 29,
               "date": "2025-06-01",
-              "value": -0.4815
+              "value": -0.48675
             },
             {
               "period": 30,
               "date": "2025-07-01",
-              "value": -0.506
+              "value": -0.511
             },
             {
               "period": 31,
               "date": "2025-08-01",
-              "value": -0.5194
+              "value": -0.5244
             },
             {
               "period": 32,
               "date": "2025-09-01",
-              "value": -0.5215000000000001
+              "value": -0.52625
             },
             {
               "period": 33,
               "date": "2025-10-01",
-              "value": -0.5147999999999999
+              "value": -0.5194
             },
             {
               "period": 34,
               "date": "2025-11-01",
-              "value": -0.50375
+              "value": -0.5085
             },
             {
               "period": 35,
               "date": "2025-12-01",
-              "value": -0.51825
+              "value": -0.52275
             },
             {
               "period": 36,
               "date": "2026-01-01",
-              "value": -0.557
+              "value": -0.5609999999999999
             },
             {
               "period": 37,
               "date": "2026-02-01",
-              "value": -0.529
+              "value": -0.533
             },
             {
               "period": 38,
               "date": "2026-03-01",
-              "value": -0.4675
+              "value": -0.47150000000000003
             },
             {
               "period": 39,
               "date": "2026-04-01",
-              "value": -0.4765
+              "value": -0.48025
             },
             {
               "period": 40,
               "date": "2026-05-01",
-              "value": -0.5035999999999999
+              "value": -0.5067999999999999
             },
             {
               "period": 41,
               "date": "2026-06-01",
-              "value": -0.503
+              "value": -0.50575
             },
             {
               "period": 42,
               "date": "2026-07-01",
-              "value": -0.5226
+              "value": -0.5258
             },
             {
               "period": 43,
               "date": "2026-08-01",
-              "value": -0.5405
+              "value": -0.5437500000000001
             },
             {
               "period": 44,
               "date": "2026-09-01",
-              "value": -0.52025
+              "value": -0.52325
             },
             {
               "period": 45,
               "date": "2026-10-01",
-              "value": -0.475
+              "value": -0.476
             },
             {
               "period": 46,
               "date": "2026-11-01",
-              "value": -0.44966666666666666
+              "value": -0.42674999999999996
             }
           ]
         }
@@ -9943,12 +9953,12 @@
         "NFCI"
       ],
       "range": {
-        "minimum": -0.8162499999999999,
-        "maximum": 0.0027999999999999995
+        "minimum": -0.81725,
+        "maximum": 0.0006000000000000004
       },
       "scope_note": "*미국 금융시장 기준",
       "insight": "0 위는 역사 평균보다 긴축적, 0 아래는 완화적인 금융환경입니다.",
-      "conclusion": "금융여건지수는 현재 -0.45로 평균보다 완화적입니다. 위험자산을 지지하지만 상승 과열이 더 이어질 여지도 함께 남깁니다.",
+      "conclusion": "금융여건지수는 현재 -0.43로 평균보다 완화적입니다. 위험자산을 지지하지만 상승 과열이 더 이어질 여지도 함께 남깁니다.",
       "metric_source_ids": [
         "NFCI"
       ],
@@ -12281,7 +12291,12 @@
             {
               "period": 46,
               "date": "2026-11-01",
-              "value": 50.56542670346222
+              "value": 48.81151028562971
+            },
+            {
+              "period": 47,
+              "date": "2026-12-01",
+              "value": 49.58875324410572
             }
           ]
         },
@@ -12533,7 +12548,7 @@
       },
       "scope_note": "*미국 원자재 기준",
       "insight": "유가와 구리가 함께 오르면 두 달 뒤 물가의 상방 위험을 추가 점검합니다.",
-      "conclusion": "유가 +50.6%와 구리 +25.5%가 함께 올라 물가 재가속 위험을 점검할 구간입니다.",
+      "conclusion": "유가 +49.6%와 구리 +25.5%가 함께 올라 물가 재가속 위험을 점검할 구간입니다.",
       "metric_source_ids": [
         "DCOILWTICO",
         "WPU10260314"
@@ -17601,7 +17616,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 382,
       "raw_sha256": "cfdc8867a88fb0753d227354b67d3c10619d6073fcc90f93ba0a248321e37a8f",
@@ -17622,7 +17637,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "d335ffcb6c5e92dd59fed845f5650d62124a7bd4522fbf755355ab015a41957b",
@@ -17643,7 +17658,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "c41624b65b3de00f361cb75dc8c917f3dd4f5f29903a757b3bb81eb429c95214",
@@ -17664,7 +17679,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "820c4fd496881fb3adef393c6541bc7765c7ccae9393dee80c2d98dca2bc9630",
@@ -17685,7 +17700,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "c8bf5626bae11f9ec3ba53dba822486869b4283001001c5bec832e14ee7308f5",
@@ -17706,7 +17721,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "57e0c19c7263e86e49aa0a17e589081eccc44a69e68af7785d0201d07c02cf1d",
@@ -17727,7 +17742,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 382,
       "raw_sha256": "0957bd7b33096717bbf386ab716d547feb97a3b603d27498562131db8a80b931",
@@ -17748,7 +17763,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "db46a88ef69316d8b923ecc52f531b185f7b22816b5b8223843eccdc167589c9",
@@ -17769,7 +17784,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "75ff74f8f1e14f3066f8f5b0b3cd865404b82b8eea230a04cb20ffa81b1793ab",
@@ -17790,7 +17805,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2025-01-01",
       "row_count": 31,
       "raw_sha256": "7d58e253925702f5205712a0e286c5bfb8441ce9e00845c032364b496c0d7bc9",
@@ -17812,7 +17827,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-12-01",
       "row_count": 10561,
       "raw_sha256": "bd728f5f927c3be96ebd1fefc29ac7130b613368adfcf512bf51d70b0912f031",
@@ -17833,11 +17848,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
-      "latest_observation": "2026-11-30",
-      "row_count": 7983,
-      "raw_sha256": "8cb864c98f0f9d373afb5c23d453aba04e6d2d3babd8e5bf3a79a2f951360186",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/8cb864c98f0f9d373afb5c23d453aba04e6d2d3babd8e5bf3a79a2f951360186.bin",
+      "available_at": "2026-12-02T22:58:17+00:00",
+      "latest_observation": "2026-12-02",
+      "row_count": 7985,
+      "raw_sha256": "7b4153ec8fc74ad163aae87d0d374ff14b0ed671639e371dc8c8869ad3ada6dc",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/7b4153ec8fc74ad163aae87d0d374ff14b0ed671639e371dc8c8869ad3ada6dc.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -17854,11 +17869,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
-      "latest_observation": "2026-11-30",
-      "row_count": 7983,
-      "raw_sha256": "0c7e1ec4288b9c9715a30781f02957f60be16d4f527f0098070bf0a8a5597b9e",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/0c7e1ec4288b9c9715a30781f02957f60be16d4f527f0098070bf0a8a5597b9e.bin",
+      "available_at": "2026-12-02T22:58:17+00:00",
+      "latest_observation": "2026-12-02",
+      "row_count": 7985,
+      "raw_sha256": "f714d97abf1f62edfc396fb06a201a77fb0be0ea1e3124dd5d23313a1fb9fb4f",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/f714d97abf1f62edfc396fb06a201a77fb0be0ea1e3124dd5d23313a1fb9fb4f.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -17875,7 +17890,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "a4ab2cdb45a1f3b753ff10669f50f9c5c41bf194c932fc5ea7a3e326c190c7b6",
@@ -17896,7 +17911,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-09-01",
       "row_count": 381,
       "raw_sha256": "b37c189135c586dceb882c7c9aabaa8fc59fbae1874e6690968f9c510cceddb0",
@@ -17917,7 +17932,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 86,
       "raw_sha256": "d823f31ec373375d0936996a4f3d80e2b5f54a1d83567f8be766b32bc2a65dad",
@@ -17938,7 +17953,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-01-01",
       "row_count": 125,
       "raw_sha256": "076c941b2c8cf02a70c37dc498e13670102f938a8ad5a946ea94bde034604a86",
@@ -17959,7 +17974,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 128,
       "raw_sha256": "549018e7149f33d4bd8191f68dfa19e4f71b3f6fcc7dcfe1cae3cf709d4a0c96",
@@ -17980,7 +17995,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "ec285bef5e2e93ec02a5dbb4888afbbb6a1fa69e5c57e5fb5065c4b05096d257",
@@ -18001,7 +18016,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "00d4461fd9410074aa53ec75191eab1442184c906cef242ba10131908ee1ee38",
@@ -18022,7 +18037,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "8020fce47095708803717ec1edfcc70bf5ac36117ea60ba5aeeb30873b50cf91",
@@ -18043,7 +18058,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 381,
       "raw_sha256": "47f06cc662939456938e86db770ccb03c69ecd931ef78128119af92b1ff18a5a",
@@ -18064,7 +18079,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 381,
       "raw_sha256": "1e4b4f4b14ce6c88fcf0bdba70fdf88d5492a8464867d81dc9730ca32784e2db",
@@ -18085,11 +18100,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
-      "latest_observation": "2026-11-20",
-      "row_count": 1664,
-      "raw_sha256": "e955ec0cfd8ab040fc911a6b082f4fb6de9678050cfca90ed8e9211a85e01e59",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/e955ec0cfd8ab040fc911a6b082f4fb6de9678050cfca90ed8e9211a85e01e59.bin",
+      "available_at": "2026-12-02T22:58:17+00:00",
+      "latest_observation": "2026-11-27",
+      "row_count": 1665,
+      "raw_sha256": "4e90dead3446542b3dab3726a99df2b3d5ef766e225fffe2780ea2ff106ebd91",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/4e90dead3446542b3dab3726a99df2b3d5ef766e225fffe2780ea2ff106ebd91.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -18106,7 +18121,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "db53d750408c3dad226327e965fb099205b58d533e8328a5c3bc70a49e41cfc6",
@@ -18127,7 +18142,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 382,
       "raw_sha256": "0eb1ac9e61ef17d179f5cf3108449bf7104ae7695c3b190d2742442f260a6afa",
@@ -18148,7 +18163,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "9d689736fc4bd2a2c3117fa9f820f9a69bed338759c782a4d99abe4f87cb207e",
@@ -18169,11 +18184,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
-      "latest_observation": "2026-11-24",
-      "row_count": 8004,
-      "raw_sha256": "a934fc042037d8fc582b5c31b60e9776325ad33803afe298ceede0c51ca258be",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/a934fc042037d8fc582b5c31b60e9776325ad33803afe298ceede0c51ca258be.bin",
+      "available_at": "2026-12-02T22:58:17+00:00",
+      "latest_observation": "2026-12-01",
+      "row_count": 8008,
+      "raw_sha256": "a05cb2903ae691b2c64c24692f338004d3dbd6d50cae9d688da651d7963f5324",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/a05cb2903ae691b2c64c24692f338004d3dbd6d50cae9d688da651d7963f5324.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred",
       "history_coverage": {
@@ -18811,9 +18826,9 @@
           "2026-08-18T08:26:51+00:00"
         ],
         "semantics": "archived_observations_unavailable_in_current_release_not_current_release_values",
-        "current_release_count": 7384,
-        "current_release_endpoint": "2026-11-24",
-        "current_release_raw_sha256": "a934fc042037d8fc582b5c31b60e9776325ad33803afe298ceede0c51ca258be",
+        "current_release_count": 7388,
+        "current_release_endpoint": "2026-12-01",
+        "current_release_raw_sha256": "a05cb2903ae691b2c64c24692f338004d3dbd6d50cae9d688da651d7963f5324",
         "archive_rebound_to_current_receipt": false
       }
     },
@@ -18830,7 +18845,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 381,
       "raw_sha256": "8ae2f27998b44cbcd403608af0d70ecaedf056dc97a719532466fd6c69f1e9c9",
@@ -18851,7 +18866,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "79b84833c97263b5cc6bc8baae9fc905b9c327d7a5efe511413ad75d900f95ad",
@@ -18873,11 +18888,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
-      "latest_observation": "2026-11-30",
-      "row_count": 981,
-      "raw_sha256": "19908e9f0c7ec710ecb689b11cb4ee77b326e98dc510ff98ce59d247a10a6c57",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/19908e9f0c7ec710ecb689b11cb4ee77b326e98dc510ff98ce59d247a10a6c57.bin",
+      "available_at": "2026-12-02T22:58:17+00:00",
+      "latest_observation": "2026-12-01",
+      "row_count": 982,
+      "raw_sha256": "67a9af0662f678237ad4bf15ce2b9f47464a6cb6814ee5a7a409563e76cd0672",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/67a9af0662f678237ad4bf15ce2b9f47464a6cb6814ee5a7a409563e76cd0672.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -18895,7 +18910,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-12-01",
       "row_count": 1431,
       "raw_sha256": "6facd0bc110ede0873d860778b336f03787338b159e20e181d354bb608a79747",
@@ -18917,7 +18932,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-12-01",
       "row_count": 1738,
       "raw_sha256": "ba3b66f08f6443860e546b893554afccd79d2b5c7f3ad4bae2bfaf39f983619b",
@@ -18939,7 +18954,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 82,
       "raw_sha256": "d27583989c1b9220cad143879017e229be6a0d40c547c2685e32b91e43763ac9",
@@ -18961,7 +18976,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 730,
       "raw_sha256": "de0bca103493480fb7a7a1902e6858ad0797c936025b503e148da475665eaa2d",
@@ -18983,7 +18998,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 242,
       "raw_sha256": "668cfc7020db17069cccb95a2975c5fe9db791beeabe2dd30876abfc9dcd6074",
@@ -19004,7 +19019,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 382,
       "raw_sha256": "0fd7b5535a0aa6c9a658057374c78b35635de3cc8c723e3c9f571f51181c4e68",
@@ -19025,7 +19040,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "3606fe2e1ed91d716a2121e098d3886c18368ab435bcd3334d096cf428d4bb39",
@@ -19046,7 +19061,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "ed65046915b6d054cf0e284be04eee82d528c198ba07799a14d4f94230f3260c",
@@ -19067,7 +19082,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "1abeee6088677a639c68243409835c8dcd0cba6b94bace43358f8a71817c224f",
@@ -19087,7 +19102,7 @@
       "policy_source_id": "sec_edgar",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-06-01",
       "row_count": 106,
       "raw_sha256": "8499e48223bb72d93cd5919a4f3b2f84776d020b120e3133d992841da5ba5450",
@@ -19106,7 +19121,7 @@
       "policy_source_id": "federal_reserve_board",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "b63af9755437df0fb88b7cf346f8f9eaeb22bf1aa2b5df1709334135c43de4b6",
@@ -19127,7 +19142,7 @@
       "policy_source_id": "federal_reserve_board",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "b63af9755437df0fb88b7cf346f8f9eaeb22bf1aa2b5df1709334135c43de4b6",
@@ -19146,7 +19161,7 @@
       "policy_source_id": "federal_reserve_board",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "b63af9755437df0fb88b7cf346f8f9eaeb22bf1aa2b5df1709334135c43de4b6",
@@ -19165,7 +19180,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19184,7 +19199,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19203,7 +19218,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19222,7 +19237,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19241,7 +19256,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-02T12:52:30+00:00",
+      "available_at": "2026-12-02T22:58:17+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 154,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19308,7 +19323,7 @@
           "theme_foreign_added": 10
         }
       ],
-      "available_at": "2026-12-02T12:51:35+00:00"
+      "available_at": "2026-12-02T22:57:28+00:00"
     }
   ],
   "reference_statistics": {
