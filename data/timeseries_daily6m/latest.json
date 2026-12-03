@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-02T06:34:22.777210+00:00",
-  "content_hash": "f1bf38dfd23bbe3614e29089c66cfb371e14ecae4683a288f5d66ca011db4199",
+  "as_of": "2026-12-03T10:41:13.737360+00:00",
+  "content_hash": "36d49aa139b1968cc7b4fe04eac327d1bba0a6a08f0f75326209513a44ceb221",
   "model_id": "research.nasdaq_daily6m_varx_v1",
   "numbers_visible": true,
-  "run_content_hash": "253e7b396431ac61398eea6aad1153f6918f3119f444827550c48bcaa18d9251",
-  "run_id": "daily6m-9ee6e3f059e4feae93809ef5",
-  "run_path": "data/timeseries_daily6m/runs/daily6m-9ee6e3f059e4feae93809ef5.json",
+  "run_content_hash": "b216dcb713cd89a576a40c9e4a955fd9ced5d1da3454e9a0dee126f7240d83fe",
+  "run_id": "daily6m-3fbe210abd36c838a4ed2508",
+  "run_path": "data/timeseries_daily6m/runs/daily6m-3fbe210abd36c838a4ed2508.json",
   "schema_version": 1,
   "status": "research_preview"
 }
