@@ -1,20 +1,20 @@
 {
   "as_of": "2026-08-14",
-  "backtest_run_id": "tsv5-research-552cbc0ef29c3e14c47b7550",
+  "backtest_run_id": "tsv5-research-bd973db22f1a6ee745927902",
   "combined_with_existing_models": false,
-  "content_hash": "65736ef201352ddb5ffb12928028d44bec36d8968647f54cdfcca16fa846cef4",
+  "content_hash": "6820b3a980cbef7d76238b0558271f898719e37358174c8fcf41004170ac055b",
   "footnote": "*미국 시장·미국 공식 거시자료 기준",
   "horizons": {},
-  "knowledge_cutoff": "2026-12-02T17:54:58.102782+00:00",
+  "knowledge_cutoff": "2026-12-03T21:54:05.654235+00:00",
   "label": "연구모델 · 기존 전망과 미결합",
   "model_id": "shadow.nasdaq_pit_hybrid_distribution_v5",
   "model_version": 5,
   "numbers_visible": false,
   "operational_gate": {
-    "missing_completed_sessions": 76,
+    "missing_completed_sessions": 77,
     "pass": false,
     "reasons": [
-      "NASDAQ target is 76 completed XNAS sessions stale"
+      "NASDAQ target is 77 completed XNAS sessions stale"
     ]
   },
   "path": {},
@@ -26,10 +26,10 @@
         "baseline_crps": 0.007204831088220281,
         "baseline_p10_p90_coverage": 0.8566978193146417,
         "count": 963,
-        "improvement": -0.03632385042575722,
+        "improvement": -0.03632385042596585,
         "lower_miss_share": 0.4842105263157895,
-        "mean_width": 0.03363322028210393,
-        "model_crps": 0.00746653829501164,
+        "mean_width": 0.03363322028212202,
+        "model_crps": 0.007466538295013143,
         "p10_p90_coverage": 0.8026998961578401,
         "p25_p75_coverage": 0.514018691588785
       },
@@ -37,10 +37,10 @@
         "baseline_crps": 0.030049342246009376,
         "baseline_p10_p90_coverage": 0.8753894080996885,
         "count": 963,
-        "improvement": -0.002748464492223485,
+        "improvement": -0.0027484644922227924,
         "lower_miss_share": 0.5320197044334976,
         "mean_width": 0.13410015892564997,
-        "model_crps": 0.030131931796187204,
+        "model_crps": 0.030131931796187183,
         "p10_p90_coverage": 0.7892004153686397,
         "p25_p75_coverage": 0.5129802699896158
       },
@@ -48,10 +48,10 @@
         "baseline_crps": 0.015113823779926854,
         "baseline_p10_p90_coverage": 0.8618899273104881,
         "count": 963,
-        "improvement": -0.013298918012394849,
+        "improvement": -0.013298918012425838,
         "lower_miss_share": 0.5285714285714286,
-        "mean_width": 0.0666254149243082,
-        "model_crps": 0.015314821283229885,
+        "mean_width": 0.06662541492431684,
+        "model_crps": 0.015314821283230353,
         "p10_p90_coverage": 0.7819314641744548,
         "p25_p75_coverage": 0.48494288681204567
       },
@@ -59,10 +59,10 @@
         "baseline_crps": 0.05181759765633686,
         "baseline_p10_p90_coverage": 0.8701973001038421,
         "count": 963,
-        "improvement": -0.037467191069646,
+        "improvement": -0.03746719106965913,
         "lower_miss_share": 0.4979253112033195,
-        "mean_width": 0.22423551206823525,
-        "model_crps": 0.053759057488496874,
+        "mean_width": 0.22423551206823855,
+        "model_crps": 0.053759057488497554,
         "p10_p90_coverage": 0.7497403946002077,
         "p25_p75_coverage": 0.46625129802699894
       }
@@ -74,10 +74,10 @@
             "baseline_crps": 0.041988047615655145,
             "baseline_p10_p90_coverage": 0.8136645962732919,
             "count": 322,
-            "improvement": -0.05965523188185609,
+            "improvement": -0.059655231881855765,
             "lower_miss_share": 1.0,
-            "mean_width": 0.13539577586100562,
-            "model_crps": 0.04449285433243347,
+            "mean_width": 0.13539577586100568,
+            "model_crps": 0.044492854332433454,
             "p10_p90_coverage": 0.6645962732919255,
             "p25_p75_coverage": 0.37888198757763975
           },
@@ -85,10 +85,10 @@
             "baseline_crps": 0.024052051873113992,
             "baseline_p10_p90_coverage": 0.906396255850234,
             "count": 641,
-            "improvement": 0.04715552976537023,
+            "improvement": 0.047155529765371525,
             "lower_miss_share": 0.0,
-            "mean_width": 0.13344931859306883,
-            "model_crps": 0.022917864625093137,
+            "mean_width": 0.13344931859306877,
+            "model_crps": 0.022917864625093105,
             "p10_p90_coverage": 0.8517940717628705,
             "p25_p75_coverage": 0.5803432137285491
           }
@@ -97,10 +97,10 @@
           "baseline_crps": 0.06343534447127687,
           "baseline_p10_p90_coverage": 0.5020746887966805,
           "count": 241,
-          "improvement": 0.0006601788598793841,
+          "improvement": 0.0006601788598798217,
           "lower_miss_share": 0.4928571428571429,
-          "mean_width": 0.1507557665885048,
-          "model_crps": 0.06339346579788777,
+          "mean_width": 0.15075576658850479,
+          "model_crps": 0.06339346579788774,
           "p10_p90_coverage": 0.4190871369294606,
           "p25_p75_coverage": 0.024896265560165973
         },
@@ -120,10 +120,10 @@
             "baseline_crps": 0.0255292154696682,
             "baseline_p10_p90_coverage": 0.9025367156208278,
             "count": 749,
-            "improvement": -0.004866346329385078,
+            "improvement": -0.004866346329383719,
             "lower_miss_share": 0.5128205128205128,
-            "mean_width": 0.12057753050066268,
-            "model_crps": 0.0256534494736611,
+            "mean_width": 0.12057753050066264,
+            "model_crps": 0.025653449473661067,
             "p10_p90_coverage": 0.7917222963951935,
             "p25_p75_coverage": 0.520694259012016
           },
@@ -168,10 +168,10 @@
             "baseline_crps": 0.08045569473303624,
             "baseline_p10_p90_coverage": 0.7867647058823529,
             "count": 272,
-            "improvement": -0.07058287861671109,
+            "improvement": -0.07058287861671127,
             "lower_miss_share": 1.0,
-            "mean_width": 0.23254693480344296,
-            "model_crps": 0.0861344892684013,
+            "mean_width": 0.23254693480344363,
+            "model_crps": 0.08613448926840131,
             "p10_p90_coverage": 0.5955882352941176,
             "p25_p75_coverage": 0.3860294117647059
           },
@@ -179,10 +179,10 @@
             "baseline_crps": 0.04054471429184738,
             "baseline_p10_p90_coverage": 0.9030390738060782,
             "count": 691,
-            "improvement": -0.011600124672454986,
+            "improvement": -0.01160012467247809,
             "lower_miss_share": 0.07633587786259542,
-            "mean_width": 0.22096386665003478,
-            "model_crps": 0.04101503803244188,
+            "mean_width": 0.22096386665003914,
+            "model_crps": 0.041015038032442816,
             "p10_p90_coverage": 0.8104196816208393,
             "p25_p75_coverage": 0.49782923299565845
           }
@@ -191,10 +191,10 @@
           "baseline_crps": 0.1086554497614901,
           "baseline_p10_p90_coverage": 0.48132780082987553,
           "count": 241,
-          "improvement": 0.02127574703658599,
+          "improvement": 0.021275747036564277,
           "lower_miss_share": 0.4041095890410959,
-          "mean_width": 0.24859742120456513,
-          "model_crps": 0.10634372389821815,
+          "mean_width": 0.24859742120456918,
+          "model_crps": 0.10634372389822051,
           "p10_p90_coverage": 0.3941908713692946,
           "p25_p75_coverage": 0.04979253112033195
         },
@@ -214,10 +214,10 @@
             "baseline_crps": 0.04313402110185246,
             "baseline_p10_p90_coverage": 0.8945260347129506,
             "count": 749,
-            "improvement": -0.07181303448313393,
+            "improvement": -0.07181303448313957,
             "lower_miss_share": 0.4842105263157895,
-            "mean_width": 0.20186710386280332,
-            "model_crps": 0.046231606046636016,
+            "mean_width": 0.20186710386280765,
+            "model_crps": 0.04623160604663626,
             "p10_p90_coverage": 0.7463284379172229,
             "p25_p75_coverage": 0.45260347129506007
           },
@@ -225,10 +225,10 @@
             "baseline_crps": 0.13891834013067655,
             "baseline_p10_p90_coverage": 0.3333333333333333,
             "count": 9,
-            "improvement": 0.2509038038328558,
+            "improvement": 0.25090380383244915,
             "lower_miss_share": 0.0,
-            "mean_width": 0.1588530270147065,
-            "model_crps": 0.10406320016974334,
+            "mean_width": 0.15885302701468632,
+            "model_crps": 0.10406320016979984,
             "p10_p90_coverage": 0.2222222222222222,
             "p25_p75_coverage": 0.2222222222222222
           },
@@ -236,10 +236,10 @@
             "baseline_crps": 0.045533243141750064,
             "baseline_p10_p90_coverage": 0.9130434782608695,
             "count": 92,
-            "improvement": 0.03734599625675043,
+            "improvement": 0.03734599625676079,
             "lower_miss_share": 0.1,
-            "mean_width": 0.2752333693347164,
-            "model_crps": 0.04383275881382056,
+            "mean_width": 0.2752333693347182,
+            "model_crps": 0.04383275881382009,
             "p10_p90_coverage": 0.8913043478260869,
             "p25_p75_coverage": 0.5760869565217391
           },
@@ -247,10 +247,10 @@
             "baseline_crps": 0.0755899155946913,
             "baseline_p10_p90_coverage": 0.74,
             "count": 50,
-            "improvement": -0.005205856466522225,
+            "improvement": -0.005205856466523878,
             "lower_miss_share": 0.9333333333333333,
-            "mean_width": 0.2956522664448529,
-            "model_crps": 0.0759834258455938,
+            "mean_width": 0.2956522664448528,
+            "model_crps": 0.07598342584559392,
             "p10_p90_coverage": 0.7,
             "p25_p75_coverage": 0.44
           }
@@ -258,10 +258,10 @@
       }
     },
     "lineage_linkage": 1.0,
-    "long_horizon_mean_improvement": -0.020107827780934742,
+    "long_horizon_mean_improvement": -0.02010782778094096,
     "paired_loss_difference_90_ci": [
-      -0.000283793823383853,
-      0.002354700128173554
+      -0.0002837938233832924,
+      0.0023547001281737042
     ],
     "pass": false,
     "pit_leakage_count": 0,
@@ -274,7 +274,7 @@
       "stress-regime coverage gate failed",
       "p10-p90 coverage range gate failed"
     ],
-    "sign_side_max_underperformance": 0.07058287861671109
+    "sign_side_max_underperformance": 0.07058287861671127
   },
   "schema_version": 5,
   "status": "shadow_validation_hold"
