@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "dataset_id": "ai_capital_intensity_v1",
-  "asof": "2026-11-05",
-  "generated_at": "2026-11-05T12:32:13+00:00",
+  "asof": "2026-12-03",
+  "generated_at": "2026-12-03T02:04:01+00:00",
   "gate": "D2",
   "probability_space": "reference_only",
   "model_use": false,
@@ -423,7 +423,7 @@
         }
       },
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
-      "source_fingerprint": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0"
+      "source_fingerprint": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
     },
     {
       "company": "META",
@@ -562,7 +562,7 @@
         }
       },
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
-      "source_fingerprint": "83c9002a70c6ecbcbe2c4dbcd7020bdacf027f514f29d1560dee3527d2bf55c8"
+      "source_fingerprint": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
     }
   ],
   "receipts": [
@@ -570,28 +570,28 @@
       "source": "sec_edgar",
       "request_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
       "response_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
-      "fetched_at": "2026-11-05T12:32:11+00:00",
+      "fetched_at": "2026-12-03T02:03:59+00:00",
       "revision_vintage": "sec_filing_native"
     },
     {
       "source": "sec_edgar",
       "request_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
       "response_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
-      "fetched_at": "2026-11-05T12:32:12+00:00",
+      "fetched_at": "2026-12-03T02:04:00+00:00",
       "revision_vintage": "sec_filing_native"
     },
     {
       "source": "sec_edgar",
       "request_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
-      "response_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
-      "fetched_at": "2026-11-05T12:32:12+00:00",
+      "response_sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+      "fetched_at": "2026-12-03T02:04:00+00:00",
       "revision_vintage": "sec_filing_native"
     },
     {
       "source": "sec_edgar",
       "request_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
-      "response_sha256": "83c9002a70c6ecbcbe2c4dbcd7020bdacf027f514f29d1560dee3527d2bf55c8",
-      "fetched_at": "2026-11-05T12:32:13+00:00",
+      "response_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+      "fetched_at": "2026-12-03T02:04:00+00:00",
       "revision_vintage": "sec_filing_native"
     }
   ],

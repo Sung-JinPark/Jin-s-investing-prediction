@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asof": "2026-11-05",
-  "generated_at": "2026-11-05T12:32:52+00:00",
+  "asof": "2026-12-03",
+  "generated_at": "2026-12-03T02:04:47+00:00",
   "status": "partial",
   "probability_space": "reference_only",
   "scope": "L1-1_preparation_only",
@@ -637,29 +637,29 @@
     {
       "source": "sec_edgar_submissions",
       "request_url": "https://data.sec.gov/submissions/CIK0000789019.json",
-      "response_sha256": "db42e56e7bde9bef8b5aba803b3c7377e7ccdd9039738aae3c2964c46a0c56a1",
-      "fetched_at": "2026-11-05T12:32:52+00:00",
+      "response_sha256": "ea3a0f282a4238dae9b13a6edcfe43728876e9493dd419583232139ec6dd53aa",
+      "fetched_at": "2026-12-03T02:04:47+00:00",
       "revision_vintage": "sec_filing_native"
     },
     {
       "source": "sec_edgar_submissions",
       "request_url": "https://data.sec.gov/submissions/CIK0001018724.json",
-      "response_sha256": "d7caa857f0ad2a6e53e662c641e242663218f3678844616040a9e0dc1947d5fe",
-      "fetched_at": "2026-11-05T12:32:52+00:00",
+      "response_sha256": "4a8fbddc2ba1e16e8b198eceaae63778156b13739d1490d9060190c54d62889a",
+      "fetched_at": "2026-12-03T02:04:47+00:00",
       "revision_vintage": "sec_filing_native"
     },
     {
       "source": "sec_edgar_submissions",
       "request_url": "https://data.sec.gov/submissions/CIK0001652044.json",
-      "response_sha256": "b9757702a2fefeb23bf114350f3ceeafba8c7f8e6438526819c77031c83f8340",
-      "fetched_at": "2026-11-05T12:32:52+00:00",
+      "response_sha256": "cab67b55f697f2a15015e6945fb88e435bd279894c0a7f374b595d1670d00a3b",
+      "fetched_at": "2026-12-03T02:04:47+00:00",
       "revision_vintage": "sec_filing_native"
     },
     {
       "source": "sec_edgar_submissions",
       "request_url": "https://data.sec.gov/submissions/CIK0001326801.json",
-      "response_sha256": "35d1c81277a82712aefa685205e3f73cec84de1b26c1c9ba8ac9ccdbf56e8e02",
-      "fetched_at": "2026-11-05T12:32:52+00:00",
+      "response_sha256": "2591c3bdedd544c7075b44231fa4fb5bc3401b47c4a995c97e176967fc073d62",
+      "fetched_at": "2026-12-03T02:04:47+00:00",
       "revision_vintage": "sec_filing_native"
     }
   ],

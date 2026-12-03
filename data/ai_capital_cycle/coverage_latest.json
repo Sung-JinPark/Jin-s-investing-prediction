@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asof": "2026-11-05",
-  "generated_at": "2026-11-05T12:32:13+00:00",
+  "asof": "2026-12-03",
+  "generated_at": "2026-12-03T02:04:01+00:00",
   "probability_space": "reference_only",
   "model_version": "2026-08-03.v1",
   "gate": "D2",
@@ -26,11 +26,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -47,11 +47,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -75,11 +75,11 @@
               "priority": 2,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -136,11 +136,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -157,11 +157,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -180,11 +180,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -202,11 +202,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -237,11 +237,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -258,11 +258,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -286,11 +286,11 @@
               "priority": 2,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -346,11 +346,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -367,11 +367,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -390,11 +390,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true
@@ -412,11 +412,11 @@
               "priority": 1,
               "status": "collected",
               "max_period": "2026-09-30",
-              "age_days": 36
+              "age_days": 64
             }
           ],
           "max_period": "2026-09-30",
-          "recency_days": 36,
+          "recency_days": 64,
           "recency_guard_days": 400,
           "unit": "USD",
           "coverage_eligible": true

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "dataset_id": "registered_debt_offerings_v1",
-  "generated_at": "2026-11-05T12:32:48+00:00",
-  "asof": "2026-11-05",
+  "generated_at": "2026-12-03T02:04:43+00:00",
+  "asof": "2026-12-03",
   "window": {
     "start": "2025-01-01",
-    "end": "2026-11-05"
+    "end": "2026-12-03"
   },
   "gate": "D2",
   "probability_space": "reference_only",
@@ -30,16 +30,16 @@
     {
       "company": "GOOGL",
       "cik": "0001652044",
-      "debt_amount_usd": 116835212746.47,
-      "filings_parsed": 11,
-      "filings_skipped": 29,
+      "debt_amount_usd": 121017784005.38,
+      "filings_parsed": 12,
+      "filings_skipped": 31,
       "coverage": "measured"
     },
     {
       "company": "META",
       "cik": "0001326801",
-      "debt_amount_usd": 69916565000.0,
-      "filings_parsed": 3,
+      "debt_amount_usd": 79978379000.0,
+      "filings_parsed": 4,
       "filings_skipped": 12,
       "coverage": "measured"
     },
@@ -60,7 +60,7 @@
       "coverage": "measured"
     }
   ],
-  "total_debt_amount_usd": 272356647746.47,
+  "total_debt_amount_usd": 286601033005.38,
   "ai_attribution": "not_inferred",
   "measured_issuers": [
     "GOOGL",
