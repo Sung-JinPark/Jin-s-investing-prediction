@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "statistics_approach_alert_notify_state_v1",
-  "checked_at": "2026-12-04T11:18:24+00:00",
+  "checked_at": "2026-12-04T15:03:09+00:00",
   "statuses": {
     "m2_nasdaq": "ok",
     "margin_credit_proxy": "ok",
