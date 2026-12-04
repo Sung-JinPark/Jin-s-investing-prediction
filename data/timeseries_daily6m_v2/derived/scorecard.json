@@ -1,33 +1,33 @@
 {
-  "as_of": "2026-12-04T04:52:27.811838+00:00",
+  "as_of": "2026-12-04T11:28:47.765418+00:00",
   "descriptive": {
     "inputs_differ_sensitivity": {
       "main": {
-        "n_rows": 22,
-        "qs5_mean_delta": -0.0017063341095829643
+        "n_rows": 24,
+        "qs5_mean_delta": -0.0018287740888817596
       },
       "term_structure": {
-        "n_rows": 22,
-        "qs5_mean_delta": -0.00172573558451989
+        "n_rows": 24,
+        "qs5_mean_delta": -0.0018456575927331843
       },
       "zero_drift": {
-        "n_rows": 22,
-        "qs5_mean_delta": 3.995269063236464e-06
+        "n_rows": 24,
+        "qs5_mean_delta": 9.084610326278739e-05
       }
     },
     "lead_buckets": {
       "1-21": {
         "main": {
-          "mean_delta": -0.00012640065316740326,
-          "n_rows": 91
+          "mean_delta": -6.727300038016349e-05,
+          "n_rows": 102
         },
         "term_structure": {
-          "mean_delta": -0.00015313097787413276,
-          "n_rows": 91
+          "mean_delta": -0.00010972191430813452,
+          "n_rows": 102
         },
         "zero_drift": {
-          "mean_delta": -0.0005849917791767317,
-          "n_rows": 91
+          "mean_delta": -0.0003827190047836379,
+          "n_rows": 102
         }
       },
       "22-63": {
@@ -61,56 +61,56 @@
     },
     "note": "dependence underestimated (overlapping windows) — not a label basis; r1 rule false-rejection 0.29-0.46",
     "post_verdict_v1_revisions": 0,
-    "representative_runs": 13,
+    "representative_runs": 14,
     "target_date_equal": {
       "main": {
         "block_bootstrap_ci90": [
-          -0.0003305281463556297,
-          -4.256801845252255e-05
+          -0.0003023947372285775,
+          1.0410015280979985e-05
         ],
-        "max_single_date_share": 0.212738619408572,
-        "mean_delta": -0.00018248746623720724,
-        "n_dates": 14
+        "max_single_date_share": 0.1958354409041024,
+        "mean_delta": -0.0001421967054610478,
+        "n_dates": 15
       },
       "term_structure": {
         "block_bootstrap_ci90": [
-          -0.0003147829906041636,
-          -7.627864051439852e-05
+          -0.0002916186353821694,
+          -3.715092899811151e-05
         ],
-        "max_single_date_share": 0.2175749926419412,
-        "mean_delta": -0.0001918077199578713,
-        "n_dates": 14
+        "max_single_date_share": 0.2052960692514559,
+        "mean_delta": -0.00016239457664482307,
+        "n_dates": 15
       },
       "zero_drift": {
         "block_bootstrap_ci90": [
-          -0.0011285152338526578,
-          -0.00017017298334913566
+          -0.0010454065507117796,
+          -6.491076109559153e-06
         ],
-        "max_single_date_share": 0.22458639842842812,
-        "mean_delta": -0.0006594280957253944,
-        "n_dates": 14
+        "max_single_date_share": 0.20745690230942637,
+        "mean_delta": -0.0005294243231791469,
+        "n_dates": 15
       }
     },
     "twin_contrasts": {
       "term_structure_minus_main": {
-        "mean": -2.673032470672951e-05,
-        "n_rows": 91
+        "mean": -4.244891392797104e-05,
+        "n_rows": 102
       },
       "zero_drift_minus_main": {
-        "mean": -0.00045859112600932846,
-        "n_rows": 91
+        "mean": -0.0003154460044034744,
+        "n_rows": 102
       }
     }
   },
   "footnote": "연구 섀도 · 비공개 · 라벨은 verdicts 에서만 · 참고 의견, 매매 신호 아님",
-  "n_pairs_missing": 1,
-  "n_runs": 13,
+  "n_pairs_missing": 3,
+  "n_runs": 14,
   "pair_eligibility": {
     "rule": "r3",
     "runs": {
       "excluded": 2,
       "identical_inputs": 6,
-      "tolerance_equivalent": 5
+      "tolerance_equivalent": 6
     }
   },
   "phase_origin": "2026-11-10",
@@ -119,8 +119,8 @@
   "schema_version": 1,
   "thinned": {
     "h1": {
-      "blocking_origin": null,
-      "blocking_sessions_behind": null,
+      "blocking_origin": "2026-12-03",
+      "blocking_sessions_behind": 0,
       "by_arm": {
         "main": {
           "ci90": [
@@ -226,9 +226,9 @@
         }
       },
       "n_excluded": 2,
-      "n_missing": 1,
+      "n_missing": 3,
       "n_no_target": 0,
-      "n_pending_blocking": 0,
+      "n_pending_blocking": 1,
       "n_scored": 11,
       "n_target": 50,
       "n_tolerance_equivalent": 5
@@ -409,7 +409,7 @@
         }
       },
       "n_excluded": 1,
-      "n_missing": 0,
+      "n_missing": 1,
       "n_no_target": 0,
       "n_pending_blocking": 0,
       "n_scored": 2,
