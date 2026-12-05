@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-03",
-  "content_hash": "81b97644f25effff14c35d0b96d96c1a1bd4533282e3183da4e8746f85e62c59",
+  "content_hash": "8964ec5e0aa87a10e4a9ce1c06006b75077f1a194eb7e5dd121b56340b9e4431",
   "daily": {
     "anchor": {
       "provisional": false,
@@ -81,17 +81,17 @@
       "probability_up": 0.69
     }
   },
-  "knowledge_cutoff": "2026-12-05T05:38:01+00:00",
+  "knowledge_cutoff": "2026-12-05T07:55:32+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 29.634028,
+        "age_hours": 7.925979,
         "expected_observation": "2026-12-03",
         "group": "NASDAQCOM",
         "next_publication_deadline": "2026-12-05T15:00:00+00:00",
-        "observation_time": "2026-12-03",
+        "observation_time": "2026-12-04",
         "policy_id": "forecast-source-freshness-v1",
         "policy_sha256": "fa15e7be79bc7da593b310f6e04b92e6aab6d350b8129cda36f5c39eab32fb56",
         "provisional": false,
@@ -101,7 +101,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 5.634028,
+        "age_hours": 7.925979,
         "expected_observation": "2026-12-03",
         "group": "VIX",
         "next_publication_deadline": "2026-12-05T15:00:00+00:00",
@@ -115,7 +115,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 29.634028,
+        "age_hours": 31.925979,
         "expected_observation": "2026-12-03",
         "group": "DGS2",
         "next_publication_deadline": "2026-12-07T23:15:00+00:00",
@@ -129,7 +129,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 29.634028,
+        "age_hours": 31.925979,
         "expected_observation": "2026-12-03",
         "group": "DGS10",
         "next_publication_deadline": "2026-12-07T23:15:00+00:00",
@@ -143,7 +143,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 173.634028,
+        "age_hours": 175.925979,
         "expected_observation": "2026-11-27",
         "group": "DTWEXBGS_or_DTWEXB",
         "next_publication_deadline": "2026-12-07T23:15:00+00:00",
