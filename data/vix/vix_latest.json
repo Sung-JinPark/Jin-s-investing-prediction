@@ -4,24 +4,16 @@
   "source": "Cboe Global Markets official VIX daily prices",
   "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
   "source_field": "CLOSE",
-  "observed_date": "2026-12-02",
-  "generated_at": "2026-12-03T22:59:51+00:00",
-  "level": 18.38,
-  "band": "calm",
-  "band_label": "평시",
-  "change_1d": -0.88,
-  "week_ago": 28.29,
-  "month_ago": 21.15,
-  "year_ago": 16.59,
+  "observed_date": "2026-12-04",
+  "generated_at": "2026-12-05T05:34:28+00:00",
+  "level": 21.67,
+  "band": "watch",
+  "band_label": "경계",
+  "change_1d": 3.21,
+  "week_ago": 23.81,
+  "month_ago": 16.61,
+  "year_ago": 15.78,
   "trail": [
-    {
-      "d": "2026-06-02",
-      "v": 15.77
-    },
-    {
-      "d": "2026-06-03",
-      "v": 16.06
-    },
     {
       "d": "2026-06-04",
       "v": 15.4
@@ -541,6 +533,14 @@
     {
       "d": "2026-12-02",
       "v": 18.38
+    },
+    {
+      "d": "2026-12-03",
+      "v": 18.46
+    },
+    {
+      "d": "2026-12-04",
+      "v": 21.67
     }
   ],
   "trail_min": 14.21,
@@ -585,8 +585,8 @@
   ],
   "hard_rule": {
     "level": 25.0,
-    "distance": 6.62,
+    "distance": 3.33,
     "breached": false
   },
-  "stale_days": 2
+  "stale_days": 1
 }
