@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-27",
-  "content_hash": "503d74e0e1d080621b2675d1e170a97b63ea3c829fa47da32a9ea2e0aa52219f",
+  "content_hash": "7801a8f65050dc807e6bb0fd88e305dae0180f9bb7c4ab2fc405dfadbe0f4438",
   "display_state": "research_reference",
   "footnote": "*미국 시장·미국 공식 거시자료 기준 · 참고 의견",
   "gate": {
@@ -43,41 +43,41 @@
       "probability_up": 0.685
     }
   },
-  "knowledge_cutoff": "2026-12-05T08:03:30+00:00",
+  "knowledge_cutoff": "2026-12-05T11:51:05+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 8.058696593333334,
+        "age_hours": 11.851889215833333,
         "group": "NASDAQCOM",
         "limit_hours": 48.0,
         "observation_time": "2026-12-04",
         "status": "fresh"
       },
       {
-        "age_hours": 8.058696593333334,
+        "age_hours": 11.851889215833333,
         "group": "VIX",
         "limit_hours": 48.0,
         "observation_time": "2026-12-04",
         "status": "fresh"
       },
       {
-        "age_hours": 32.05869659333334,
+        "age_hours": 35.85188921583333,
         "group": "DGS2",
         "limit_hours": 48.0,
         "observation_time": "2026-12-03",
         "status": "fresh"
       },
       {
-        "age_hours": 32.05869659333334,
+        "age_hours": 35.85188921583333,
         "group": "DGS10",
         "limit_hours": 48.0,
         "observation_time": "2026-12-03",
         "status": "fresh"
       },
       {
-        "age_hours": 176.05869659333334,
+        "age_hours": 179.85188921583335,
         "group": "DTWEXBGS_or_DTWEXB",
         "limit_hours": 216.0,
         "observation_time": "2026-11-27",
