@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_at": "2026-12-05T17:32:47+00:00",
+  "baseline_at": "2026-12-05T23:28:40+00:00",
   "files": {
     "calibration/benchmark_ledger.csv": "6a23056eeca872c5a9a07b985d953c32bf768b5eed390719588e5d0385aef7fb",
     "calibration/corrections.csv": "cf777217ef95d01838e8b636fc35dcea4373ed49c155dab59ea87368bccd6bb3",
@@ -129,7 +129,7 @@
     "data/mts_research/ledgers/exposures.jsonl": "8a3aac5011e8d253ede9898417c10e4c1652096dac50a9b22ab19cb305c0fd46",
     "data/mts_research/ledgers/fed_ebp_v1.jsonl": "46e458110e248496c2ac3d4eeec4abe34ed2fd04d8e50a667d60cec557d651ab",
     "data/mts_research/ledgers/v8_live_monitor.jsonl": "c8562939c9bbe830a158eee21aabad0a15859c0ddf2fd8d56a7e25cb1c472496",
-    "data/mts_research/ledgers/v8_xnas_label_diagnostics.jsonl": "ae71d4dfee10ad1ede53e86de6501f8f75a0673e23ee911e50480aafa9d0db2d",
+    "data/mts_research/ledgers/v8_xnas_label_diagnostics.jsonl": "5000b7173a5d08e63a81cdf6a6a81d56c8770c3751624b22ebf6d58dc5cb1442",
     "data/rate_events/archive/2026-07-31.json": "3f4d9b8ac58cf488b20bb7ecdfe1d314aa662abb1728726c5ffbad79d0a837be",
     "data/rate_events/archive/2026-08-03.json": "b7640421a41f082617d8ceba4840cc51858cceda2b5df0e04ea25f9a8984362d",
     "data/rate_events/archive/2026-08-03_CORR-260804-007.json": "7032ee8453f64bd94668ed0d7ef3d28a1df8747aa3add52e10499a983bbde43c",
@@ -668,8 +668,8 @@
     "data/timeseries_v15_vol/constants/v15_vol_constants.json": "f29cff0b41a30935e7d621662c3cd23d2181306db9d09e9ae6bc61c967840593",
     "data/timeseries_v15_vol/ledgers/approvals.jsonl": "828f28350e85a49e3b56b852d6ac04bc809b1f88421e9cc2c0e9a3e533b7b8f7",
     "data/timeseries_v15_vol/ledgers/arming.jsonl": "0a15113d44a36aed71410641f1de1c6734123927b0da1590b547f598d280b77a",
-    "data/timeseries_v15_vol/ledgers/vol15_shadow.jsonl": "3854e058115f1591bfcc8478b3ff1125dd44b78928af59051d3819a93996aae4",
-    "data/timeseries_v15_vol/ledgers/vol15_shadow_resolutions.jsonl": "5c8971923b95c0d03f9f6fde15a355cb86253e7d958fd42e53d557e92bbe8a4f",
+    "data/timeseries_v15_vol/ledgers/vol15_shadow.jsonl": "3914576be8c69bdef1d45282f495f33ca8ab683117c43967b9aa68b5b785c1a0",
+    "data/timeseries_v15_vol/ledgers/vol15_shadow_resolutions.jsonl": "31b59496ec0579087d176f0181c6e3fb208cf6f87320b24b63834893764e5987",
     "data/timeseries_v15_vol/prereg/design_reference_mde.json": "79a97be4ef84139a435726760a16f67f4b92b9f1c264c323e58318b174898067",
     "data/timeseries_v8/ledgers/development_experiments.jsonl": "6c01eee3467ede253c921a2c4343e7ffde7b6043fb3efb3cfc2370768c26321b",
     "data/timeseries_v8/ledgers/holdout_scorings.jsonl": "9a25c66d6cc8d219bf225985edde6720f7c52238117abcd30becd07b2d016f3d",

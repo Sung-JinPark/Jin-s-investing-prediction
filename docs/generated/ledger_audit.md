@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-05T17:32:47+00:00`
+- Generated: `2026-12-05T23:28:40+00:00`
 - Latest completed NYSE day: `2026-12-04`
 - Result: accumulating 87 · frozen 2 · stalled 6 · inactive 12 · violation 0 · planned 10
 
@@ -109,8 +109,8 @@
 | `timeseries_v14_ladder_results` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_v15_vol_arming` | event | 1 | 2026-11-11 | **accumulating** | — |
-| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-12-04 | **accumulating** | writer settles within 24h of the close; expects 2026-12-03 |
-| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-12-03 | **accumulating** | writer settles within 24h of the close; expects 2026-12-03 |
+| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-12-05 | **accumulating** | writer settles within 24h of the close; expects 2026-12-04 |
+| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-12-04 | **accumulating** | writer settles within 24h of the close; expects 2026-12-04 |
 | `timeseries_v15_vol_constants` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_prereg` | event | 1 | — | **accumulating** | — |
 | `mts_research_events` | event | 0 | — | **planned** | — |
