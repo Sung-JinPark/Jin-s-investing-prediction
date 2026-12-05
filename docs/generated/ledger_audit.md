@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-05T08:30:05+00:00`
+- Generated: `2026-12-05T09:29:44+00:00`
 - Latest completed NYSE day: `2026-12-04`
 - Result: accumulating 87 · frozen 2 · stalled 6 · inactive 12 · violation 0 · planned 10
 
@@ -23,10 +23,10 @@
 | `timeseries_daily6m_research_forecasts` | weekly | 1 | 2026-12-05 | **accumulating** | — |
 | `timeseries_daily6m_research_resolutions` | trading_daily | 1 | 2026-12-05 | **accumulating** | — |
 | `timeseries_daily6m_research_runs` | weekly | 33 | 2026-12-05 | **accumulating** | — |
-| `timeseries_daily6m_v2_forecasts` | weekly | 1 | 2026-12-04 | **accumulating** | — |
-| `timeseries_daily6m_v2_resolutions` | weekly | 1 | 2026-12-04 | **accumulating** | — |
+| `timeseries_daily6m_v2_forecasts` | weekly | 1 | 2026-12-05 | **accumulating** | — |
+| `timeseries_daily6m_v2_resolutions` | weekly | 1 | 2026-12-05 | **accumulating** | — |
 | `timeseries_daily6m_v2_verdicts` | event | 0 | — | **planned** | — |
-| `timeseries_daily6m_v2_runs` | weekly | 14 | 2026-12-04 | **accumulating** | — |
+| `timeseries_daily6m_v2_runs` | weekly | 15 | 2026-12-05 | **accumulating** | — |
 | `timeseries_daily6m_v2_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_daily6m_v2_prereg` | event | 2 | — | **accumulating** | — |
 | `timeseries_daily6m_v2_scorecard` | weekly | 1 | — | **accumulating** | — |
