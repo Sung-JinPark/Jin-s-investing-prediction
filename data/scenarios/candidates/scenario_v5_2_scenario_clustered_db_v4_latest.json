@@ -24391,12 +24391,12 @@
     "archive": "not_opened_for_write"
   },
   "model_content_sha256": "e6fa993ddede07ff8cd8bc2de3142410ee41797e965a4c600934220e3a908491",
-  "generated_at": "2026-12-05T09:29:23+00:00",
+  "generated_at": "2026-12-05T10:43:09+00:00",
   "build_receipt": {
     "artifact_type": "scenario_v5_2_research_candidate",
     "candidate_id": "scenario_v5_2_scenario_clustered_db_v4",
     "model_content_sha256": "e6fa993ddede07ff8cd8bc2de3142410ee41797e965a4c600934220e3a908491",
-    "generated_at": "2026-12-05T09:29:23+00:00",
+    "generated_at": "2026-12-05T10:43:09+00:00",
     "source_hashes": {
       "data/raw/macro/bls_empsit_2026_07_20260807_browser_capture.txt": "9277c5da5507eda6689f9ae5a7d41063a105c3f5f03e84a33e31fc6b55b5dc79",
       "data/normalized/macro/bls_empsit_2026_07_20260807.json": "a86bd117ccb90081ae95cb59f1be7c51c59fa9061ef5023d8a11fdb0d3d0b035",
@@ -24692,7 +24692,7 @@
         "calibration/provider_shadow_ledger.csv": "15d54640c1f436466d6bc7110e19ea3622d1d92fc19c15f4a37a9cf2118a2fce",
         "calibration/research_status_overrides.csv": "8bc6e87d8a062840758d7db554a56b4cf58fe083d386e05e57d76efc3aa5735e",
         "questions/registry.yaml": "532719779b653778d974aa8aa9edf249a458051a01ebabd07498a37eb2e75f10",
-        "data/ml_history/2026.jsonl": "87fe39539741ffc85ccd76a9e4ef6e166b9383c566ed6e0def85d78e95aa8461",
+        "data/ml_history/2026.jsonl": "2ef429174ab609c7e8791aa757867456d216215d80b978cfe14c892097bfcdc4",
         "data/signals/archive/2026-07-31.json": "96eec5903e54ee466bfdf020f3a142a2410874a1537de6cb6c6ce281e9430d41",
         "data/signals/archive/2026-07-31_CORR-260804-004.json": "8990e577a219783ae329b14bc2d40b13ee565e91e68b2e79b31f93ef8b043a30",
         "data/signals/archive/2026-07-31_CORR-260804-005.json": "ac336155115089bef7d1d0678921feb834dbabcd375dc5e8d3d9b088a03577a4",
@@ -24919,15 +24919,15 @@
         "data/ai_capital_cycle/segment_filing_accessions_latest.json": "f03243db385a2a6697026e7120eadd5327c009c717764ae5e56ac3b50a5745d8"
       },
       "missing_roots": [],
-      "manifest_sha256": "7441c278949dfe4a383e433c16f891c86869ebde2bb5e9db8c8fe5bc2adc633e"
+      "manifest_sha256": "7affeecc9229f67e328fb827f71d46ab5320a4c75208a00e0af1d8425c14b6c5"
     },
     "build_context": {
-      "head": "e6c492da90102567d8f6a01a098c749a458885ae",
+      "head": "baa83ccad15308aba9660c4941325a756379efa9",
       "branch": "main",
-      "dirty": false,
-      "status_entry_count": 0,
+      "dirty": true,
+      "status_entry_count": 3,
       "python": "3.12.16"
     }
   },
-  "build_receipt_sha256": "7758e931ce074ed4ddb9244e16660ffcb40dcb68cb8e3cd3f59fbf8a7467cbfb"
+  "build_receipt_sha256": "2b117ce18c6e4bebc081faa52e967bf42eb66c5e2d095be6cd3790207114da58"
 }
