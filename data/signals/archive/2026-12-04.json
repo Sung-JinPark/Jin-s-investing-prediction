@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "asof": "2026-12-04",
+  "generated_at": "2026-12-05T05:37:27+00:00",
+  "probability_space": "reference_only",
+  "rules_version": "2026-08-04.v2",
+  "status": "partial",
+  "summary": {
+    "available": 7,
+    "total": 9,
+    "counts": {
+      "deleveraging_support": 2,
+      "easing_rotation_support": 2,
+      "rates_stay_high_support": 0,
+      "neutral": 3
+    },
+    "text": "방향 일치 신호 개수이며 가중 점수·확률이 아닙니다."
+  },
+  "signals": [
+    {
+      "id": "S1",
+      "name": "HY 스프레드 방향",
+      "state": "easing_rotation_support",
+      "status": "available",
+      "metrics": {
+        "four_week_change_bp": 6.0,
+        "drawdown_from_13w_peak_bp": -28.0
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:24+00:00",
+      "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&file_type=json&observation_start=2025-01-01",
+      "source_fingerprint": "a094b12fe02a8cc671ffe07fe5249c65d9203cf620019b21360c34cede9cfdf1",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "id": "S2",
+      "name": "실질 10Y 금리",
+      "state": "deleveraging_support",
+      "status": "available",
+      "metrics": {
+        "weekly_increases_last_4": 3,
+        "drawdown_from_13w_peak_bp": 0.0
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:24+00:00",
+      "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DFII10&file_type=json&observation_start=2025-01-01",
+      "source_fingerprint": "8380a5d2c7a92a323ec7b9e50c99316c72fe092a8c5b9e51617504695b15af0b",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "id": "S3",
+      "name": "달러 지수",
+      "state": "neutral",
+      "status": "available",
+      "metrics": {
+        "four_week_change_pct": 1.73
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:25+00:00",
+      "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DTWEXBGS&file_type=json&observation_start=2025-01-01",
+      "source_fingerprint": "33a163cda517479f911b2f4082f0c0d94e2c7b00492c73750ec863f0faa35edc",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "id": "S4",
+      "name": "Fed 순유동성",
+      "state": "neutral",
+      "status": "available",
+      "metrics": {
+        "weekly_decreases_last_4": 2,
+        "four_week_change_pct": -0.28
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:25+00:00",
+      "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=WALCL&file_type=json&observation_start=2025-01-01 + https://api.stlouisfed.org/fred/series/observations?series_id=WTREGEN&file_type=json&observation_start=2025-01-01 + https://api.stlouisfed.org/fred/series/observations?series_id=RRPONTSYD&file_type=json&observation_start=2025-01-01",
+      "source_fingerprint": "5de2d0e8896d79582861ce6162b94f04eb17db3749053cf86136cabd26a2f9e3",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "id": "S5",
+      "name": "스테이블코인 총액 증감",
+      "state": "source_unavailable",
+      "status": "원천 미확보",
+      "metrics": {},
+      "reason": "14 consecutive daily schema-compatible fetches and approved license review"
+    },
+    {
+      "id": "S6",
+      "name": "BTC 현물 ETF 순유입",
+      "state": "source_unavailable",
+      "status": "원천 미확보",
+      "metrics": {},
+      "reason": "two independent sources and approved redistribution license review"
+    },
+    {
+      "id": "S7",
+      "name": "NASDAQ 대비 BTC 상대강도",
+      "state": "deleveraging_support",
+      "status": "available",
+      "metrics": {
+        "relative_return_60d_pct": -43.63,
+        "relative_return_20d_pct": -29.7
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:26+00:00",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1735689600&period2=1796428800&events=div%2Csplits + https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?interval=1d&period1=1735689600&period2=1796428800&events=div%2Csplits",
+      "source_fingerprint": "097985676c2c5dccbacae0f03ab223fbb16de21a3adb63d3492655357110f76f",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "id": "S8",
+      "name": "장기금리 방향",
+      "state": "neutral",
+      "status": "available",
+      "metrics": {
+        "four_week_change_bp": 22.0
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:26+00:00",
+      "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json&observation_start=2025-01-01",
+      "source_fingerprint": "d7990b9a1892f6c84e4f33d4e4dccc6eb05baf0b6dd3d04d2c586a3b440e343e",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "id": "S9",
+      "name": "O 배당 이벤트 모니터",
+      "state": "easing_rotation_support",
+      "status": "available",
+      "metrics": {
+        "c4_met": 1,
+        "cuts_last_12_events": 0,
+        "latest_amount": 0.274
+      },
+      "observation_period": "2026-12-04",
+      "available_at": "2026-12-05T05:37:26+00:00",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=1733270400&period2=1796428800&events=div",
+      "source_fingerprint": "f11fabd83a26be891e24e59e2bea7e3263db77b10910e2f40feea3c814223066",
+      "revision_vintage": "captured_current"
+    }
+  ],
+  "realty_income_hypothesis": {
+    "status": "ok",
+    "conditions_met": 2,
+    "conditions_total": 4,
+    "conditions": [
+      {
+        "id": "C1",
+        "signal": "S1",
+        "met": true,
+        "signal_state": "easing_rotation_support",
+        "status": "available",
+        "metrics": {
+          "four_week_change_bp": 6.0
+        },
+        "as_of": "2026-12-04"
+      },
+      {
+        "id": "C2",
+        "signal": "S8",
+        "met": false,
+        "signal_state": "neutral",
+        "status": "available",
+        "metrics": {
+          "four_week_change_bp": 22.0
+        },
+        "as_of": "2026-12-04"
+      },
+      {
+        "id": "C3",
+        "signal": "S2",
+        "met": false,
+        "signal_state": "deleveraging_support",
+        "status": "available",
+        "metrics": {
+          "weekly_increases_last_4": 3
+        },
+        "as_of": "2026-12-04"
+      },
+      {
+        "id": "C4",
+        "signal": "S9",
+        "met": true,
+        "signal_state": "easing_rotation_support",
+        "status": "available",
+        "metrics": {
+          "c4_met": 1
+        },
+        "as_of": "2026-12-04"
+      }
+    ],
+    "text": "조건 충족 개수이며 O 상승 확률이 아닙니다."
+  },
+  "asset_diagnostics": {
+    "bitcoin": {
+      "halving_anchor": "2024-04-20",
+      "months_since_halving": 32,
+      "price_vs_200dma_pct": -36.9
+    },
+    "realty_income": {
+      "ttm_dividend_yield_pct": 5.4,
+      "dgs10_pct": 5.08,
+      "dividend_yield_spread_pp": 0.32,
+      "dgs10_four_week_change_bp": 22.0,
+      "rate_change_o_return_corr_52w": -0.398,
+      "return_basis": "O adjusted-close weekly return vs DGS10 weekly change"
+    }
+  },
+  "receipts": [
+    {
+      "source": "fred_market_signals",
+      "series_id": "BAMLH0A0HYM2",
+      "response_sha256": "0f47a919d95d1302e8ae722576d19116c196fac4a628d355175cf8285bc6b77d",
+      "fetched_at": "2026-12-05T05:37:24+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "DFII10",
+      "response_sha256": "abc7a4a5f59b80f26103556728923bedca8cb34b6e0246ac0bcdc9b475efc981",
+      "fetched_at": "2026-12-05T05:37:24+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "DTWEXBGS",
+      "response_sha256": "54fb297d705833740d0aab57506f216ab32a183647a92f6eb1369eaa0efda75e",
+      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "WALCL",
+      "response_sha256": "bd15bf299547482c23820cf534648b3793b7d32d0299536eb75a4e399abafb7d",
+      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "WTREGEN",
+      "response_sha256": "f5b422c62067c6f65580968601fa8aa1856bc2c5af1baf1c0624aa53f50dec5b",
+      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "RRPONTSYD",
+      "response_sha256": "2d8a638801a57e7ac17200eec9388e6d1606a0b301a80a04767c099282f5565a",
+      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "DGS10",
+      "response_sha256": "912ccf88892b675339952c79cb2558cb379c71ac99ba43c549922caf09dee9aa",
+      "fetched_at": "2026-12-05T05:37:26+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "^IXIC",
+      "interval": "1d",
+      "response_sha256": "bd0b4d8402c14a183b47fd262b8ae7848b2eed3ef21aa8d72354b4ea5eccc755",
+      "fetched_at": "2026-12-05T05:37:26+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "BTC-USD",
+      "interval": "1d",
+      "response_sha256": "86742c6b851df7692b24d0e5474537b07456fc0fda22c54b2f5960c904aa350e",
+      "fetched_at": "2026-12-05T05:37:26+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "O",
+      "interval": "1d",
+      "response_sha256": "44b595a69788650b761f8619b6f0809e822285cc0b5bb030c63bf451362a4048",
+      "fetched_at": "2026-12-05T05:37:26+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "O",
+      "interval": "dividend_events",
+      "response_sha256": "7b7c2532f6421bd2a86069281b5663a3ff1c04e3c5e7ff32610ed5b5afbcc5f7",
+      "fetched_at": "2026-12-05T05:37:26+00:00"
+    }
+  ],
+  "warning": "이 체크리스트는 사전 등록된 방향 규칙이며 확률이 아닙니다.",
+  "snapshot_id": "scenario-tracker:2026-12-04:r1",
+  "revision": 1
+}
