@@ -108,3 +108,20 @@ def test_archive_budget_fails_before_writing_outputs(
         dashboard.write_pages(None, tmp_path / "site", tmp_path)
     assert not (tmp_path / "site").exists()
     assert model == original
+
+
+def test_growing_archive_keeps_all_rows_beyond_previous_budget(model: dict) -> None:
+    rows = [{"sequence": str(index), "evidence": "x" * 1000} for index in range(1000)]
+    model["band_calibration"]["rows"] = rows
+    model["band_calibration"]["observations"] = len(rows)
+
+    base, payload = dashboard.split_band_calibration_rows(model)
+    raw = json.dumps(
+        payload, ensure_ascii=False, default=str, separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+
+    assert 900_000 < len(raw) <= dashboard.BAND_CALIBRATION_BUDGET_BYTES
+    assert payload["data"]["band_calibration"]["rows"] == rows
+    assert base["band_calibration"]["rows_archived"]["row_count"] == len(rows)
+    assert base["band_calibration"]["rows_archived"]["payload_sha256"] == hashlib.sha256(raw).hexdigest()

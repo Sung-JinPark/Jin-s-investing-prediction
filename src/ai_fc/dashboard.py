@@ -83,7 +83,7 @@ FORECAST_BODIES_BUDGET_BYTES = 900_000
 FORECAST_BODIES_FILENAME = "forecast_bodies.json"
 # Raw calibration rows are an audit archive, not first-paint chart inputs.
 # Preserve them losslessly in a separately bounded file as the ledger grows.
-BAND_CALIBRATION_BUDGET_BYTES = 900_000
+BAND_CALIBRATION_BUDGET_BYTES = 2_097_152
 BAND_CALIBRATION_FILENAME = "band_calibration.json"
 # 첫 화면을 막는 payload는 예산 없이 자라면 안 된다 — 실측 633KB에서 시작한다.
 DATA_JSON_BUDGET_BYTES = 900_000
