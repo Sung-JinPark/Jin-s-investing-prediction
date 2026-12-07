@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-06T23:39:39+00:00`
+- Generated: `2026-12-07T00:32:51+00:00`
 - Latest completed NYSE day: `2026-12-04`
 - Result: accumulating 87 · frozen 2 · stalled 6 · inactive 12 · violation 0 · planned 10
 
@@ -60,7 +60,7 @@
 | `raw_receipts` | event | 0 | — | **planned** | — |
 | `quarantine` | event | 0 | — | **planned** | — |
 | `bitemporal_facts` | event | 0 | — | **planned** | — |
-| `forecast_timestamp_proof` | weekly | 1 | 2026-12-06 | **accumulating** | — |
+| `forecast_timestamp_proof` | weekly | 1 | 2026-12-07 | **accumulating** | — |
 | `research_pack` | monthly | 6 | — | **accumulating** | — |
 | `scenario_v5_2_distinctness_shadow` | trading_daily | 1 | — | **accumulating** | — |
 | `scenario_v5_2_sensitivity_grid` | event | 1 | — | **accumulating** | — |
