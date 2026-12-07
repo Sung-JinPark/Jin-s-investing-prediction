@@ -4,7 +4,7 @@
     "a0_identity_attempts": 1,
     "attempts": {
       "a5_deadline_missed": 1,
-      "a5_origin_unavailable": 1
+      "a5_origin_unavailable": 2
     },
     "issuance_forecasts": 1,
     "shadow_forecasts": 15,
