@@ -45,16 +45,16 @@
     "2026-11": {
       "priced_total": 5,
       "operating_approx": 4,
-      "fetched_at": "2026-12-06T22:27:41+00:00",
-      "response_sha256": "3f4c3a64d835db9976338f29fdb5e58dadfc6dc881d00d5f585bd5619a85c07a",
+      "fetched_at": "2026-12-07T19:34:40+00:00",
+      "response_sha256": "19dc6b07820dcb958c51a2cc8b36051df6b18c34d5f3cf86cbf8c49ade359e18",
       "complete": true,
       "stale": false
     },
     "2026-12": {
-      "priced_total": 1,
+      "priced_total": 2,
       "operating_approx": 1,
-      "fetched_at": "2026-12-06T22:27:41+00:00",
-      "response_sha256": "d5f61697c1e2919f5deead7d2e1d16db268a9d98affebba1137380f8a07e382c",
+      "fetched_at": "2026-12-07T19:34:40+00:00",
+      "response_sha256": "3d12a2e37d1041d9921069065c438ecf4040e88375034098415c60092a33c3c6",
       "complete": false,
       "stale": false
     }
