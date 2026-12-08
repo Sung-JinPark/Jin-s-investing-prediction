@@ -1,51 +1,83 @@
 {
   "as_of": "2026-12-04",
-  "content_hash": "5926d1623782b0a753f3fc66b0eba8e08110769b843560aa781561fb9d860353",
-  "display_state": "validation_pending",
+  "content_hash": "5bb00220e8ae81ebfd6498f1f3a8efa760d32cd5531164379c94c5abdbd00809",
+  "display_state": "research_reference",
   "footnote": "*미국 시장·미국 공식 거시자료 기준 · 참고 의견",
   "gate": {
-    "operational_pass": false,
-    "reasons": [
-      "필수 시장 입력 신선도 초과: NASDAQCOM"
-    ],
+    "operational_pass": true,
+    "reasons": [],
     "sealed_gate_pass": true,
     "sealed_run_id": "tsv8-sealed-64345a816b4857171915d5b8"
   },
-  "knowledge_cutoff": "2026-12-08T15:18:03+00:00",
+  "horizons": {
+    "1": {
+      "p10": -0.02585273002571905,
+      "p25": -0.008293528920552655,
+      "p50": 0.004225759119640997,
+      "p75": 0.017171987372116403,
+      "p90": 0.02994575226103372,
+      "probability_up": 0.59
+    },
+    "21": {
+      "p10": -0.1031628356180832,
+      "p25": -0.03331224431851598,
+      "p50": 0.026510512737628653,
+      "p75": 0.0706769801215908,
+      "p90": 0.10839888003702478,
+      "probability_up": 0.635
+    },
+    "5": {
+      "p10": -0.06133033573964325,
+      "p25": -0.025360632788755808,
+      "p50": 0.009504969890107498,
+      "p75": 0.03892619095241092,
+      "p90": 0.0632663993980858,
+      "probability_up": 0.575
+    },
+    "63": {
+      "p10": -0.16830768655533745,
+      "p25": -0.03523556136217085,
+      "p50": 0.0558391366393991,
+      "p75": 0.1314865685030615,
+      "p90": 0.19365900160692162,
+      "probability_up": 0.685
+    }
+  },
+  "knowledge_cutoff": "2026-12-08T15:20:10+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 87.30134568444446,
+        "age_hours": 15.336508377222223,
         "group": "NASDAQCOM",
         "limit_hours": 48.0,
-        "observation_time": "2026-12-04",
-        "status": "stale"
+        "observation_time": "2026-12-07",
+        "status": "fresh"
       },
       {
-        "age_hours": 15.301345684444446,
+        "age_hours": 15.336508377222223,
         "group": "VIX",
         "limit_hours": 48.0,
         "observation_time": "2026-12-07",
         "status": "fresh"
       },
       {
-        "age_hours": 15.301345684444446,
+        "age_hours": 15.336508377222223,
         "group": "DGS2",
         "limit_hours": 48.0,
         "observation_time": "2026-12-07",
         "status": "fresh"
       },
       {
-        "age_hours": 15.301345684444446,
+        "age_hours": 15.336508377222223,
         "group": "DGS10",
         "limit_hours": 48.0,
         "observation_time": "2026-12-07",
         "status": "fresh"
       },
       {
-        "age_hours": 87.30134568444446,
+        "age_hours": 87.33650837722222,
         "group": "DTWEXBGS_or_DTWEXB",
         "limit_hours": 216.0,
         "observation_time": "2026-12-04",
@@ -62,9 +94,9 @@
   "publication": {
     "combined_with_official_forecasts": false,
     "combined_with_scenario_v5_2": false,
-    "customer_numbers_visible": false,
+    "customer_numbers_visible": true,
     "reference_opinion_only": true
   },
   "schema_version": 1,
-  "status": "shadow_operational_hold"
+  "status": "shadow_live"
 }
