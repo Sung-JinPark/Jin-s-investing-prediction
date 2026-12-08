@@ -10,10 +10,10 @@
   "official_forecast_input": false,
   "trading_signal": false,
   "composite": null,
-  "generated_at": "2026-12-07T19:35:43+00:00",
+  "generated_at": "2026-12-08T12:00:05+00:00",
   "anchor_label": "2000년 3월 = 100",
   "max_age_days": 10,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-07",
   "status": "ok",
   "families": [
     {
@@ -27,18 +27,18 @@
           "frequency": "daily",
           "zero_is": "return_zero",
           "status": "ok",
-          "score": 21,
-          "score_raw": 21.5,
+          "score": 20,
+          "score_raw": 19.9,
           "beyond_peak": false,
           "below_normal": false,
-          "period": "2026-12-04",
+          "period": "2026-12-07",
           "age_days": 0,
           "basis": "live",
           "median_1995_2019": 23,
-          "change_4w": -4.0,
+          "change_4w": -6.4,
           "high_12m": {
             "value": 48,
-            "date": "2025-12-04"
+            "date": "2025-12-05"
           }
         },
         {
@@ -47,15 +47,15 @@
           "frequency": "daily",
           "zero_is": "return_zero",
           "status": "ok",
-          "score": -7,
-          "score_raw": -7.5,
+          "score": -10,
+          "score_raw": -10.1,
           "beyond_peak": false,
           "below_normal": true,
-          "period": "2026-12-04",
+          "period": "2026-12-07",
           "age_days": 0,
           "basis": "live",
           "median_1995_2019": 11,
-          "change_4w": -1.8,
+          "change_4w": -6.3,
           "high_12m": {
             "value": 30,
             "date": "2026-06-01"
@@ -74,14 +74,14 @@
           "frequency": "daily_numerator",
           "zero_is": "median_1995_2019",
           "status": "ok",
-          "score": 93,
-          "score_raw": 92.7,
+          "score": 91,
+          "score_raw": 90.6,
           "beyond_peak": false,
           "below_normal": false,
           "period": "2026-10",
-          "age_days": 34,
+          "age_days": 37,
           "basis": "live",
-          "change_4w": -1.4,
+          "change_4w": -5.0,
           "high_12m": {
             "value": 115,
             "date": "2026-06-02"
@@ -105,7 +105,7 @@
           "beyond_peak": false,
           "below_normal": true,
           "period": "2026-10",
-          "age_days": 34,
+          "age_days": 37,
           "basis": "carried",
           "previous": {
             "period": "2026-09",
@@ -136,7 +136,7 @@
           "beyond_peak": true,
           "below_normal": false,
           "period": "2026Q3",
-          "age_days": 65,
+          "age_days": 68,
           "basis": "carried",
           "previous": {
             "period": "2026Q2",
@@ -147,6 +147,6 @@
     }
   ],
   "scored": 5,
-  "nasdaq_age_days": 3,
+  "nasdaq_age_days": 1,
   "note": "합산 지수가 아니다. 프로필은 합치지 않는다(대표값 v8 이 상승 속도 2종을 읽어 갈 뿐이다). 확률이 아니다."
 }

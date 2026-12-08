@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "theme_listing_watch_v1",
-  "checked_at": "2026-12-07T19:34:45+00:00",
+  "checked_at": "2026-12-08T11:59:14+00:00",
   "watch_start": "2026-10-01",
   "census_through": "2026-10-22",
   "role": "listing_watch_with_auto_review",
@@ -10,10 +10,11 @@
     "rules": "data/contracts/theme_listing_auto_review_v3.yaml",
     "reviewer": "auto_rule_v3",
     "outcomes": {
-      "no_text": 1
+      "no_text": 1,
+      "not_theme": 3
     },
     "added": 0,
-    "reviewed": 0,
+    "reviewed": 3,
     "pipeline_moved": []
   },
   "auto_rule": {
@@ -21,7 +22,7 @@
     "reviewer": "auto_rule_v3",
     "rules_fixed_at": "2026-10-27T09:34:42Z",
     "auto_counted": 14,
-    "auto_not_counted": 60,
+    "auto_not_counted": 63,
     "holdout": {
       "n": 811,
       "recall": 0.872,
@@ -43,26 +44,26 @@
     "cn_a": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
-      "rows": 16,
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
+      "rows": 17,
       "label": "중국 A주(상해·심천·북경)",
       "source_url": "https://data.eastmoney.com/xg/xg/"
     },
     "hk_main": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
-      "rows": 13,
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
+      "rows": 15,
       "label": "홍콩 Main Board",
       "source_url": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board"
     },
     "kr": {
-      "status": "stale",
-      "error": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-06T22:27:44+00:00",
+      "status": "current",
+      "error": null,
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 27,
       "label": "한국 KOSPI·KOSDAQ",
       "source_url": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"
@@ -70,8 +71,8 @@
     "jp": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 13,
       "label": "일본 JPX",
       "source_url": "https://www.jpx.co.jp/listing/stocks/new/index.html"
@@ -79,8 +80,8 @@
     "tw_twse": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 4,
       "label": "대만 TWSE",
       "source_url": "https://www.twse.com.tw/zh/listed/listed-company/newlisting.html"
@@ -88,8 +89,8 @@
     "tw_tpex": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 9,
       "label": "대만 TPEx",
       "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
@@ -97,8 +98,8 @@
     "euronext": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 12,
       "label": "Euronext(파리·밀라노·암스테르담·브뤼셀·오슬로·리스본·더블린)",
       "source_url": "https://live.euronext.com/en/ipo-showcase"
@@ -106,8 +107,8 @@
     "lse": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 12,
       "label": "런던 LSE(Main·AIM)",
       "source_url": "https://www.londonstockexchange.com/reports?tab=new-issues-and-ipos"
@@ -115,8 +116,8 @@
     "us_adr": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 0,
       "label": "미국 ADS 첫 공모(SEC 424B4)",
       "source_url": "https://efts.sec.gov/LATEST/search-index"
@@ -124,8 +125,8 @@
     "us_ipo": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-07T19:34:45+00:00",
-      "last_ok_at": "2026-12-07T19:34:45+00:00",
+      "checked_at": "2026-12-08T11:59:14+00:00",
+      "last_ok_at": "2026-12-08T11:59:14+00:00",
       "rows": 0,
       "label": "미국 보통주(상장 대기 회사만)",
       "source_url": "https://api.nasdaq.com/api/ipo/calendar"
@@ -144,12 +145,12 @@
     "아부다비 ADX"
   ],
   "summary": {
-    "listings": 108,
+    "listings": 111,
     "by_status": {
       "auto_excluded": 13,
       "counted": 18,
       "pending_review": 1,
-      "reviewed": 76
+      "reviewed": 79
     },
     "pending_review": 1,
     "pending_theme_hint": 0,
@@ -157,7 +158,7 @@
     "pending_overdue": 0,
     "oldest_pending_listing": "2026-12-03",
     "reviewed_through": "2026-12-02",
-    "venues_ok": 9,
+    "venues_ok": 10,
     "venues_total": 10
   },
   "listings": [
@@ -2241,6 +2242,87 @@
       "reason": null,
       "theme_hint": false,
       "pipeline_match": false
+    },
+    {
+      "venue": "hk_main",
+      "country": "HK",
+      "exchange": "HKEX",
+      "board": "Main",
+      "code": "03364",
+      "company": "YUEN KEE FOOD GROUP CO., LTD. - H Shares",
+      "listing_date": "2026-12-07",
+      "industry": "",
+      "business": "",
+      "offer": "24.48",
+      "auto_exclusion": null,
+      "source_url": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board",
+      "first_seen_at": "2026-12-08T11:59:14+00:00",
+      "status": "reviewed",
+      "reason": "not_theme",
+      "theme_hint": false,
+      "pipeline_match": false,
+      "auto_review": {
+        "decision": "not_theme",
+        "theme": null,
+        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
+        "text": "主要从事提供熟食(RTE)及生食(RTC)形式饺子、云吞及相关产品。该公司的主要产品包括饺子、云吞、面条、小吃及饮品。该公司主要通过“袁记云饺”品牌提供熟食及生食产品的堂食、外带及外卖服务。该公司也从事“袁记味享”品牌的零售业务,通过即时零售渠道、超市及分销商销售预包装饺子及云吞产品。该公司在国内和国外市场开展业务。     袁记食品集团股份有限公司是中国最大的中式快餐企业。根据灼识咨询的资料,按2025年的GMV计,公司亦在中国整体快餐行业中排名第八及在中式快餐行业中排名第",
+        "industry": "旅游及消闲设施",
+        "text_source": "https://emweb.securities.eastmoney.com/PC_HKF10/pages/home/index.html?code=03364"
+      }
+    },
+    {
+      "venue": "hk_main",
+      "country": "HK",
+      "exchange": "HKEX",
+      "board": "Main",
+      "code": "03707",
+      "company": "SSI New Material (Zhenjiang) Co., Ltd. - H Shares",
+      "listing_date": "2026-12-07",
+      "industry": "",
+      "business": "",
+      "offer": "6.25",
+      "auto_exclusion": null,
+      "source_url": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board",
+      "first_seen_at": "2026-12-08T11:59:14+00:00",
+      "status": "reviewed",
+      "reason": "not_theme",
+      "theme_hint": false,
+      "pipeline_match": false,
+      "auto_review": {
+        "decision": "not_theme",
+        "theme": null,
+        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
+        "text": "主要从事电子功能增强材料开发、制造及销售。该公司主要从事四个业务。声学增强材料业务主要包括“N’BASS”声学增强材料。电子陶瓷材料业务主要包括锂离子电池(LIB)隔膜涂覆材料及锂离子电池正极添加剂。电子胶粘剂业务主要包括声学胶粘剂及光学胶粘剂。能源增强材料业务主要包括以及光伏(PV)背板玻璃涂覆材料、光伏导电浆料及光伏电池添加剂。该公司的产品主要应用于智能手机、笔记本电脑、平板电脑、智能穿戴装置及新能源等领域。该公司的产品销往国内外市场。     镇江贝斯特新材料股份有限公",
+        "industry": "原材料",
+        "text_source": "https://emweb.securities.eastmoney.com/PC_HKF10/pages/home/index.html?code=03707"
+      }
+    },
+    {
+      "venue": "cn_a",
+      "country": "CN",
+      "exchange": "SZSE",
+      "board": "ChiNext",
+      "code": "301661",
+      "company": "N猎奇",
+      "listing_date": "2026-12-08",
+      "industry": "专用设备制造业",
+      "business": "光通信、半导体及汽车自动化等领域智能生产装备的研发、生产和销售",
+      "offer": "97.53",
+      "auto_exclusion": null,
+      "source_url": "https://data.eastmoney.com/xg/xg/detail/301661.html",
+      "first_seen_at": "2026-12-08T11:59:14+00:00",
+      "status": "reviewed",
+      "reason": "not_theme",
+      "theme_hint": true,
+      "pipeline_match": false,
+      "auto_review": {
+        "decision": "not_theme",
+        "theme": null,
+        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
+        "text": "光通信、半导体及汽车自动化等领域智能生产装备的研发、生产和销售 光通信、半导体及汽车自动化等领域智能生产装备的研发、生产和销售",
+        "industry": "专用设备制造业 电子设备-电子设备制造-电子设备制造",
+        "text_source": "https://data.eastmoney.com/xg/xg/detail/301661.html"
+      }
     }
   ]
 }
