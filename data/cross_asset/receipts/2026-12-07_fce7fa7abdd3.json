@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "asof": "2026-12-07",
+  "available_at": "2026-12-08T11:16:03+00:00",
+  "source_fingerprint": "fce7fa7abdd394c6aac922fb77a9c54288b31e4f2670adef3088188f5199b13d",
+  "revision_vintage": "captured_current",
+  "requests": [
+    {
+      "source": "fred-observations",
+      "series_id": "NASDAQCOM",
+      "interval": "1mo",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=NASDAQCOM&file_type=json&observation_start=1998-01-01",
+      "response_sha256": "b80f93fbf3aeb2e52c602a2d522e8834b55e5129f2661fb609b87b88c3e88e65",
+      "fetched_at": "2026-12-08T11:15:59+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "O",
+      "interval": "1mo",
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1mo&period1=883612800&period2=1143936000&events=div%2Csplits",
+      "response_sha256": "4b0fb5e43f2812adea84560d2b5d3179ccb87aad1328d7fa4ec254d5567ffd29",
+      "fetched_at": "2026-12-08T11:15:59+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "DHI",
+      "interval": "1mo",
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/DHI?interval=1mo&period1=883612800&period2=1143936000&events=div%2Csplits",
+      "response_sha256": "f521ae5de05da5efc869363c187ee9d8afa5bee1b83586391984a2a7beb609d3",
+      "fetched_at": "2026-12-08T11:16:00+00:00"
+    },
+    {
+      "source": "fred-observations",
+      "series_id": "NASDAQCOM",
+      "interval": "1mo",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=NASDAQCOM&file_type=json&observation_start=2000-03-01",
+      "response_sha256": "4f3b4522d61d6d035531185c692171a83ff142b18c807810e4652e665e3527c6",
+      "fetched_at": "2026-12-08T11:16:01+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "O",
+      "interval": "1mo",
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1mo&period1=883612800&period2=1796688000&events=div%2Csplits",
+      "response_sha256": "53e768e4ba146999416484be0427853743d8b3d4397be3614c0c80f6dc44769b",
+      "fetched_at": "2026-12-08T11:16:02+00:00"
+    },
+    {
+      "source": "fred-observations",
+      "series_id": "NASDAQCOM",
+      "interval": "1d",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=NASDAQCOM&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "da9bfec096977d2dd5f3d2414683283ddda1dff98e7734d87f7008c51393efd0",
+      "fetched_at": "2026-12-08T11:16:01+00:00"
+    },
+    {
+      "source": "fred-observations",
+      "series_id": "CBBTCUSD",
+      "interval": "1d",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=CBBTCUSD&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "9c23898d412c23281fe35b951a81759af27e6bd00da5ec30d626c3d1718b5c73",
+      "fetched_at": "2026-12-08T11:16:01+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "O",
+      "interval": "1d",
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=946684800&period2=1796688000&events=div%2Csplits",
+      "response_sha256": "aa692d5e4b61981917775a095655c9cfcd3f7dac39beb749da10384be77015d7",
+      "fetched_at": "2026-12-08T11:16:01+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "O",
+      "interval": "dividend_events",
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=883612800&period2=1796688000&events=div",
+      "response_sha256": "914385f2cf8dbd975d32548b36cd5656147bbbdab806aeac644f1c650e65ce06",
+      "fetched_at": "2026-12-08T11:16:01+00:00"
+    },
+    {
+      "source": "yahoo-chart",
+      "symbol": "IYR",
+      "interval": "1d",
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/IYR?interval=1d&period1=959817600&period2=1796688000&events=div%2Csplits",
+      "response_sha256": "aa8ba98bdfc2c71a932f300ea692c0333c63cb2d7466391ac863061cd581562c",
+      "fetched_at": "2026-12-08T11:16:03+00:00"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "DGS10",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "e34d10a1e0de8cf6d18d4925080dc169768647dd6374b41a5d87d9bfdcf38206",
+      "fetched_at": "2026-12-08T11:16:02+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "DFII10",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DFII10&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "25158e49a452c0af795f57fe6b7ebf574522bd2489f38b5e8b73b9720b839b41",
+      "fetched_at": "2026-12-08T11:16:02+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "BAMLH0A0HYM2",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "e2b5e0b447f2c403821b412cdf030916e8d944f4b693b949570e4037562dc8f3",
+      "fetched_at": "2026-12-08T11:16:02+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "BAMLC0A0CM",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLC0A0CM&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "be1f5f7d665be01fd7fc9d0aa3df970be0bf59d11280fe9217dee5c83c9f9bf2",
+      "fetched_at": "2026-12-08T11:16:02+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_market_signals",
+      "series_id": "FEDFUNDS",
+      "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=FEDFUNDS&file_type=json&observation_start=2000-01-01",
+      "response_sha256": "d47a4c9bacc6d28002bc86163771d928d8428a47b280d7151604e691b9b0d08f",
+      "fetched_at": "2026-12-08T11:16:02+00:00",
+      "revision_vintage": "captured_current"
+    },
+    {
+      "source": "fred_historical_event_study",
+      "series_id": "BAMLH0A0HYM2",
+      "fetched_at": "2026-12-08T11:16:03+00:00",
+      "revision_vintage": "captured_current",
+      "primary_request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&file_type=json&observation_start=1996-01-01",
+      "primary_response_sha256": "e2b5e0b447f2c403821b412cdf030916e8d944f4b693b949570e4037562dc8f3",
+      "primary_coverage_start": "2023-12-08",
+      "redistribution_policy": "derived_event_diagnostics_only",
+      "history_status": "legacy_public_fred_capture_plus_current",
+      "fallback_request_url": "https://raw.githubusercontent.com/maaurocp/Trading_Protocol/bf64e83fa4c2a6e72c37d3883476dc81bd9d2e31/data/raw/fred_BAMLH0A0HYM2.csv",
+      "fallback_response_sha256": "98c4ee48d97653d52835850e321b8a79d555c49dc9645736ace2a3df3ee998ea",
+      "fallback_coverage_start": "1996-12-31",
+      "request_url": "https://raw.githubusercontent.com/maaurocp/Trading_Protocol/bf64e83fa4c2a6e72c37d3883476dc81bd9d2e31/data/raw/fred_BAMLH0A0HYM2.csv",
+      "response_sha256": "98c4ee48d97653d52835850e321b8a79d555c49dc9645736ace2a3df3ee998ea",
+      "limitation": "The current official FRED graph feed exposes only three years; older observations come from a commit-pinned public capture of the FRED series."
+    }
+  ]
+}
