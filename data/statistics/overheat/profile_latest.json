@@ -10,10 +10,10 @@
   "official_forecast_input": false,
   "trading_signal": false,
   "composite": null,
-  "generated_at": "2026-12-08T18:30:44+00:00",
+  "generated_at": "2026-12-09T13:06:09+00:00",
   "anchor_label": "2000년 3월 = 100",
   "max_age_days": 10,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "status": "ok",
   "families": [
     {
@@ -27,18 +27,18 @@
           "frequency": "daily",
           "zero_is": "return_zero",
           "status": "ok",
-          "score": 20,
-          "score_raw": 19.9,
+          "score": 21,
+          "score_raw": 20.5,
           "beyond_peak": false,
           "below_normal": false,
-          "period": "2026-12-07",
+          "period": "2026-12-08",
           "age_days": 0,
           "basis": "live",
           "median_1995_2019": 23,
-          "change_4w": -6.4,
+          "change_4w": -8.2,
           "high_12m": {
-            "value": 48,
-            "date": "2025-12-05"
+            "value": 47,
+            "date": "2025-12-10"
           }
         },
         {
@@ -47,15 +47,15 @@
           "frequency": "daily",
           "zero_is": "return_zero",
           "status": "ok",
-          "score": -10,
-          "score_raw": -10.1,
+          "score": -9,
+          "score_raw": -8.7,
           "beyond_peak": false,
           "below_normal": true,
-          "period": "2026-12-07",
+          "period": "2026-12-08",
           "age_days": 0,
           "basis": "live",
           "median_1995_2019": 11,
-          "change_4w": -6.3,
+          "change_4w": -9.8,
           "high_12m": {
             "value": 30,
             "date": "2026-06-01"
@@ -74,14 +74,14 @@
           "frequency": "daily_numerator",
           "zero_is": "median_1995_2019",
           "status": "ok",
-          "score": 91,
-          "score_raw": 90.6,
+          "score": 92,
+          "score_raw": 91.7,
           "beyond_peak": false,
           "below_normal": false,
           "period": "2026-10",
-          "age_days": 37,
+          "age_days": 38,
           "basis": "live",
-          "change_4w": -5.0,
+          "change_4w": -7.8,
           "high_12m": {
             "value": 115,
             "date": "2026-06-02"
@@ -105,7 +105,7 @@
           "beyond_peak": false,
           "below_normal": true,
           "period": "2026-10",
-          "age_days": 37,
+          "age_days": 38,
           "basis": "carried",
           "previous": {
             "period": "2026-09",
@@ -136,7 +136,7 @@
           "beyond_peak": true,
           "below_normal": false,
           "period": "2026Q3",
-          "age_days": 68,
+          "age_days": 69,
           "basis": "carried",
           "previous": {
             "period": "2026Q2",
