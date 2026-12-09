@@ -1,12 +1,12 @@
 {
-  "bundle_id": "ts-inputs-d6b200c6153db67a981a3290",
-  "capture_completed_at": "2026-12-08T14:28:44.202165+00:00",
+  "bundle_id": "ts-inputs-802e797a58e6addfc34b780a",
+  "capture_completed_at": "2026-12-09T01:00:46.133799+00:00",
   "changed": true,
-  "checked_at": "2026-12-08T14:30:25.771620+00:00",
-  "content_hash": "f74e84edeaa62789a3c5064e6786e39ee074a1ba343d0746ae0ace0fa6857d3a",
+  "checked_at": "2026-12-09T01:02:25.814227+00:00",
+  "content_hash": "9025dad75a7897f8e52278519a85cec9402cf1d083e715b2d725c094362a450a",
   "contract_id": "timeseries_inputs_refresh_v1",
   "eligibility_changed": true,
-  "eligibility_hash": "c550bbf0e2ad2f0489510821ac7d7d3ef9f9954b7590d0490d9840237dc03d30",
+  "eligibility_hash": "2f7526b419f101dd12bf81a3de46bb6a6db1f3fa0376ee57fe6f98c863f6e121",
   "eligibility_status": "hold",
   "eligible_native_latest": {
     "DGS2": {
@@ -42,21 +42,21 @@
       "vintage_start": "2026-12-08T04:59:59+00:00"
     },
     "VIXCLS": {
-      "available_at": "2026-12-05T04:59:59+00:00",
-      "observation_time": "2026-12-04",
+      "available_at": "2026-12-08T04:59:59+00:00",
+      "observation_time": "2026-12-07",
       "series_id": "VIXCLS",
-      "source_hash": "b5b517fcb3f9869e9dc9267f41bc23bbd007f2657c2fdc38d91b0b765bf282f3",
-      "value": 21.67,
-      "vintage_start": "2026-12-05T04:59:59+00:00"
+      "source_hash": "fead63382a376103c1e1d4ac2c81c3b9904b4091014634c2913485f200000fb3",
+      "value": 23.26,
+      "vintage_start": "2026-12-08T04:59:59+00:00"
     }
   },
-  "expected_session": "2026-12-07",
+  "expected_session": "2026-12-08",
   "native_watermarks": {
-    "DGS2": "2026-12-08T14:28:41.886915+00:00",
-    "DTWEXBGS": "2026-12-08T14:28:43.050171+00:00",
-    "NASDAQCOM": "2026-12-08T14:28:40.470238+00:00",
-    "T10Y2Y": "2026-12-08T14:28:42.482919+00:00",
-    "VIXCLS": "2026-12-08T14:28:41.233944+00:00"
+    "DGS2": "2026-12-09T01:00:38.508363+00:00",
+    "DTWEXBGS": "2026-12-09T01:00:43.358295+00:00",
+    "NASDAQCOM": "2026-12-09T01:00:31.087378+00:00",
+    "T10Y2Y": "2026-12-09T01:00:39.803956+00:00",
+    "VIXCLS": "2026-12-09T01:00:33.447654+00:00"
   },
   "publication_allowed": true,
   "schema_version": 1,
@@ -69,7 +69,7 @@
     },
     {
       "series_id": "VIXCLS",
-      "status": "stale"
+      "status": "fresh"
     },
     {
       "series_id": "DGS2",
