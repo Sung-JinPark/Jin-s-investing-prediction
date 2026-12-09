@@ -165,14 +165,14 @@
   "path": "data/timeseries_v13/vol/champion_coefficients.json",
   "sha256": "1a85785056738775f732531dc442616908e20ca0f356187eb5fd1adb614b3ac1"
  },
- "content_hash": "358a9c9f17db99e0fd1c63346ecc8f210bd579400fe3ea7da534e9bc15c3dd3d",
+ "content_hash": "3da28103760781a6cd5bccf6ad28ed88da5d2a9e4dfa9e4a5758924af915c507",
  "footnote": "설계창(2007-2014) 스킬 · 홀드아웃 미검증 · 참고 의견 — 매매 신호 아님. 80% 대역은 계수 불확실성(델타법)이며 보정 대역이 아니다.",
  "freshness": {
   "as_of": "2026-12-08",
-  "evaluated_at": "2026-12-09T13:02:34+00:00",
-  "last_completed_session": "2026-12-08",
+  "evaluated_at": "2026-12-09T23:38:52+00:00",
+  "last_completed_session": "2026-12-09",
   "max_missing_sessions": 1,
-  "missing_sessions": 0,
+  "missing_sessions": 1,
   "rule": "nyse_trading_calendar",
   "status": "fresh"
  },
@@ -190,7 +190,7 @@
   "vix_close": 21.83,
   "vix_close_ewma21": 22.285636436489202
  },
- "knowledge_cutoff": "2026-12-09T13:02:34+00:00",
+ "knowledge_cutoff": "2026-12-09T23:38:52+00:00",
  "model_id": "event_probability.volatility_v13",
  "model_version": 13,
  "probability_space": "research_volatility_v13_base_rate",
