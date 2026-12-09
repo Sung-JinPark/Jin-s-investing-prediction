@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_id": "RITTER_INTERNET_IPO_2025",
+  "checked_at": "2026-12-09T21:01:10+00:00",
+  "source_url": "https://site.warrington.ufl.edu/ritter/files/IPO-age.xlsx",
+  "http_status": 200,
+  "observed_sha256": "f9d2878071afb35ecf0adb3a499ef0e498b19b913325da1d15ced3b6779e107f",
+  "reviewed_sha256": "409919bc5ace44ca42bc38838a80caa3655d0a39375c54cb4f24c1943cb7ce47",
+  "content_bytes": 1341684,
+  "etag": "\"e54f7337520b05142cce1fa1933d268b\"",
+  "last_modified": "Wed, 09 Dec 2026 20:07:41 GMT",
+  "status": "review_required",
+  "error": null,
+  "historical_rows_locked": true,
+  "allowed_update_scope": "current_era_rows_only_after_review"
+}
