@@ -140,12 +140,12 @@
     "policy": "아카이브 날짜를 달력으로 쓰지 않는다 — 비세션 행은 무시하고 목록으로만 보고",
     "window": [
       "1995-01-03",
-      "2026-12-07"
+      "2026-12-08"
     ],
     "xnas_sessions_missing_nasdaqcom": [],
     "xnas_sessions_missing_nasdaqcom_since_first_origin": []
   },
-  "as_of_session": "2026-12-07",
+  "as_of_session": "2026-12-08",
   "bootstrap": {
     "caveats": [
       "serial overlap ignored — 주간 원점의 h21 창은 약 16/21 세션이 겹친다. 원점 i.i.d. 복원추출이라 CI 가 좁게 나올 수 있다(설계 §1.1 은 h21 에 블록 부트스트랩)",
@@ -361,6 +361,20 @@
       "xnas_target_session": "2026-11-13",
       "y_ledger": -0.018682632053192094,
       "y_xnas": 0.022402315581821413
+    },
+    {
+      "dropped_sessions_confirmed": [
+        "2026-11-11"
+      ],
+      "grid_target_session": "2026-12-09",
+      "h": 21,
+      "origin": "2026-11-06",
+      "pit": 0.255,
+      "pit_ledger": null,
+      "stage": "provisional",
+      "xnas_target_session": "2026-12-08",
+      "y_ledger": null,
+      "y_xnas": -0.022768767991451177
     }
   ],
   "emission_timing": {
@@ -602,26 +616,26 @@
       "status": "checked",
       "window": [
         "2025-01-01",
-        "2028-01-31"
+        "2028-02-01"
       ]
     },
     "daily6m": {
       "mismatches": [],
-      "n_dates": 36,
-      "n_forecasts": 32,
-      "n_rows": 565,
+      "n_dates": 38,
+      "n_forecasts": 33,
+      "n_rows": 631,
       "status": "checked"
     },
     "diagnostics_chain": {
       "error": null,
       "ok": true,
-      "rows": 57
+      "rows": 58
     },
     "failed_checks": [],
     "status": "PASS",
     "v13": {
       "mismatches": [],
-      "n": 309,
+      "n": 318,
       "status": "checked"
     },
     "v8": {
@@ -740,14 +754,14 @@
   "ledger": {
     "fresh_rows_covered": true,
     "path": "data/mts_research/ledgers/v8_xnas_label_diagnostics.jsonl",
-    "rows": 57,
+    "rows": 58,
     "rows_by_stage": {
-      "provisional": 14,
+      "provisional": 15,
       "reconciled": 43
     }
   },
-  "n": 45,
-  "n_dates": 35,
+  "n": 46,
+  "n_dates": 36,
   "n_origins": 16,
   "network_fetch_enabled": false,
   "notice": "참고 의견, 매매 신호 아님",
@@ -755,7 +769,7 @@
     "pending_archive": [],
     "resolved": 43,
     "rows_by_stage": {
-      "provisional": 2,
+      "provisional": 3,
       "reconciled": 43
     },
     "total": 64,
@@ -771,7 +785,7 @@
         "grid_target_session": "2026-12-08",
         "h": 63,
         "ledger_resolution_eta": "2026-12-15T03:10:00+00:00",
-        "official_resolution_status": "pending_grid",
+        "official_resolution_status": "pending_h10",
         "origin": "2026-09-04",
         "state": "provisional",
         "xnas_target_session": "2026-12-04"
@@ -895,7 +909,7 @@
         "ledger_resolution_eta": "2026-12-15T03:10:00+00:00",
         "official_resolution_status": "pending_grid",
         "origin": "2026-11-06",
-        "state": "target_open",
+        "state": "provisional",
         "xnas_target_session": "2026-12-08"
       },
       {
@@ -1125,16 +1139,16 @@
         "h21": {
           "bootstrap_valid_draws": 5000,
           "ci90": [
-            -0.07286135841395093,
-            0.0028107406469443266
+            -0.07559520114306513,
+            -0.006418463528685313
           ],
-          "cov80": 0.6363636363636364,
-          "n": 11,
-          "n_origins": 11,
-          "pit_mean": 0.27136363636363636,
-          "skill": -0.04387910143451812,
+          "cov80": 0.6666666666666666,
+          "n": 12,
+          "n_origins": 12,
+          "pit_mean": 0.26999999999999996,
+          "skill": -0.04827225097458876,
           "sufficiency": "ok",
-          "up_brier_mean": 0.3441863636363637,
+          "up_brier_mean": 0.34963750000000005,
           "wins": 4
         },
         "h5": {
@@ -1156,19 +1170,19 @@
         "mean_h1_h5_h21": {
           "bootstrap_valid_draws": 5000,
           "ci90": [
-            -0.0682489393000148,
-            -0.006262196365276014
+            -0.06903572674257202,
+            -0.009407192001089552
           ],
           "insufficient_horizons": [],
-          "n": 42,
+          "n": 43,
           "n_by_h": {
             "h1": 16,
-            "h21": 11,
+            "h21": 12,
             "h5": 15
           },
           "n_origins": 16,
           "note": "같은 basis 안의 지평 단순 평균 — basis 간 평균은 금지",
-          "skill": -0.035923135642097925,
+          "skill": -0.03738751882212147,
           "sufficiency": "ok"
         }
       },
