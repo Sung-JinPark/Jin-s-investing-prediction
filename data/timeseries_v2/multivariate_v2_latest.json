@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "content_hash": "1c1bef27bd32334d5726f40fbf4853582b074ee030cfd58642dc04225e9a9fcc",
+  "content_hash": "3933cb080fe6fe4c710ebed23b04c0709f758d2a015b8f1796c9d5a67533506b",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 20.0725,
+          "age_hours": 23.746666666666666,
           "available_at": "2026-12-10T04:40:50+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-09",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 20.0725,
+          "age_hours": 23.746666666666666,
           "available_at": "2026-12-10T04:10:23.359430+00:00",
           "group": "VIX",
           "observation_time": "2026-12-09",
@@ -37,23 +37,23 @@
           "status": "fresh"
         },
         {
-          "age_hours": 20.454166666666666,
-          "available_at": "2026-12-09T23:37:05+00:00",
+          "age_hours": 0.13111111111111112,
+          "available_at": "2026-12-10T23:36:55+00:00",
           "group": "DGS2",
-          "observation_time": "2026-12-09",
+          "observation_time": "2026-12-10",
           "selected_series": "DGS2",
           "status": "fresh"
         },
         {
-          "age_hours": 20.454166666666666,
-          "available_at": "2026-12-09T23:37:05+00:00",
+          "age_hours": 0.13111111111111112,
+          "available_at": "2026-12-10T23:36:55+00:00",
           "group": "DGS10",
-          "observation_time": "2026-12-09",
+          "observation_time": "2026-12-10",
           "selected_series": "DGS10",
           "status": "fresh"
         },
         {
-          "age_hours": 140.0725,
+          "age_hours": 143.74666666666667,
           "available_at": "2026-12-08T03:12:42.314466+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-04",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-10T20:04:20+00:00",
+  "knowledge_cutoff": "2026-12-10T23:44:47+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
