@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_at": "2026-12-10T14:54:49+00:00",
+  "baseline_at": "2026-12-10T15:33:37+00:00",
   "files": {
     "calibration/benchmark_ledger.csv": "6a23056eeca872c5a9a07b985d953c32bf768b5eed390719588e5d0385aef7fb",
     "calibration/corrections.csv": "cf777217ef95d01838e8b636fc35dcea4373ed49c155dab59ea87368bccd6bb3",
@@ -538,7 +538,7 @@
     "data/statistics/ipo/reference_batch_receipts/ritter_tech_ipo_2025_2095edb33ad2770a.json": "f1852e2bfd1f771355fc4d7c7d8698a57fe21654094b695b2ad09ba4d8c4888a",
     "data/statistics/ipo/reference_batch_receipts/ritter_tech_ipo_2025_4b46b97a921ac46b.json": "fce59db946101ed8f346759cfbda35fd4c842fa63b410cbf7456ba93b56a8c91",
     "data/statistics/ipo/reference_batch_receipts/ritter_tech_ipo_2025_585968a778cf68ee.json": "ca7b0c74e88d6da9923bca6250e3a3e3fcb1ec8dcc77053cb647fc81060f3e1b",
-    "data/statistics/ipo/reference_batch_status.json": "051571989c16d83f33c594a55ece259ccbfc6e4b7bca9f23b842fd995817ddfe",
+    "data/statistics/ipo/reference_batch_status.json": "f8e7d7c7fc5c6151dcb921d4362615c30e3412038a634ec2c0510305caa675e6",
     "data/timeseries/ledgers/forecasts.jsonl": "7aa640d930a72e8fa38fa0477e86a7284a4fe52c0b593542156d3419a78be0f0",
     "data/timeseries/ledgers/observation_chunks.jsonl": "5e331821aacbb57bd736ee390cee2937db9d6bbc59a4f1acaa7f20535dcbea56",
     "data/timeseries/ledgers/raw_receipts.jsonl": "cf559d5f95cc34144cb000152cbf1da60b88aeec342fcafe0a6c3e463eb571df",
