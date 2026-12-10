@@ -10,10 +10,10 @@
   "official_forecast_input": false,
   "trading_signal": false,
   "composite": null,
-  "generated_at": "2026-12-09T21:02:24+00:00",
+  "generated_at": "2026-12-10T15:25:55+00:00",
   "anchor_label": "2000년 3월 = 100",
   "max_age_days": 10,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "status": "ok",
   "families": [
     {
@@ -31,11 +31,11 @@
           "score_raw": 20.5,
           "beyond_peak": false,
           "below_normal": false,
-          "period": "2026-12-08",
+          "period": "2026-12-09",
           "age_days": 0,
           "basis": "live",
           "median_1995_2019": 23,
-          "change_4w": -8.2,
+          "change_4w": -7.3,
           "high_12m": {
             "value": 47,
             "date": "2025-12-10"
@@ -47,15 +47,15 @@
           "frequency": "daily",
           "zero_is": "return_zero",
           "status": "ok",
-          "score": -9,
-          "score_raw": -8.7,
+          "score": -8,
+          "score_raw": -8.5,
           "beyond_peak": false,
           "below_normal": true,
-          "period": "2026-12-08",
+          "period": "2026-12-09",
           "age_days": 0,
           "basis": "live",
           "median_1995_2019": 11,
-          "change_4w": -9.8,
+          "change_4w": -8.1,
           "high_12m": {
             "value": 30,
             "date": "2026-06-01"
@@ -75,13 +75,13 @@
           "zero_is": "median_1995_2019",
           "status": "ok",
           "score": 92,
-          "score_raw": 91.7,
+          "score_raw": 92.0,
           "beyond_peak": false,
           "below_normal": false,
           "period": "2026-10",
-          "age_days": 38,
+          "age_days": 39,
           "basis": "live",
-          "change_4w": -7.8,
+          "change_4w": -6.5,
           "high_12m": {
             "value": 115,
             "date": "2026-06-02"
@@ -105,7 +105,7 @@
           "beyond_peak": false,
           "below_normal": true,
           "period": "2026-10",
-          "age_days": 38,
+          "age_days": 39,
           "basis": "carried",
           "previous": {
             "period": "2026-09",
@@ -136,7 +136,7 @@
           "beyond_peak": true,
           "below_normal": false,
           "period": "2026Q3",
-          "age_days": 69,
+          "age_days": 70,
           "basis": "carried",
           "previous": {
             "period": "2026Q2",
