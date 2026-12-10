@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "content_hash": "28c51f058e1b5362aded928ec605d13e2e2a5d3b97858b007f3c8292e34af3b7",
+  "content_hash": "6c8616773358c9b74f84cf146d93cfe99fa7263d6360035ddcf0d265922cc725",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 23.73611111111111,
+          "age_hours": 24.045833333333334,
           "available_at": "2026-12-09T12:48:12.896071+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-08",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 23.73611111111111,
+          "age_hours": 24.045833333333334,
           "available_at": "2026-12-09T12:48:12.002685+00:00",
           "group": "VIX",
           "observation_time": "2026-12-08",
@@ -37,7 +37,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 0.11777777777777777,
+          "age_hours": 0.4275,
           "available_at": "2026-12-09T23:37:05+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-09",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 0.11777777777777777,
+          "age_hours": 0.4275,
           "available_at": "2026-12-09T23:37:05+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-09",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 119.73611111111111,
+          "age_hours": 120.04583333333333,
           "available_at": "2026-12-08T03:12:42.314466+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-04",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-09T23:44:09+00:00",
+  "knowledge_cutoff": "2026-12-10T00:02:44+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
