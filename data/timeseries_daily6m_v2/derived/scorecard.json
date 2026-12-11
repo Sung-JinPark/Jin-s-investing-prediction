@@ -1,33 +1,33 @@
 {
-  "as_of": "2026-12-11T02:00:29.527575+00:00",
+  "as_of": "2026-12-11T11:14:08.843525+00:00",
   "descriptive": {
     "inputs_differ_sensitivity": {
       "main": {
-        "n_rows": 32,
-        "qs5_mean_delta": -0.0012610650932547759
+        "n_rows": 34,
+        "qs5_mean_delta": -0.0010683495533531384
       },
       "term_structure": {
-        "n_rows": 32,
-        "qs5_mean_delta": -0.0013551415926396288
+        "n_rows": 34,
+        "qs5_mean_delta": -0.0011693901850382705
       },
       "zero_drift": {
-        "n_rows": 32,
-        "qs5_mean_delta": 0.0009279051270561593
+        "n_rows": 34,
+        "qs5_mean_delta": 0.0009971438096576732
       }
     },
     "lead_buckets": {
       "1-21": {
         "main": {
-          "mean_delta": 4.262507110890002e-05,
-          "n_rows": 153
+          "mean_delta": 2.4456252655079808e-05,
+          "n_rows": 166
         },
         "term_structure": {
-          "mean_delta": -4.7826927623222606e-05,
-          "n_rows": 153
+          "mean_delta": -6.321278009054358e-05,
+          "n_rows": 166
         },
         "zero_drift": {
-          "mean_delta": -0.00025739410391258864,
-          "n_rows": 153
+          "mean_delta": -0.0003971886242144743,
+          "n_rows": 166
         }
       },
       "22-63": {
@@ -61,54 +61,54 @@
     },
     "note": "dependence underestimated (overlapping windows) — not a label basis; r1 rule false-rejection 0.29-0.46",
     "post_verdict_v1_revisions": 0,
-    "representative_runs": 15,
+    "representative_runs": 16,
     "target_date_equal": {
       "main": {
         "block_bootstrap_ci90": [
-          -0.00023755410958930845,
-          0.0001151504879915373
+          -0.00023194038930643936,
+          0.00010825858996566251
         ],
-        "max_single_date_share": 0.16346839000926025,
-        "mean_delta": -5.692855192100766e-05,
-        "n_dates": 19
+        "max_single_date_share": 0.15874230840887335,
+        "mean_delta": -6.355096255156586e-05,
+        "n_dates": 20
       },
       "term_structure": {
         "block_bootstrap_ci90": [
-          -0.00024910331711767547,
-          1.7025418509640443e-05
+          -0.00024420806731134903,
+          9.130813963009223e-06
         ],
-        "max_single_date_share": 0.19196835486761257,
-        "mean_delta": -0.00011205897264607118,
-        "n_dates": 19
+        "max_single_date_share": 0.1825326810683488,
+        "mean_delta": -0.00011867064543175619,
+        "n_dates": 20
       },
       "zero_drift": {
         "block_bootstrap_ci90": [
-          -0.0009086814874074829,
-          7.551018642835539e-05
+          -0.0009327628680234247,
+          -7.070553187494018e-05
         ],
-        "max_single_date_share": 0.19451473277400408,
-        "mean_delta": -0.00041800266240445166,
-        "n_dates": 19
+        "max_single_date_share": 0.17473916880131884,
+        "mean_delta": -0.0004992256589802928,
+        "n_dates": 20
       }
     },
     "twin_contrasts": {
       "term_structure_minus_main": {
-        "mean": -9.04519987321226e-05,
-        "n_rows": 153
+        "mean": -8.76690327456234e-05,
+        "n_rows": 166
       },
       "zero_drift_minus_main": {
-        "mean": -0.0003000191750214887,
-        "n_rows": 153
+        "mean": -0.0004216448768695543,
+        "n_rows": 166
       }
     }
   },
   "footnote": "연구 섀도 · 비공개 · 라벨은 verdicts 에서만 · 참고 의견, 매매 신호 아님",
-  "n_pairs_missing": 3,
-  "n_runs": 15,
+  "n_pairs_missing": 6,
+  "n_runs": 16,
   "pair_eligibility": {
     "rule": "r3",
     "runs": {
-      "excluded": 2,
+      "excluded": 3,
       "identical_inputs": 6,
       "tolerance_equivalent": 7
     }
@@ -225,8 +225,8 @@
           }
         }
       },
-      "n_excluded": 2,
-      "n_missing": 3,
+      "n_excluded": 3,
+      "n_missing": 6,
       "n_no_target": 0,
       "n_pending_blocking": 0,
       "n_scored": 13,
@@ -293,7 +293,7 @@
           "secondary": null
         }
       },
-      "n_excluded": 1,
+      "n_excluded": 2,
       "n_missing": 0,
       "n_no_target": 0,
       "n_pending_blocking": 0,
@@ -409,7 +409,7 @@
         }
       },
       "n_excluded": 1,
-      "n_missing": 1,
+      "n_missing": 2,
       "n_no_target": 0,
       "n_pending_blocking": 0,
       "n_scored": 2,
