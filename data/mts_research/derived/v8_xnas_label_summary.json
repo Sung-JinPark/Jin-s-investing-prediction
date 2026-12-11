@@ -621,9 +621,9 @@
     },
     "daily6m": {
       "mismatches": [],
-      "n_dates": 38,
-      "n_forecasts": 33,
-      "n_rows": 631,
+      "n_dates": 39,
+      "n_forecasts": 34,
+      "n_rows": 665,
       "status": "checked"
     },
     "diagnostics_chain": {
