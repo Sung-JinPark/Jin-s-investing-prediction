@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-11T15:53:03+00:00`
+- Generated: `2026-12-11T16:50:14+00:00`
 - Latest completed NYSE day: `2026-12-10`
 - Result: accumulating 87 · frozen 2 · stalled 6 · inactive 12 · violation 0 · planned 10
 
@@ -44,7 +44,7 @@
 | `source_monitoring` | trading_daily | 122 | 2026-12-10 | **stalled** | missing trading days: 2026-08-25, 2026-08-27, 2026-08-28, 2026-10-23, 2026-11-04, 2026-12-02; writer settles within 18h of the close; expects 2026-12-10 |
 | `source_monitoring_status` | trading_daily | 1 | 2026-12-10 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
 | `ipo_reference_batch_receipts` | event | 10 | 2026-12-09 | **accumulating** | — |
-| `ipo_reference_batch_status` | weekly | 1 | 2026-12-10 | **accumulating** | — |
+| `ipo_reference_batch_status` | weekly | 1 | 2026-12-11 | **accumulating** | — |
 | `ipo_edgar_candidates` | weekly | 1 | 2026-11-14 | **stalled** | — |
 | `ipo_ai_classification_decisions` | biweekly | 1 | 2026-11-07 | **stalled** | — |
 | `statistics_alert_notify_state` | event | 1 | 2026-12-09 | **accumulating** | — |
