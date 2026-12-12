@@ -1,18 +1,17 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-04",
-  "generated_at": "2026-12-05T05:37:27+00:00",
+  "asof": "2026-12-11",
+  "generated_at": "2026-12-12T14:24:48+00:00",
   "status": "partial",
   "probability_space": "reference_only",
   "rules_version": "2026-08-03.v1",
-  "zone": "neutral",
+  "zone": "expansion",
   "zone_metric": {
     "name": "fed_net_liquidity_four_week_change_pct",
-    "value": -0.28
+    "value": 0.53
   },
   "series": {
     "labels": [
-      "2025-06-13",
       "2025-06-20",
       "2025-06-27",
       "2025-07-04",
@@ -89,10 +88,10 @@
       "2026-11-13",
       "2026-11-20",
       "2026-11-27",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-11"
     ],
     "fed_net_liquidity_trillion": [
-      6.176,
       6.205,
       6.012,
       6.085,
@@ -169,10 +168,10 @@
       5.844,
       5.824,
       5.83,
-      5.775
+      5.775,
+      5.875
     ],
     "fed_net_liquidity_z_52w": [
-      null,
       null,
       null,
       null,
@@ -249,10 +248,10 @@
       0.521,
       0.266,
       0.295,
-      -0.446
+      -0.446,
+      0.832
     ],
     "nasdaq_return_26w_pct": [
-      null,
       null,
       null,
       4.99,
@@ -329,10 +328,10 @@
       -4.15,
       -14.14,
       -10.54,
-      -5.92
+      -5.92,
+      -8.89
     ],
     "bitcoin_return_26w_pct": [
-      null,
       null,
       null,
       10.12,
@@ -409,12 +408,12 @@
       -13.68,
       -22.11,
       -18.41,
-      -13.4
+      -25.55,
+      -26.14
     ],
     "liquidity_zone": [
       "expansion",
       "expansion",
-      "expansion",
       "contraction",
       "neutral",
       "contraction",
@@ -489,7 +488,8 @@
       "neutral",
       "neutral",
       "expansion",
-      "neutral"
+      "neutral",
+      "expansion"
     ]
   },
   "lead_lag": {
@@ -497,28 +497,28 @@
       {
         "lag_weeks": 0,
         "correlation": null,
-        "observations": 100,
+        "observations": 101,
         "minimum_observations": 156,
         "status": "accumulating"
       },
       {
         "lag_weeks": 4,
         "correlation": null,
-        "observations": 96,
+        "observations": 97,
         "minimum_observations": 156,
         "status": "accumulating"
       },
       {
         "lag_weeks": 8,
         "correlation": null,
-        "observations": 92,
+        "observations": 93,
         "minimum_observations": 156,
         "status": "accumulating"
       },
       {
         "lag_weeks": 12,
         "correlation": null,
-        "observations": 88,
+        "observations": 89,
         "minimum_observations": 156,
         "status": "accumulating"
       }
@@ -527,28 +527,28 @@
       {
         "lag_weeks": 0,
         "correlation": null,
-        "observations": 100,
+        "observations": 101,
         "minimum_observations": 156,
         "status": "accumulating"
       },
       {
         "lag_weeks": 4,
         "correlation": null,
-        "observations": 96,
+        "observations": 97,
         "minimum_observations": 156,
         "status": "accumulating"
       },
       {
         "lag_weeks": 8,
         "correlation": null,
-        "observations": 92,
+        "observations": 93,
         "minimum_observations": 156,
         "status": "accumulating"
       },
       {
         "lag_weeks": 12,
         "correlation": null,
-        "observations": 88,
+        "observations": 89,
         "minimum_observations": 156,
         "status": "accumulating"
       }
@@ -573,41 +573,41 @@
       "source": "fred_market_signals",
       "series_id": "WALCL",
       "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=WALCL&file_type=json&observation_start=2025-01-01",
-      "response_sha256": "bd15bf299547482c23820cf534648b3793b7d32d0299536eb75a4e399abafb7d",
-      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "response_sha256": "c082193abc01b172c4807a9d219ae69d6174f33616a294e82e1ebf7994aa5e7c",
+      "fetched_at": "2026-12-12T14:24:46+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "WTREGEN",
       "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=WTREGEN&file_type=json&observation_start=2025-01-01",
-      "response_sha256": "f5b422c62067c6f65580968601fa8aa1856bc2c5af1baf1c0624aa53f50dec5b",
-      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "response_sha256": "e5c27140a9b4fa55735196fdc354d20ae65e6e71709b92cff215102d3d07eb35",
+      "fetched_at": "2026-12-12T14:24:47+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "RRPONTSYD",
       "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=RRPONTSYD&file_type=json&observation_start=2025-01-01",
-      "response_sha256": "2d8a638801a57e7ac17200eec9388e6d1606a0b301a80a04767c099282f5565a",
-      "fetched_at": "2026-12-05T05:37:25+00:00",
+      "response_sha256": "cbd48b67c1ddbda946d8f2714ce14950ac7576d556209967beb72549262be63d",
+      "fetched_at": "2026-12-12T14:24:47+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "yahoo-chart",
       "symbol": "^IXIC",
       "interval": "1d",
-      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1735689600&period2=1796428800&events=div%2Csplits",
-      "response_sha256": "bd0b4d8402c14a183b47fd262b8ae7848b2eed3ef21aa8d72354b4ea5eccc755",
-      "fetched_at": "2026-12-05T05:37:26+00:00"
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1735689600&period2=1797033600&events=div%2Csplits",
+      "response_sha256": "8d23af1d074bb5ac343b596cef40bb3cda2c71e7e0981ae6aa36d9410cd2053d",
+      "fetched_at": "2026-12-12T14:24:47+00:00"
     },
     {
       "source": "yahoo-chart",
       "symbol": "BTC-USD",
       "interval": "1d",
-      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?interval=1d&period1=1735689600&period2=1796428800&events=div%2Csplits",
-      "response_sha256": "86742c6b851df7692b24d0e5474537b07456fc0fda22c54b2f5960c904aa350e",
-      "fetched_at": "2026-12-05T05:37:26+00:00"
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?interval=1d&period1=1735689600&period2=1797033600&events=div%2Csplits",
+      "response_sha256": "a08ec33a4c712b6b3e1650dfe3252c199dc148fae7bc8a8e8b9ff3d532b503f1",
+      "fetched_at": "2026-12-12T14:24:48+00:00"
     }
   ],
   "semantics": "reference-only liquidity diagnostics; no probability, causal, or leading-indicator claim",

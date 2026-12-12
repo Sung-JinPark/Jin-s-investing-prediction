@@ -1,7 +1,7 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-11T16:50:14+00:00`
-- Latest completed NYSE day: `2026-12-10`
+- Generated: `2026-12-12T14:25:34+00:00`
+- Latest completed NYSE day: `2026-12-11`
 - Result: accumulating 87 · frozen 2 · stalled 6 · inactive 12 · violation 0 · planned 10
 
 | Ledger | Cadence | Files / rows | Latest | Status | Finding |
@@ -15,34 +15,34 @@
 | `benchmark_ledger` | event | 1 / 51 | — | **accumulating** | — |
 | `cost_ledger` | event | 1 / 137 | — | **accumulating** | — |
 | `provider_shadow_ledger` | event | 1 / 0 | — | **accumulating** | — |
-| `scenario_archive` | trading_daily | 90 | 2026-12-10 | **stalled** | missing trading days: 2026-08-04, 2026-08-05, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-05, 2026-12-01, 2026-12-02, 2026-12-03 |
-| `scenario_latest` | trading_daily | 1 | 2026-12-10 | **accumulating** | — |
-| `cross_asset_archive` | trading_daily | 82 | 2026-12-10 | **stalled** | missing trading days: 2026-08-04, 2026-08-25, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-06, 2026-10-16, 2026-10-30, 2026-11-20, 2026-11-23, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-08; writer settles within 18h of the close; expects 2026-12-10 |
-| `cross_asset_latest` | trading_daily | 1 | 2026-12-10 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
+| `scenario_archive` | trading_daily | 91 | 2026-12-11 | **stalled** | missing trading days: 2026-08-04, 2026-08-05, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-05, 2026-12-01, 2026-12-02, 2026-12-03 |
+| `scenario_latest` | trading_daily | 1 | 2026-12-11 | **accumulating** | — |
+| `cross_asset_archive` | trading_daily | 83 | 2026-12-11 | **stalled** | missing trading days: 2026-08-04, 2026-08-25, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-06, 2026-10-16, 2026-10-30, 2026-11-20, 2026-11-23, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-08; writer settles within 18h of the close; expects 2026-12-10 |
+| `cross_asset_latest` | trading_daily | 1 | 2026-12-11 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
 | `cross_asset_path_tracking` | trading_daily | 1 / 3 | — | **frozen** | — |
-| `timeseries_daily6m_research_forecasts` | weekly | 1 | 2026-12-11 | **accumulating** | — |
+| `timeseries_daily6m_research_forecasts` | weekly | 1 | 2026-12-12 | **accumulating** | — |
 | `timeseries_daily6m_research_resolutions` | trading_daily | 1 | 2026-12-11 | **accumulating** | — |
-| `timeseries_daily6m_research_runs` | weekly | 36 | 2026-12-11 | **accumulating** | — |
-| `timeseries_daily6m_v2_forecasts` | weekly | 1 | 2026-12-11 | **accumulating** | — |
+| `timeseries_daily6m_research_runs` | weekly | 37 | 2026-12-12 | **accumulating** | — |
+| `timeseries_daily6m_v2_forecasts` | weekly | 1 | 2026-12-12 | **accumulating** | — |
 | `timeseries_daily6m_v2_resolutions` | weekly | 1 | 2026-12-11 | **accumulating** | — |
 | `timeseries_daily6m_v2_verdicts` | event | 0 | — | **planned** | — |
-| `timeseries_daily6m_v2_runs` | weekly | 16 | 2026-12-11 | **accumulating** | — |
+| `timeseries_daily6m_v2_runs` | weekly | 17 | 2026-12-12 | **accumulating** | — |
 | `timeseries_daily6m_v2_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_daily6m_v2_prereg` | event | 2 | — | **accumulating** | — |
 | `timeseries_daily6m_v2_scorecard` | weekly | 1 | — | **accumulating** | — |
-| `cross_asset_path_tracking_v2` | trading_daily | 1 / 225 | 2026-12-10 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
-| `scenario_band_calibration` | trading_daily | 1 / 3160 | 2026-12-10 | **accumulating** | — |
+| `cross_asset_path_tracking_v2` | trading_daily | 1 / 228 | 2026-12-11 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
+| `scenario_band_calibration` | trading_daily | 1 / 3240 | 2026-12-11 | **accumulating** | — |
 | `market_event_calendar` | event | 1 / 167 | 2026-12-01 | **accumulating** | — |
-| `signal_archive` | weekly | 21 | 2026-12-04 | **accumulating** | — |
-| `liquidity_archive` | weekly | 19 | 2026-12-04 | **accumulating** | — |
-| `rate_event_archive` | monthly | 77 | 2026-12-10 | **accumulating** | — |
-| `realty_rate_sensitivity_archive` | monthly | 77 | 2026-12-10 | **accumulating** | — |
+| `signal_archive` | weekly | 22 | 2026-12-11 | **accumulating** | — |
+| `liquidity_archive` | weekly | 20 | 2026-12-11 | **accumulating** | — |
+| `rate_event_archive` | monthly | 78 | 2026-12-11 | **accumulating** | — |
+| `realty_rate_sensitivity_archive` | monthly | 78 | 2026-12-11 | **accumulating** | — |
 | `realty_dividends` | monthly | 1 / 347 | 2026-12-01 | **accumulating** | — |
 | `realty_o_entry_cohort_archive` | monthly | 6 | 2026-12-01 | **accumulating** | — |
 | `ai_capital_archives` | monthly | 12 | 2026-12-03 | **accumulating** | — |
 | `dualdb_model_runs` | weekly | 0 | — | **inactive** | — |
-| `source_monitoring` | trading_daily | 122 | 2026-12-10 | **stalled** | missing trading days: 2026-08-25, 2026-08-27, 2026-08-28, 2026-10-23, 2026-11-04, 2026-12-02; writer settles within 18h of the close; expects 2026-12-10 |
-| `source_monitoring_status` | trading_daily | 1 | 2026-12-10 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
+| `source_monitoring` | trading_daily | 123 | 2026-12-11 | **stalled** | missing trading days: 2026-08-25, 2026-08-27, 2026-08-28, 2026-10-23, 2026-11-04, 2026-12-02; writer settles within 18h of the close; expects 2026-12-10 |
+| `source_monitoring_status` | trading_daily | 1 | 2026-12-11 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
 | `ipo_reference_batch_receipts` | event | 10 | 2026-12-09 | **accumulating** | — |
 | `ipo_reference_batch_status` | weekly | 1 | 2026-12-11 | **accumulating** | — |
 | `ipo_edgar_candidates` | weekly | 1 | 2026-11-14 | **stalled** | — |
@@ -52,7 +52,7 @@
 | `timeseries_observation_facts` | trading_daily | 1 | — | **accumulating** | — |
 | `timeseries_event_facts` | event | 0 | — | **inactive** | — |
 | `timeseries_event_raw_receipts` | event | 0 | — | **inactive** | — |
-| `timeseries_shadow_forecasts` | trading_daily | 1 | 2026-12-10 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
+| `timeseries_shadow_forecasts` | trading_daily | 1 | 2026-12-11 | **accumulating** | writer settles within 18h of the close; expects 2026-12-10 |
 | `timeseries_shadow_resolutions` | trading_daily | 0 | — | **inactive** | — |
 | `timeseries_shadow_corrections` | event | 0 | — | **inactive** | — |
 | `timeseries_model_runs` | weekly | 16 | — | **accumulating** | — |
@@ -60,7 +60,7 @@
 | `raw_receipts` | event | 0 | — | **planned** | — |
 | `quarantine` | event | 0 | — | **planned** | — |
 | `bitemporal_facts` | event | 0 | — | **planned** | — |
-| `forecast_timestamp_proof` | weekly | 1 | 2026-12-11 | **accumulating** | — |
+| `forecast_timestamp_proof` | weekly | 1 | 2026-12-12 | **accumulating** | — |
 | `research_pack` | monthly | 6 | — | **accumulating** | — |
 | `scenario_v5_2_distinctness_shadow` | trading_daily | 1 | — | **accumulating** | — |
 | `scenario_v5_2_sensitivity_grid` | event | 1 | — | **accumulating** | — |
@@ -109,8 +109,8 @@
 | `timeseries_v14_ladder_results` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_v15_vol_arming` | event | 1 | 2026-11-11 | **accumulating** | — |
-| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-12-10 | **accumulating** | writer settles within 24h of the close; expects 2026-12-09 |
-| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-12-09 | **accumulating** | writer settles within 24h of the close; expects 2026-12-09 |
+| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-12-12 | **accumulating** | writer settles within 24h of the close; expects 2026-12-10 |
+| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-12-10 | **accumulating** | writer settles within 24h of the close; expects 2026-12-10 |
 | `timeseries_v15_vol_constants` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_prereg` | event | 1 | — | **accumulating** | — |
 | `mts_research_events` | event | 0 | — | **planned** | — |
