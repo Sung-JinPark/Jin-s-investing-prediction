@@ -18,7 +18,7 @@
       "h63": "insufficient"
     }
   },
-  "as_of_session": "2026-12-09",
+  "as_of_session": "2026-12-10",
   "bases": {
     "ledger_grid": {
       "cohort": "resolved_ledger_rows",
@@ -1428,171 +1428,174 @@
         },
         "h63": {
           "L1": {
-            "block_length": 1,
+            "block_length": 2,
             "ci90_block": [
-              -0.09565892690799482,
-              -0.09013128649835989
+              -0.09770196021857336,
+              -0.0912212155530856
             ],
             "ci90_iid": [
-              -0.09565892690799482,
-              -0.09013128649835989
+              -0.09760909229144654,
+              -0.0912212155530856
             ],
-            "n": 3,
-            "n_origins": 3,
+            "n": 4,
+            "n_origins": 4,
             "origins": [
               "2026-08-14",
               "2026-08-28",
-              "2026-09-04"
+              "2026-09-04",
+              "2026-09-11"
             ],
             "sealed": {
               "metric": "skill",
               "n_sealed_origins": 385,
-              "n_windows": 383,
-              "percentile": 0.1462140992167102,
+              "n_windows": 382,
+              "percentile": 0.13089005235602094,
               "proxy": false,
               "q05_ci90_block": [
-                -0.2506895419288864,
-                -0.10072870260364698
+                -0.22359370653542682,
+                -0.09045674876643492
               ],
               "q05_q50_q95": [
-                -0.15812049328149994,
-                0.07572857740315564,
-                0.2790295415016704
+                -0.14616313711967913,
+                0.0713315491910767,
+                0.2844636355541732
               ],
               "source": "data/timeseries_v8/ledgers/sealed_evaluations.jsonl scores, 2019-01-01+ 연속 창",
-              "window": 3
+              "window": 4
             },
-            "skill": -0.09323173879174762,
+            "skill": -0.09498454851589067,
             "threshold_q05": null,
             "threshold_window_k": 8,
             "threshold_window_matches_n": false,
             "window_k": 8
           },
           "L2": {
-            "block_length": 1,
+            "block_length": 2,
             "ci90_block": [
-              -1.7451810999544872,
-              -1.3001076792268502
+              -2.040909339290592,
+              -1.3984478389327422
             ],
             "ci90_iid": [
-              -1.7451810999544872,
-              -1.3001076792268502
+              -2.040909339290592,
+              -1.3984478389327424
             ],
             "sealed": {
               "metric": "z",
               "n_sealed_origins": 385,
-              "n_windows": 383,
-              "percentile": 0.13054830287206268,
+              "n_windows": 382,
+              "percentile": 0.09162303664921466,
               "proxy": false,
               "q05_ci90_block": [
-                -2.6177988273417645,
-                -1.439523807432217
+                -2.5840262317860763,
+                -1.3994934583264884
               ],
               "q05_q50_q95": [
-                -2.1288561642642367,
-                0.013593321255797326,
-                1.2246937599456875
+                -2.143157926327162,
+                0.017364721754458478,
+                1.1976634379126831
               ],
               "source": "data/timeseries_v8/ledgers/sealed_evaluations.jsonl scores, 2019-01-01+ 연속 창",
-              "window": 3
+              "window": 4
             },
             "threshold_zq05": null,
-            "z_mean": -1.5226443895906687
+            "z_mean": -1.7196785891116673
           },
           "L3": {
             "band": [
               0.35,
               0.65
             ],
-            "block_length": 1,
+            "block_length": 2,
             "ci90_block": [
-              0.08833333333333333,
-              0.14500000000000002
+              0.0675,
+              0.1325
             ],
             "ci90_iid": [
-              0.08833333333333333,
-              0.14500000000000002
+              0.0675,
+              0.1325
             ],
             "outside_band": true,
-            "pit_mean": 0.11666666666666668,
-            "pit_var": 0.001438888888888889,
+            "pit_mean": 0.1,
+            "pit_var": 0.0019125000000000004,
             "status": "information_only",
             "uniform_var": 0.08333333333333333
           },
           "L4": {
-            "block_length": 1,
+            "block_length": 2,
             "ci90_block": [
-              0.7116666666666666,
-              0.715
+              0.7124999999999999,
+              0.7175
             ],
             "ci90_iid": [
-              0.7116666666666666,
-              0.715
+              0.7124999999999999,
+              0.7175
             ],
             "freq_up": 0.0,
-            "gap": 0.7133333333333333,
-            "p_up_mean": 0.7133333333333333,
+            "gap": 0.7149999999999999,
+            "p_up_mean": 0.7149999999999999,
             "poisson_binomial": {
-              "expected_up": 2.1399999999999997,
+              "expected_up": 2.86,
               "independence_assumed": true,
               "k_up": 0,
               "method": "exact_dp_convolution",
               "note": "겹치는 창(h21·h63)은 독립 가정이 낙관적 — 꼬리확률 과소 가능",
               "p_ge_observed": 1.0,
-              "p_le_observed": 0.023555250000000007,
-              "two_sided_min_tail": 0.023555250000000007
+              "p_le_observed": 0.006595470000000003,
+              "two_sided_min_tail": 0.006595470000000003
             },
             "sealed": {
               "metric": "pup_gap",
               "n_sealed_origins": 385,
-              "n_windows": 383,
-              "percentile": 0.9399477806788512,
+              "n_windows": 382,
+              "percentile": 0.9476439790575916,
               "proxy": true,
               "q05_ci90_block": [
-                -0.3703234712741619,
-                -0.33338865456341754
+                -0.37202985370722175,
+                -0.3311425606572679
               ],
               "q05_q50_q95": [
-                -0.3509465582198423,
-                -0.29068312618868686,
-                0.7175157854014053
+                -0.3513251061140195,
+                -0.2880569848960878,
+                0.7151672025315415
               ],
               "source": "data/timeseries_v8/ledgers/sealed_evaluations.jsonl scores, 2019-01-01+ 연속 창",
-              "window": 3
+              "window": 4
             }
           },
           "breaches": [],
           "decomposition": {
-            "delta_loc": 0.05736810451690213,
-            "delta_shape": 0.035863634274845735,
+            "delta_loc": 0.04590629031254894,
+            "delta_shape": 0.049078258203341774,
             "identity": "loss_vs_hs = delta_loc + delta_shape = −skill",
             "location_neutral": "grid − q50 + q50_HS",
-            "loss_vs_hs": 0.09323173879174784,
-            "skill_location_neutral_twin": -0.035863634274845735
+            "loss_vs_hs": 0.09498454851589089,
+            "skill_location_neutral_twin": -0.049078258203341774
           },
           "h": 63,
           "information_flags": [],
           "label": "표본 부족(insufficient)",
           "minimum_origins": 8,
-          "n": 3,
-          "n_dates": 3,
-          "n_origins": 3,
+          "n": 4,
+          "n_dates": 4,
+          "n_origins": 4,
           "origins": [
             "2026-08-14",
             "2026-08-28",
-            "2026-09-04"
+            "2026-09-04",
+            "2026-09-11"
           ],
           "post_dated_rows": 0,
           "sensitivity": {
             "ex_origin_2026_10_09": {
-              "n": 3,
-              "skill": -0.09323173879174784
+              "n": 4,
+              "skill": -0.09498454851589089
             },
             "ex_shock_window": {
               "excluded": [
                 "2026-08-14",
                 "2026-08-28",
-                "2026-09-04"
+                "2026-09-04",
+                "2026-09-11"
               ],
               "n": 0,
               "rule": "창 안 일간 |z|>4 (원점 λ 의 XNAS 사전 EWMA)",
@@ -2438,7 +2441,7 @@
     }
   },
   "display_only": true,
-  "input_fingerprint": "a4ba5a4ff8b6352e5016a2bd91eb2e4f22533dcdf6fcc385e5779a1bddfe13da",
+  "input_fingerprint": "d15dcb59702a5d60efddb124aaca3bf257248a814cb277868d796abf50128e5e",
   "label_bases": [
     "ledger_grid",
     "xnas_diagnostic_v1"
@@ -2847,17 +2850,18 @@
               "skill_pre_b4": 0.011388833034429835
             },
             "xnas_diagnostic_v1.all_closed_targets": {
-              "delta_b4": 0.09157336910920787,
+              "delta_b4": 0.08430773166517373,
               "delta_b4_note": "양수 = B4 가 CRPS 를 키움. 부호는 결과 방향(하락이면 악화)에 기계적으로 종속",
-              "n": 3,
+              "n": 4,
               "origins": [
                 "2026-08-14",
                 "2026-08-28",
-                "2026-09-04"
+                "2026-09-04",
+                "2026-09-11"
               ],
-              "skill_ledger_grid": -0.09323173879174784,
-              "skill_post_recon": -0.09323371135314673,
-              "skill_pre_b4": -0.0016583696825400729
+              "skill_ledger_grid": -0.09498454851589089,
+              "skill_post_recon": -0.09498630333799585,
+              "skill_pre_b4": -0.010676816850716975
             },
             "xnas_diagnostic_v1.matched_ledger_rows": {
               "delta_b4": 0.09487162275229397,
@@ -2978,13 +2982,13 @@
           "skill_location_neutral_twin": -0.0010117635482953524
         },
         "h63": {
-          "delta_loc": 0.05736810451690213,
-          "delta_shape": 0.035863634274845735,
+          "delta_loc": 0.04590629031254894,
+          "delta_shape": 0.049078258203341774,
           "identity": "loss_vs_hs = delta_loc + delta_shape = −skill",
           "location_neutral": "grid − q50 + q50_HS",
-          "loss_vs_hs": 0.09323173879174784,
-          "n": 3,
-          "skill_location_neutral_twin": -0.035863634274845735
+          "loss_vs_hs": 0.09498454851589089,
+          "n": 4,
+          "skill_location_neutral_twin": -0.049078258203341774
         }
       },
       "xnas_diagnostic_v1.matched_ledger_rows": {
