@@ -1,33 +1,33 @@
 {
-  "as_of": "2026-12-11T11:14:08.843525+00:00",
+  "as_of": "2026-12-12T22:47:46.959960+00:00",
   "descriptive": {
     "inputs_differ_sensitivity": {
       "main": {
-        "n_rows": 34,
-        "qs5_mean_delta": -0.0010683495533531384
+        "n_rows": 37,
+        "qs5_mean_delta": -0.0008749938601375327
       },
       "term_structure": {
-        "n_rows": 34,
-        "qs5_mean_delta": -0.0011693901850382705
+        "n_rows": 37,
+        "qs5_mean_delta": -0.0009808792182471639
       },
       "zero_drift": {
-        "n_rows": 34,
-        "qs5_mean_delta": 0.0009971438096576732
+        "n_rows": 37,
+        "qs5_mean_delta": 0.0010829032391135621
       }
     },
     "lead_buckets": {
       "1-21": {
         "main": {
-          "mean_delta": 2.4456252655079808e-05,
-          "n_rows": 166
+          "mean_delta": 2.4399050849443662e-05,
+          "n_rows": 179
         },
         "term_structure": {
-          "mean_delta": -6.321278009054358e-05,
-          "n_rows": 166
+          "mean_delta": -7.010663583356524e-05,
+          "n_rows": 179
         },
         "zero_drift": {
-          "mean_delta": -0.0003971886242144743,
-          "n_rows": 166
+          "mean_delta": -0.000453596683941149,
+          "n_rows": 179
         }
       },
       "22-63": {
@@ -65,40 +65,40 @@
     "target_date_equal": {
       "main": {
         "block_bootstrap_ci90": [
-          -0.00023194038930643936,
-          0.00010825858996566251
+          -0.00022110762652842426,
+          0.00011075562853271579
         ],
-        "max_single_date_share": 0.15874230840887335,
-        "mean_delta": -6.355096255156586e-05,
-        "n_dates": 20
+        "max_single_date_share": 0.15817077704723284,
+        "mean_delta": -5.9397648725640807e-05,
+        "n_dates": 21
       },
       "term_structure": {
         "block_bootstrap_ci90": [
-          -0.00024420806731134903,
-          9.130813963009223e-06
+          -0.0002386713411112045,
+          4.5500267230767845e-06
         ],
-        "max_single_date_share": 0.1825326810683488,
-        "mean_delta": -0.00011867064543175619,
-        "n_dates": 20
+        "max_single_date_share": 0.17690406689277074,
+        "mean_delta": -0.00012054994187338655,
+        "n_dates": 21
       },
       "zero_drift": {
         "block_bootstrap_ci90": [
-          -0.0009327628680234247,
-          -7.070553187494018e-05
+          -0.000931662917076596,
+          -0.00012606444681755643
         ],
-        "max_single_date_share": 0.17473916880131884,
-        "mean_delta": -0.0004992256589802928,
-        "n_dates": 20
+        "max_single_date_share": 0.16509255237079506,
+        "mean_delta": -0.0005313522569257843,
+        "n_dates": 21
       }
     },
     "twin_contrasts": {
       "term_structure_minus_main": {
-        "mean": -8.76690327456234e-05,
-        "n_rows": 166
+        "mean": -9.45056866830089e-05,
+        "n_rows": 179
       },
       "zero_drift_minus_main": {
-        "mean": -0.0004216448768695543,
-        "n_rows": 166
+        "mean": -0.00047799573479059273,
+        "n_rows": 179
       }
     }
   },
