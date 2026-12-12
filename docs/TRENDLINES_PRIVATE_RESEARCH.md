@@ -288,6 +288,141 @@ taken at 16:59 (1.1 GB, 2,476 files). Both read the same bytes.
 The machine was busy with other work, so single runs varied by up to three
 times; each pair ran back to back.
 
+## Storage: packed history
+
+Every refresh stores the whole price history and the original page again, so
+consecutive captures of one asset are nearly identical. A store can be changed
+to a **packed form** that keeps every artifact reproducible byte for byte in a
+fraction of the space. Nothing is deleted from the evidence, and nothing is
+packed until a store is explicitly migrated.
+
+### Format
+
+A packed artifact `name.json.pack` or `name.bin.pack` replaces the file `name`
+in the same directory. It holds one canonical header line (original length and
+SHA-256, modification time) and an xz payload of one of three kinds:
+
+| Kind | Used for | Payload |
+|---|---|---|
+| keyframe | one capture in ten per asset and directory | the artifact itself |
+| delta | the nine others | copies from one keyframe, plus new bytes |
+| derived | full, critical, representative and long-boundary exports | none: recomputed from the snapshot |
+
+Snapshots are first rearranged by column (repeated bar objects, recomputable
+bar identifiers, reference lists). The rearranged form is used only if it
+restores the exact bytes; otherwise the bytes are stored as they are. A delta
+never depends on another delta. Original pages are compressed the same way
+without the rearrangement.
+
+Receipts, failures and pointer files stay plain. So does everything the latest
+calculation pointers and the delivered charts select, together with what those
+were calculated from. Serving the charts and starting the next refresh read the
+same plain files as before; captures a refresh supersedes are packed after it
+publishes. A packing failure is reported in the refresh result as
+`storage_packing` and leaves the originals in place.
+
+### Integrity
+
+Readers use the logical file name. A plain file wins if both forms exist.
+Every reconstruction is checked against the length and SHA-256 in the header,
+and an audit then applies its existing content and lineage checks to the
+restored bytes. A missing, altered or truncated pack, base or source snapshot
+fails the audit and stops the refresh. Each audit still reads and hashes the
+stored bytes of every artifact. Within one process it skips rebuilding a pack
+only when the pack and every file it depends on hash as they did before.
+An original is removed only after its pack has been read back and compared.
+
+### Migrate an installed store
+
+Run the first two commands from a checkout that contains this feature. They stop
+the service and update its code without starting it.
+
+```powershell
+powershell -NoProfile -File tools/install_private_trendlines.ps1 -Disable
+```
+
+```powershell
+powershell -NoProfile -File tools/install_private_trendlines.ps1 -NoStart -NoStartupRegistration
+```
+
+Then migrate from the installed application directory:
+
+```powershell
+python "$env:USERPROFILE\.jins-investing\trendlines\app\tools\pack_trendline_store.py" migrate
+```
+
+Finally register and start the service again:
+
+```powershell
+powershell -NoProfile -File tools/install_private_trendlines.ps1
+```
+
+`migrate` audits the store before and after (without numeric replay) and changes
+nothing if the first audit fails. It takes the writer lock, and an interrupted
+run is finished by running it again. `--skip-audit` leaves out both audits; the
+next refresh still audits the store. `status` and `audit` change nothing, and
+`--out` selects another store, for example a disposable copy.
+
+### Return to plain files
+
+An earlier application version cannot read packed files: its audit fails and no
+refresh runs. Restore the plain form **with the version that packed it** before
+installing an earlier one:
+
+```powershell
+powershell -NoProfile -File tools/install_private_trendlines.ps1 -Disable
+```
+
+```powershell
+python "$env:USERPROFILE\.jins-investing\trendlines\app\tools\pack_trendline_store.py" unpack
+```
+
+`unpack` checks free disk space, restores every original with its modification
+time, removes the packs and stops later packing.
+
+### Measured on a copy
+
+A disposable copy of an installed store, taken on 2026-12-01, held 6,396 files
+and 6.86 GB. Migration took 28 minutes and left about 0.25 GB: 354 keyframes,
+2,972 deltas and 1,629 derived exports, with what the current charts select kept
+plain. The audit without numeric replay passed before (101 minutes, sharing the
+machine with the test suite) and after (71 minutes). All 6,396 files reproduced
+their original bytes. Every stored projection, and every past delivered chart
+with its four models, read without failure and with the same values as in the
+plain copy. Reading all of that history once is slower when packed: 5.2 against
+1.5 minutes for the projections, 13 against 5 minutes for the delivered charts.
+`unpack` then restored 4,955 packs in under 5 minutes, and all 6,396 files had
+their earlier content, size and modification time.
+
+Growth is the stored size of the same real captures, by capture day. It leaves
+out the plain set that the current screen reads (about 114 MB), which is
+replaced rather than accumulated.
+
+| Capture days | Plain | Packed | Packed, in 4 KB clusters |
+|---|---:|---:|---:|
+| 11-25 to 11-30 (6) | 225.2 MB a day | 5.6 MB a day | 6.7 MB a day |
+| 11-18 to 11-30 (13) | 200.7 MB a day | 4.7 MB a day | 5.5 MB a day |
+| 10-13 to 11-30 (47) | 140.0 MB a day | 2.9 MB a day | 3.2 MB a day |
+
+Three offline refreshes ran in one process on a plain and on a packed copy, each
+replaying an asset's latest page with a comment appended. Times include packing.
+Each is a single run on a machine that was also doing other work.
+
+| Refresh | Plain time | Packed time | Plain growth | Packed growth |
+|---|---:|---:|---:|---:|
+| bitcoin (first in the process) | 28.8 min | 32.1 min | 9.70 MB | 0.23 MB |
+| nasdaq | 16.5 min | 15.8 min | 11.12 MB | 0.48 MB |
+| sk-hynix | 10.4 min | 9.7 min | 8.86 MB | 0.21 MB |
+
+### Limits
+
+- A damaged keyframe also makes the up to nine deltas that use it unreadable.
+  The audit reports this; restoring needs a backup, as for a damaged original.
+- Derived exports are recomputed by the current export code. A change to that
+  code's output, or to the pack format, needs `unpack` with the old version
+  first. Stored exports already have to match the current code to pass audits.
+- Packing reduces stored bytes. It does not shorten the whole-store audit.
+
 ## Browser compatibility
 
 Chrome's [official Local Network Access notice](https://developer.chrome.com/blog/local-network-access)
