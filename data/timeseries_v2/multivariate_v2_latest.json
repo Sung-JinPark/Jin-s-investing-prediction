@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "content_hash": "af3e2a6277aff8c6aba7fb385b4ec3f251e12cc39d955053e92027341cf8ff12",
+  "content_hash": "4237baa29dd7eb7e7fd3474c16e5a22a80c7e883a3e1147b5ab76d0426f57ad8",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 10.210833333333333,
+          "age_hours": 25.791944444444443,
           "available_at": "2026-12-11T09:53:12.155227+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-10",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 10.210833333333333,
+          "age_hours": 25.791944444444443,
           "available_at": "2026-12-11T02:50:10+00:00",
           "group": "VIX",
           "observation_time": "2026-12-10",
@@ -37,23 +37,23 @@
           "status": "fresh"
         },
         {
-          "age_hours": 10.595277777777778,
-          "available_at": "2026-12-10T23:36:55+00:00",
+          "age_hours": 1.7919444444444443,
+          "available_at": "2026-12-12T01:40:07+00:00",
           "group": "DGS2",
-          "observation_time": "2026-12-10",
+          "observation_time": "2026-12-11",
           "selected_series": "DGS2",
           "status": "fresh"
         },
         {
-          "age_hours": 10.595277777777778,
-          "available_at": "2026-12-10T23:36:55+00:00",
+          "age_hours": 1.7919444444444443,
+          "available_at": "2026-12-12T01:40:07+00:00",
           "group": "DGS10",
-          "observation_time": "2026-12-10",
+          "observation_time": "2026-12-11",
           "selected_series": "DGS10",
           "status": "fresh"
         },
         {
-          "age_hours": 154.21083333333334,
+          "age_hours": 169.79194444444445,
           "available_at": "2026-12-08T03:12:42.314466+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-04",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-11T10:12:38+00:00",
+  "knowledge_cutoff": "2026-12-12T01:47:30+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
