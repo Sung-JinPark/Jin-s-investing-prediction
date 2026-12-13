@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "content_hash": "411c198572b527158442c4694713094c02aff24c5dd401c42fd8ceb8cf12e4fa",
+  "content_hash": "6f614376a26276aa260120ab0fa9a1e7ebf2fd60fa2060c41970765cf61b9ad3",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 19.229166666666668,
+          "age_hours": 24.43027777777778,
           "available_at": "2026-12-12T18:58:24.278810+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-11",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 19.229166666666668,
+          "age_hours": 24.43027777777778,
           "available_at": "2026-12-12T02:41:03+00:00",
           "group": "VIX",
           "observation_time": "2026-12-11",
@@ -37,7 +37,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 19.229166666666668,
+          "age_hours": 24.43027777777778,
           "available_at": "2026-12-12T01:40:07+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-11",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 19.229166666666668,
+          "age_hours": 24.43027777777778,
           "available_at": "2026-12-12T01:40:07+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-11",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 187.22916666666666,
+          "age_hours": 192.43027777777777,
           "available_at": "2026-12-08T03:12:42.314466+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-04",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-12T19:13:44+00:00",
+  "knowledge_cutoff": "2026-12-13T00:25:48+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
