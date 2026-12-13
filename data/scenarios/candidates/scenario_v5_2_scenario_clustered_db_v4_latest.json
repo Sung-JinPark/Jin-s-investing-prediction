@@ -24036,12 +24036,12 @@
     "archive": "not_opened_for_write"
   },
   "model_content_sha256": "9314f3406e03f80582bce3eb12dea8b2553c6b0054f0498347228c620a8484d2",
-  "generated_at": "2026-12-12T16:55:59+00:00",
+  "generated_at": "2026-12-13T07:04:17+00:00",
   "build_receipt": {
     "artifact_type": "scenario_v5_2_research_candidate",
     "candidate_id": "scenario_v5_2_scenario_clustered_db_v4",
     "model_content_sha256": "9314f3406e03f80582bce3eb12dea8b2553c6b0054f0498347228c620a8484d2",
-    "generated_at": "2026-12-12T16:55:59+00:00",
+    "generated_at": "2026-12-13T07:04:17+00:00",
     "source_hashes": {
       "data/raw/macro/bls_empsit_2026_07_20260807_browser_capture.txt": "9277c5da5507eda6689f9ae5a7d41063a105c3f5f03e84a33e31fc6b55b5dc79",
       "data/normalized/macro/bls_empsit_2026_07_20260807.json": "a86bd117ccb90081ae95cb59f1be7c51c59fa9061ef5023d8a11fdb0d3d0b035",
@@ -24187,7 +24187,7 @@
         "data/scenarios/archive/2026-12-10.json": "aad5a797c217e3826ebb3191652988d2df6f35b60ffabbf98a6c1f6b9154ac99",
         "data/scenarios/archive/2026-12-11.json": "54dcaf5bbe16683125f765ea46764e9499bd4e24f705cc4ddb350519bda2df63",
         "forecasts/.hashes": "9ff1c36f18bae29962fc12aa36fc003096ccfdfec2e58c493a5ae8c119a388c2",
-        "forecasts/.hashes.ots": "f46dd8df748d6748acdbb1a763232f24a35b86929b94c66c99e472c554cb12b1",
+        "forecasts/.hashes.ots": "2ff89b7f0b545925d12006add35b4071f2f17244f1fffa204af524d74c7a3f2c",
         "forecasts/2026/2026-07-08_btc-alt-mania-90d_r1.md": "779245a813c3bfd0f5f74436ee36ead16b431b6d42fc2103114d94ec5b827ad4",
         "forecasts/2026/2026-07-08_btc-alt-mania-90d_r1_evidence.md": "70f747ade4947c2471128413045522b2b90de021d730ba54ca971efd2b2c06d3",
         "forecasts/2026/2026-07-08_fomc-2026-10-28-hike_r1.md": "81dcd6a50564cec111f889f17c4d322a4ac3d9360b45095731a17ff60e9630c7",
@@ -24579,15 +24579,15 @@
         "data/ai_capital_cycle/segment_filing_accessions_latest.json": "f03243db385a2a6697026e7120eadd5327c009c717764ae5e56ac3b50a5745d8"
       },
       "missing_roots": [],
-      "manifest_sha256": "c27456f017775721b6a496f9c2f21a607c994b69090c743499723ea005546bbc"
+      "manifest_sha256": "a6b746c33bbdf89db76416c263e6fab86b332f9fedfdaba5c1fcf3a6eb72cf41"
     },
     "build_context": {
-      "head": "fec4c9d42ff1b5fcda82443e387c9e3c4465d9fb",
+      "head": "bf57174ed32abd28416488ff7d5638429e9d3df2",
       "branch": "main",
-      "dirty": true,
-      "status_entry_count": 3,
+      "dirty": false,
+      "status_entry_count": 0,
       "python": "3.12.16"
     }
   },
-  "build_receipt_sha256": "dd1964776df440bf4eed251a6b474941a6c3971ba188b489f87e9a08d9dc1c3a"
+  "build_receipt_sha256": "17ff2c505030f216101f3d7dc31f1bb99c31af4d163fc08b590a392c5d481b01"
 }
