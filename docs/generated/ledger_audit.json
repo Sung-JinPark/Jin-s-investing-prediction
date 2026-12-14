@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T07:42:50+00:00",
+  "generated_at": "2026-12-14T12:39:41+00:00",
   "market_cutoff": "2026-12-11",
   "summary": {
     "accumulating": 87,
@@ -235,10 +235,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 67
-        },
-        {
           "date": "2026-11-16",
           "count": 68
         },
@@ -365,10 +361,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 64
-        },
-        {
           "date": "2026-11-16",
           "count": 65
         },
@@ -484,10 +476,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 19
-        },
-        {
           "date": "2026-11-14",
           "count": 20
         },
@@ -580,10 +568,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 19
-        },
-        {
           "date": "2026-11-14",
           "count": 20
         },
@@ -671,10 +655,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 19
-        },
         {
           "date": "2026-11-14",
           "count": 20
@@ -768,10 +748,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 3
-        },
-        {
           "date": "2026-11-14",
           "count": 4
         },
@@ -847,10 +823,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 2
-        },
         {
           "date": "2026-11-14",
           "count": 3
@@ -950,10 +922,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 3
-        },
         {
           "date": "2026-11-14",
           "count": 4
@@ -1088,10 +1056,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 63
-        },
-        {
           "date": "2026-11-16",
           "count": 64
         },
@@ -1163,10 +1127,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 64
-        },
         {
           "date": "2026-11-16",
           "count": 65
@@ -1300,10 +1260,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 16
-        },
-        {
           "date": "2026-11-20",
           "count": 17
         },
@@ -1340,10 +1296,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 16
-        },
-        {
           "date": "2026-11-20",
           "count": 17
         },
@@ -1379,10 +1331,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 64
-        },
         {
           "date": "2026-11-16",
           "count": 65
@@ -1455,10 +1403,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 64
-        },
         {
           "date": "2026-11-16",
           "count": 65
@@ -1611,9 +1555,9 @@
       "cadence": "trading_daily",
       "criticality": "low",
       "status": "stalled",
-      "file_count": 124,
+      "file_count": 125,
       "row_count": null,
-      "latest_date": "2026-12-12",
+      "latest_date": "2026-12-13",
       "expected_date": "2026-12-11",
       "settle_hours": 18,
       "missing_trading_days": [
@@ -1629,10 +1573,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 96
-        },
         {
           "date": "2026-11-14",
           "count": 97
@@ -1744,6 +1684,10 @@
         {
           "date": "2026-12-12",
           "count": 124
+        },
+        {
+          "date": "2026-12-13",
+          "count": 125
         }
       ]
     },
@@ -1756,7 +1700,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-12",
+      "latest_date": "2026-12-13",
       "expected_date": "2026-12-11",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -1766,7 +1710,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "count": 1
         }
       ]
@@ -1812,7 +1756,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-12",
+      "latest_date": "2026-12-13",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -1822,7 +1766,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "count": 1
         }
       ]
@@ -1988,10 +1932,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 53
-        },
         {
           "date": "2026-11-14",
           "count": 54
@@ -2196,7 +2136,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-13",
+      "latest_date": "2026-12-14",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -2206,7 +2146,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "count": 1
         }
       ]
@@ -2305,10 +2245,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 13
-        },
         {
           "date": "2026-11-19",
           "count": 14
@@ -2671,10 +2607,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-13",
-          "count": 45
-        },
-        {
           "date": "2026-11-14",
           "count": 46
         },
@@ -2918,10 +2850,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-13",
-          "count": 42
-        },
         {
           "date": "2026-11-16",
           "count": 43
