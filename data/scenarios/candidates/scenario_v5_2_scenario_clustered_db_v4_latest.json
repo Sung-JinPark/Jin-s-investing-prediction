@@ -23965,12 +23965,12 @@
     "archive": "not_opened_for_write"
   },
   "model_content_sha256": "107a6bdcc91b59fb5a30f2f7763484f14c542e4fa0466c0b2fa91bdb4b26bebe",
-  "generated_at": "2026-12-15T19:53:10+00:00",
+  "generated_at": "2026-12-15T20:32:17+00:00",
   "build_receipt": {
     "artifact_type": "scenario_v5_2_research_candidate",
     "candidate_id": "scenario_v5_2_scenario_clustered_db_v4",
     "model_content_sha256": "107a6bdcc91b59fb5a30f2f7763484f14c542e4fa0466c0b2fa91bdb4b26bebe",
-    "generated_at": "2026-12-15T19:53:10+00:00",
+    "generated_at": "2026-12-15T20:32:17+00:00",
     "source_hashes": {
       "data/raw/macro/bls_empsit_2026_07_20260807_browser_capture.txt": "9277c5da5507eda6689f9ae5a7d41063a105c3f5f03e84a33e31fc6b55b5dc79",
       "data/normalized/macro/bls_empsit_2026_07_20260807.json": "a86bd117ccb90081ae95cb59f1be7c51c59fa9061ef5023d8a11fdb0d3d0b035",
@@ -24514,12 +24514,12 @@
       "manifest_sha256": "38e29788a8c8900e557436f43f07b787ea62b7b7ecb083cbe5834c3d801831c8"
     },
     "build_context": {
-      "head": "8ca8cb58ab21e2691808ea5b595cab017cc88f97",
+      "head": "1a10c74bc4c628bb046246e08f5803654784ee3d",
       "branch": "main",
       "dirty": false,
       "status_entry_count": 0,
       "python": "3.12.16"
     }
   },
-  "build_receipt_sha256": "f535c20c8c26b6db27b2c2a9781f7e3ebe368842781e7c49ba37de7f9a02d1fe"
+  "build_receipt_sha256": "bc958b7e662f2caaa039f158b175031723c84bef355ac7f52eb8d70e051d13d7"
 }
