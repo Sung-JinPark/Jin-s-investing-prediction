@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-04",
-  "content_hash": "95e9af7e3858c7f04160e81e1bfc916d5ff020ae13c2f2b6bb6a21ccb62b0fd4",
+  "as_of": "2026-12-11",
+  "content_hash": "ed2e92ae30a0dfab0a6904aa2e7ad610cdb2fc2b962cfa69f6d6e2724c972aa0",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
       "captured_forward",
       "reconstructed_market_archive"
     ],
-    "dfm_cache_count": 2083,
+    "dfm_cache_count": 2084,
     "missing_features": [],
     "operational_monitoring": {
       "coverage_p10_p90": {
@@ -21,42 +21,42 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 62.45027777777778,
-          "available_at": "2026-12-12T18:58:24.278810+00:00",
+          "age_hours": 8.705833333333333,
+          "available_at": "2026-12-15T08:36:08+00:00",
           "group": "NASDAQCOM",
-          "observation_time": "2026-12-11",
+          "observation_time": "2026-12-14",
           "selected_series": "NASDAQCOM",
-          "status": "stale"
+          "status": "fresh"
         },
         {
-          "age_hours": 62.45027777777778,
-          "available_at": "2026-12-12T02:41:03+00:00",
+          "age_hours": 8.705833333333333,
+          "available_at": "2026-12-15T08:36:04+00:00",
           "group": "VIX",
-          "observation_time": "2026-12-11",
+          "observation_time": "2026-12-14",
           "selected_series": "VIX",
-          "status": "stale"
+          "status": "fresh"
         },
         {
-          "age_hours": 62.45027777777778,
-          "available_at": "2026-12-12T01:40:07+00:00",
+          "age_hours": 8.705833333333333,
+          "available_at": "2026-12-15T08:36:04+00:00",
           "group": "DGS2",
-          "observation_time": "2026-12-11",
+          "observation_time": "2026-12-14",
           "selected_series": "DGS2",
-          "status": "stale"
+          "status": "fresh"
         },
         {
-          "age_hours": 62.45027777777778,
-          "available_at": "2026-12-12T01:40:07+00:00",
+          "age_hours": 8.705833333333333,
+          "available_at": "2026-12-15T08:36:04+00:00",
           "group": "DGS10",
-          "observation_time": "2026-12-11",
+          "observation_time": "2026-12-14",
           "selected_series": "DGS10",
-          "status": "stale"
+          "status": "fresh"
         },
         {
-          "age_hours": 230.45027777777779,
-          "available_at": "2026-12-08T03:12:42.314466+00:00",
+          "age_hours": 80.70583333333333,
+          "available_at": "2026-12-15T08:36:08+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
-          "observation_time": "2026-12-04",
+          "observation_time": "2026-12-11",
           "selected_series": "DTWEXBGS",
           "status": "stale"
         }
@@ -64,14 +64,10 @@
       "maximum_age_hours": 48.0,
       "ok": false,
       "stale_groups": [
-        "NASDAQCOM",
-        "VIX",
-        "DGS2",
-        "DGS10",
         "DTWEXBGS_or_DTWEXB"
       ]
     },
-    "sessions": 7207,
+    "sessions": 7212,
     "start": "1997-02-19"
   },
   "display_state": "validation_pending",
@@ -87,14 +83,10 @@
       "최근 26개 원점 CRPS가 기준선보다 5% 이상 악화",
       "최근 21일 p10-p90 적중률이 계약 범위를 이탈",
       "최근 63일 p10-p90 적중률이 계약 범위를 이탈",
-      "필수 시장 입력 48시간 SLA 초과: NASDAQCOM",
-      "필수 시장 입력 48시간 SLA 초과: VIX",
-      "필수 시장 입력 48시간 SLA 초과: DGS2",
-      "필수 시장 입력 48시간 SLA 초과: DGS10",
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-14T14:27:00+00:00",
+  "knowledge_cutoff": "2026-12-15T08:42:20+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
