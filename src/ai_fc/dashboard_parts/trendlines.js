@@ -2311,7 +2311,9 @@ function ownerAccess(root,asset){
   link.textContent='개인 계정으로 열기';link.rel='noreferrer noopener';link.target='_blank';
   const backup=document.createElement('button');backup.type='button';backup.textContent='개인 자료 내보내기';
   backup.onclick=()=>exportOwnerWorkspace().catch(()=>{backup.textContent='내보내기 실패 · 저장소 확인';});
-  actions.append(link,backup);heading.after(actions);
+  actions.append(link,backup);
+  const options=root.querySelector('.trend-private-options');
+  if(options)options.append(actions);else heading.after(actions);
 }
 
 function trendlineAppNavigation(origin,view,hash,asset='nasdaq'){
@@ -2324,30 +2326,58 @@ function leaveTrendlineApp(event){
   const hash=globalThis.location.hash||'#today';if(hash==='#app'||/^#(?:future\/)?trendlines(?:\/|$)/.test(hash))return;
   const target=trendlineAppNavigation(globalThis.location.origin,'other',hash);event.stopImmediatePropagation();globalThis.TrendlineUI?.cleanup();globalThis.location.replace(target);
 }
-// A refused loopback navigation ends on the browser's own error page, so the
-// handoff checks the companion first. Without a granted permission the check
-// waits for a click: the public page never raises the prompt on its own.
-async function trendLocalPermission(){
-  for(const name of ['loopback-network','local-network-access']){try{const state=(await globalThis.navigator?.permissions?.query({name}))?.state;if(state)return state;}catch(_){}}
-  return 'unsupported';
-}
-async function probeTrendLocalApp(){
-  const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),30000);
-  try{return (await fetch('http://127.0.0.1:8878/',{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',targetAddressSpace:'loopback',signal:controller.signal})).ok;}catch(_){return false;}finally{clearTimeout(deadline);}
-}
-const TREND_ENTRY_COPY={checking:['로컬 갱신기 확인 중','연결되면 차트로 이동합니다.'],idle:['로컬 갱신기에서 열립니다','이 PC에서 실행 중인 갱신기의 차트를 엽니다.'],offline:['로컬 갱신기에 연결하지 못했습니다','이 PC에서 갱신기를 켠 뒤 다시 확인하세요.']};
-function trendEntryMarkup(phase,target){
-  const [title,text]=TREND_ENTRY_COPY[phase],checking=phase==='checking';
-  return `<div class="trend-empty-content${checking?' is-loading':''}"><span class="trend-empty-icon" aria-hidden="true">${checking?'⋯':'—'}</span><h2>${title}</h2><p>${text}</p>${checking?'':`<div class="trend-local-actions"><button type="button" data-trend-local-check>연결 확인</button><a href="${esc(target)}">갱신기에서 열기</a></div>`}</div>`;
+// Public charts run on the provider's origin. No private chart, workspace or
+// model data crosses the frame boundary. Only fixed instruments and periods.
+const TREND_PUBLIC_SYMBOLS = new Map([
+  ['kospi',['kr','^KS11']], ['samsung',['kr','005930.KS']], ['sk-hynix',['kr','000660.KS']],
+  ['nasdaq',['us','^IXIC']], ['sp500',['us','^GSPC']], ['dow',['us','^DJI']],
+  ['soxx',['us','SOXX']], ['nvidia',['us','NVDA']], ['micron',['us','MU']],
+  ['bitcoin',['Bitstamp','BTCUSD']]
+]);
+function publicTrendChart(id,period='1d'){
+  if(!TREND_PUBLIC_SYMBOLS.has(id)||!['1d','1w','1M'].includes(period))return null;
+  const [market,symbol]=TREND_PUBLIC_SYMBOLS.get(id);
+  if(id==='bitcoin'){
+    const config={symbol:'BITSTAMP:BTCUSD',interval:period.slice(1).toUpperCase(),autosize:true,
+      width:'100%',height:'100%',theme:'light',style:'1',allow_symbol_change:false,hide_side_toolbar:false,
+      studies:['STD;Linear_Regression','BB@tv-basicstudies'],support_host:'https://www.tradingview.com',
+      utm_source:'sung-jinpark.github.io',utm_medium:'widget',utm_campaign:'advanced-chart'};
+    return {symbol,src:'https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=kr#'+encodeURIComponent(JSON.stringify(config)),
+      link:'https://www.tradingview.com/chart/?symbol=BITSTAMP%3ABTCUSD',provider:'TradingView'};
+  }
+  const query='market='+market+'&symbol='+encodeURIComponent(symbol)+'&tf='+period;
+  const base='https://esi-trade.vercel.app/chart';
+  return {symbol,src:base+'/embed?'+query+'&theme=light&studies=sma:200,bb:20:2&h=540',
+    link:base+'?'+query+'&studies=sma:200,bb:20:2',provider:'esi'};
 }
 function renderTrendlineEntry(assetId,target){
-  const nav=TREND_VISIBLE_ASSETS.map(([id,label])=>`<a href="#trendlines/${id}"${id===assetId?' aria-current="page"':''}>${esc(label)}</a>`).join('');
-  const root=el(`<div class="trend-page"><header class="trend-heading"><p class="eyebrow">상·하방 추세선 · 03</p><h1>상·하방 추세선</h1></header><nav class="trend-assets" aria-label="추세선 자산 선택">${nav}</nav><section class="trend-body"><div class="trend-empty" data-trend-local-entry role="status"></div></section></div>`),host=root.querySelector('[data-trend-local-entry]');
-  let sequence=0;
-  const paint=phase=>{host.dataset.trendLocalEntry=phase;host.innerHTML=trendEntryMarkup(phase,target);const button=host.querySelector('[data-trend-local-check]');if(button)button.onclick=()=>check();};
-  const check=async()=>{const current=++sequence;paint('checking');const ok=await probeTrendLocalApp();if(current!==sequence||!root.isConnected)return;if(ok)globalThis.location.replace(target);else paint('offline');};
-  ownerAccess(root,assetId);paint('checking');mount(root);
-  trendLocalPermission().then(state=>{if(!root.isConnected||sequence)return;if(state==='granted')check();else paint('idle');});
+  const id=TREND_PUBLIC_SYMBOLS.has(assetId)?assetId:'nasdaq';
+  const label=TREND_VISIBLE_ASSETS.find(([key])=>key===id)[1];
+  const chart=publicTrendChart(id),btc=id==='bitcoin';
+  const nav=TREND_VISIBLE_ASSETS.map(([key,name])=>`<a href="#trendlines/${key}"${key===id?' aria-current="page"':''}>${esc(name)}</a>`).join('');
+  const root=el(`<div class="trend-page trend-public">
+    <header class="trend-heading"><p class="eyebrow">상·하방 추세선 · 03</p><h1>상·하방 추세선</h1></header>
+    <nav class="trend-assets" aria-label="추세선 자산 선택">${nav}</nav>
+    <section class="trend-body">
+      <div class="trend-public-head"><h2>${esc(label)} <small>${esc(chart.symbol)}</small></h2>
+      <div role="group" aria-label="차트 주기"><button type="button" data-frame-period="1d" aria-pressed="true">일봉</button><button type="button" data-frame-period="1w" aria-pressed="false">주봉</button><button type="button" data-frame-period="1M" aria-pressed="false">월봉</button></div></div>
+      <div class="trend-public-note"><span>${btc?'Bitstamp · 달러 기준 · 선형회귀 채널과 볼린저 밴드':'200봉 이동평균 · 볼린저 밴드 상단과 하단 (20, 2)'} · 지연 시세</span>
+      <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${btc?'BTCUSD chart by TradingView':'esi 상세 차트'} ↗</a></div>
+      <iframe title="${esc(label)} 공개 차트" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(chart.src)}"></iframe>
+      <div class="trend-public-note"><span>${btc?'차트 왼쪽 도구에서 추세선을 그릴 수 있습니다.':'자동 지지선과 저항선은 esi 상세 차트에서 보조지표 → 자동 추세선을 선택하세요.'}</span><button type="button" data-chart-reload>새로고침</button></div>
+    </section>
+    <details class="trend-private-options"><summary>개인 작업공간</summary><div class="trend-local-actions"><a href="${esc(target)}" rel="noreferrer noopener" target="_blank">이 PC의 갱신기에서 열기</a></div></details>
+  </div>`);
+  const frame=root.querySelector('[data-public-chart]'),link=root.querySelector('[data-chart-detail]');
+  const buttons=root.querySelectorAll('[data-frame-period]');
+  for(const button of buttons)button.onclick=()=>{
+    const next=publicTrendChart(id,button.dataset.framePeriod);
+    if(!next)return;
+    for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
+    link.href=next.link;frame.src=next.src;
+  };
+  root.querySelector('[data-chart-reload]').onclick=()=>{frame.src=frame.src;};
+  ownerAccess(root,id);mount(root);
 }
 function renderTrendlinePage(initial={},loadState=null,localSession=null){
   if(initial?.asset==='mag7'){globalThis.history?.replaceState(null,'','#trendlines/nasdaq');initial={...initial,asset:'nasdaq'};}

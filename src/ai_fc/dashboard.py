@@ -1990,6 +1990,8 @@ def render_html(read_model: dict, mode: str = "embed") -> str:
             "font-src https://cdn.jsdelivr.net data:",
             "img-src 'self' data: blob:" + (f" {gc_host}" if gc_host else ""),
             "connect-src 'self' http://127.0.0.1:8878" + (f" {gc_host}" if gc_host else ""),
+            # Public read-only charts are cross-origin frames, never dashboard scripts.
+            "frame-src https://esi-trade.vercel.app/chart/embed https://www.tradingview-widget.com/embed-widget/advanced-chart/" if mode == "pages" else "",
             "manifest-src 'self'",
             "base-uri 'none'",
             "form-action 'none'",
@@ -2003,7 +2005,7 @@ def render_html(read_model: dict, mode: str = "embed") -> str:
     shell = shell.replace("<!--WEBFONTS-->", webfonts)
     shell = shell.replace(
         "<!--OWNER_LOGIN-->",
-        '<a class="admin-entry owner-login" style="right:76px;opacity:1" href="https://jins-investing-private-charts.jovial-frog-4374.chatgpt.site/#trendlines/nasdaq" rel="noreferrer noopener" target="_blank" aria-label="개인 계정으로 로그인">로그인</a>'
+        '<a class="admin-entry owner-login" style="right:76px;opacity:1" href="https://jins-investing-private-charts.jovial-frog-4374.chatgpt.site/#trendlines/nasdaq" rel="noreferrer noopener" target="_blank" aria-label="개인 작업공간 로그인">개인 작업공간</a>'
         if mode == "pages" else "",
     )
     shell = shell.replace(
