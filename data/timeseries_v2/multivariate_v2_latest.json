@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-11",
-  "content_hash": "92132ae7d0baeed420fd64ed9fcaf8200a80dae19b9a3464e65a6434f473729e",
+  "content_hash": "c6ff5d9a060caba69b831ac20f54d3ab555d96a4858c8a8d367a303e203a4d09",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 16.361944444444443,
+          "age_hours": 19.2025,
           "available_at": "2026-12-16T05:15:14.369939+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-15",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.361944444444443,
+          "age_hours": 19.2025,
           "available_at": "2026-12-16T03:51:12+00:00",
           "group": "VIX",
           "observation_time": "2026-12-15",
@@ -37,7 +37,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.361944444444443,
+          "age_hours": 19.2025,
           "available_at": "2026-12-16T03:51:12+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-15",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.361944444444443,
+          "age_hours": 19.2025,
           "available_at": "2026-12-16T03:51:12+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-15",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 112.36194444444445,
+          "age_hours": 115.2025,
           "available_at": "2026-12-15T08:36:08+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-11",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-16T16:21:42+00:00",
+  "knowledge_cutoff": "2026-12-16T19:12:08+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
