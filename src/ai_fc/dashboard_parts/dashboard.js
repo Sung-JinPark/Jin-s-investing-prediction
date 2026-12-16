@@ -3730,11 +3730,14 @@ const ERA_META={
   crypto2021:['크립토 2019 시작','#1f6feb',1.9,'8 4',.94],
   biotech2015:['바이오 2013','#a43c82',1.7,'2 5',.9],
   dow1929:['다우 1925','#6b5845',1.8,'10 5',.88],
-  electricity1900:['전기 1901','#9a6700',1.7,'5 3',.9]
+  electricity1900:['전기 1901','#9a6700',1.7,'5 3',.9],
+  steel1897:['미국 철강주 1897','#00689a',2.6,'',.98],
+  railroads1879:['미국 철도주 1879','#507420',2.4,'11 3 2 3',.96]
 };
 // 각 사이클 오버레이 시작월(M+0) — 툴팁의 실제 달력월 계산용 (config overlay_start와 정합)
 const ERA_START={ai:'2023-01',dotcom:'1995-01',japan1989:'1985-01',niftyfifty1972:'1970-01',
-  crypto2021:'2019-01',biotech2015:'2013-01',dow1929:'1925-01',electricity1900:'1901-01'};
+  crypto2021:'2019-01',biotech2015:'2013-01',dow1929:'1925-01',electricity1900:'1901-01',
+  steel1897:'1897-06',railroads1879:'1879-03'};
 const CROSS_META={
   nasdaq:['NASDAQ','#ff4f17',''],
   bitcoin:['Bitcoin 반사실','#1f6feb','7 4'],
@@ -4807,13 +4810,20 @@ function drawOverlay(host,o,eras,starts=ERA_START,focus='ALL'){
   const readout=document.createElement('div');readout.className='flow-readout analog-readout';
   const visibleEras=focus==='ALL'?eras:eras.filter(e=>e===focus);
   const maxIndex=focus==='ALL'?CAP:Math.min(CAP,Math.max(0,(o[focus]?.length||1)-1));
-  let cursorIndex=Math.min(maxIndex,Math.max(0,(o.ai?.length||1)-1));
+  const industrial=focus==='steel1897'||focus==='railroads1879';
+  const peak=industrial?o[focus].indexOf(Math.max(...o[focus])):null;
+  const historyStats=industrial?`
+    <div><span>5년 내 최고 지수</span><strong>${num(o[focus][peak])}</strong><small>${esc(monthAt(starts[focus],peak))} · M+${peak}</small></div>
+    <div><span>5년간 주가 등락률</span><strong>${(o[focus][CAP]-100).toFixed(1)}%</strong><small>${esc(starts[focus])} ~ ${esc(monthAt(starts[focus],CAP))}</small></div>
+    <div><span>미국 2차 산업혁명</span><strong>Cowles</strong><small>월간 업종 지수 · 배당 제외</small></div>`:'';
+  let cursorIndex=industrial?maxIndex:Math.min(maxIndex,Math.max(0,(o.ai?.length||1)-1));
   const paintCursor=index=>{
     cursorIndex=Math.max(0,Math.min(maxIndex,index));const x=X(cursorIndex);
     xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('y1',MT);xh.setAttribute('y2',MT+PH);
     eras.forEach((e,i)=>{const value=o[e][cursorIndex];if(value!=null){markers[i].setAttribute('cx',x);markers[i].setAttribute('cy',Y(Math.max(value,60)));markers[i].style.display='';markers[i].style.opacity=String(focus==='ALL'||focus===e?1:.1);}else markers[i].style.display='none';});
     const values=visibleEras.filter(e=>o[e][cursorIndex]!=null);
     readout.innerHTML=`<div class="flow-date"><span>SELECTED MONTH</span><strong>M+${cursorIndex}</strong><small>시작월 = 100 · 로그 비교</small></div>${values.map(e=>`<div><span>${esc(ERA_META[e][0])}</span><strong style="color:${ERA_META[e][1]}">${num(o[e][cursorIndex])}</strong><small>${esc(monthAt(starts[e],cursorIndex))}</small></div>`).join('')}`;
+    if(historyStats)readout.insertAdjacentHTML('beforeend',historyStats);
     svg.setAttribute('aria-label',`과거 혁신 사이클 비교, 선택 월 M+${cursorIndex}. 좌우 화살표로 이동`);
   };
   const indexFromPointer=event=>{const rect=svg.getBoundingClientRect(),viewX=(event.clientX-rect.left)*(W/rect.width);

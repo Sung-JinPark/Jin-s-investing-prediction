@@ -442,7 +442,7 @@ surfaces:
     artifact_gate: partial_status_and_current_vintage_warning_visible
 
   era_analog:
-    routes: ["#future/history"]
+    routes: ["#statistics/history", "#future/history"]
     publication_class: research_reference_proxy
     display_role: historical_analog_reference
     probability_space: reference_only
@@ -451,6 +451,7 @@ surfaces:
     source_artifacts:
       - data/ml_history/2026.jsonl
       - data/model_runs/knn_analog_latest.json
+      - data/statistics/reference/industrial_cycles_v1.csv
       - src/ai_fc/era_analog.py
     payload_locations:
       - {artifact: dashboard_base, key: era_analog, materialization: summary}
