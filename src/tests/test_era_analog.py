@@ -1,55 +1,62 @@
+import csv
 import hashlib
-import math
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
-from ai_fc.era_analog import _COWLES_FILE, _industrial_cycles, build_era_analog
+from ai_fc.era_analog import _COWLES_FILE, _industrial_cycle, build_era_analog
 
 
-def test_industrial_cycles_cover_five_years_without_entering_forecasts() -> None:
+def test_steel_and_rail_are_one_display_only_five_year_cycle() -> None:
     context = {"overlay": {"ai": [100, 120], "dotcom": [100, 150]},
                "analog": {"closest_era": "dotcom", "distance": 0.2}}
     model = build_era_analog(context)
-    series = {row["id"]: row for row in model["series"]}
-    for key, code, start, end, peak, high, final in (
-        ("steel1897", "P-12", "1897-06", "1902-06", 48, 306.7, 239.6),
-        ("railroads1879", "P-3", "1879-03", "1884-03", 27, 186.2, 151.2),
-    ):
-        row = series[key]
-        audit = row["source_audit"]
-        points = [round(100 * 10**v, 1) for v in row["log10_index"]]
-        assert len(points) == 61 and points[0] == 100 and points[-1] == final
-        assert row["available_through_m"] == 60 and row["overlay_start"] == start
-        assert audit["series_id"] == code and audit["observed_through"] == end
-        assert points[peak] == max(points) == high
-        assert audit["displayed_peak_offset_months"] == peak
-        assert row["model_use"] is False and row["display_only"] is True
+    assert [s["id"] for s in model["series"]] == ["ai", "dotcom", "steelRail1897"]
+    row = model["series"][-1]
+    audit = row["source_audit"]
+    assert row["overlay_start"] == "1897-06" and audit["observed_through"] == "1902-06"
+    assert row["available_through_m"] == 60 and len(row["log10_index"]) == 61
+    assert audit["initial_weights"] == {"P-12": 0.5, "P-3": 0.5}
+    assert audit["rebalancing"] == "none"
+    assert audit["displayed_peak_month"] == "1901-06"
+    assert audit["displayed_peak_offset_months"] == 48
+    assert row["model_use"] is False and row["display_only"] is True
     assert list(context["overlay"]) == ["ai", "dotcom"]
     assert [r["era"] for r in model["similarity_ranking"]] == ["dotcom", "ai"]
     assert model["forward_reference"]["n"] == 0
     assert build_era_analog({"overlay": {"ai": [100, 120]}})["status"] == "blocked"
 
 
-def test_cowles_monthly_prices_match_the_reviewed_extract() -> None:
-    data = _COWLES_FILE.read_text(encoding="utf-8")
-    assert hashlib.sha256(data.encode()).hexdigest() == (
-        "7763a9af33a5af2a6f81114c40f67ea3d92cb100f702ca7ba054126df68a8281"
+def test_cowles_all_months_match_fixed_units_without_intermediate_rounding() -> None:
+    text = _COWLES_FILE.read_text(encoding="utf-8")
+    assert hashlib.sha256(text.encode()).hexdigest() == (
+        "a82a9e01e2184b307ef295c684ad422a9236ed83f352eeaacbea579341ba6631"
     )
-    for row in _industrial_cycles(_COWLES_FILE):
-        code = row["source_audit"]["series_id"]
-        prices = [float(line.split(",")[2]) for line in data.splitlines() if line.startswith(code + ",")]
-        for price, value in zip(prices, row["log10_index"], strict=True):
-            assert value == pytest.approx(math.log10(price / prices[0]), abs=5e-7)
+    # Independently value fixed share counts from a starting allocation of 50 + 50.
+    steel_units = Decimal(50) / Decimal("13.4")
+    rail_units = Decimal(50) / Decimal("38.4")
+    values = [100 * 10**v for v in _industrial_cycle(_COWLES_FILE)["log10_index"]]
+    for row, actual in zip(csv.DictReader(text.splitlines()), values, strict=True):
+        expected = steel_units * Decimal(row["steel_p12"]) + rail_units * Decimal(row["railroads_p3"])
+        assert actual == pytest.approx(float(expected), abs=1e-12, rel=0)
+    assert values[0] == 100
+    assert values.index(max(values)) == 48
+    assert max(values) == pytest.approx(260.91029228855723, abs=1e-12)
+    assert values[60] == pytest.approx(232.79695273631842, abs=1e-12)
 
 
-@pytest.mark.parametrize("replacement", ["", "P-12,1897-07,13.4\n", "P-12,1897-06,nan\n", "P-12,1897-06,0\n"])
-def test_industrial_cycle_rejects_incomplete_or_invalid_data(tmp_path: Path, replacement: str) -> None:
+@pytest.mark.parametrize("replacement", [
+    "", "1879-03,13.4,33.4", "1897-07,13.4,38.4", "1897-06,13.4", "1897-06,13.4,",
+    "1897-06,nan,38.4", "1897-06,13.4,inf", "1897-06,0,38.4", "1897-06,13.4,-1",
+])
+def test_industrial_cycle_rejects_unpaired_or_invalid_data(tmp_path: Path, replacement: str) -> None:
     path = tmp_path / "prices.csv"
     text = _COWLES_FILE.read_text(encoding="utf-8")
-    path.write_text(text.replace("P-12,1897-06,13.4\n", replacement), encoding="utf-8")
+    path.write_text(text.replace("1897-06,13.4,38.4\n", replacement + "\n" if replacement else ""),
+                    encoding="utf-8")
     with pytest.raises(ValueError, match="Cowles"):
-        _industrial_cycles(path)
+        _industrial_cycle(path)
 
 
 def test_era_analog_is_log_normalized_and_reference_only() -> None:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import math
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -22,58 +23,63 @@ ERA_ANCHORS = {
     "biotech2015": ("바이오 2013", "2013-01", "2013-01", True),
     "dow1929": ("다우 1925", "1925-01", "1925-01", True),
     "electricity1900": ("전기 1901", "1901-01", "1901-01", True),
-    "steel1897": ("미국 철강주 1897", "1897-06", "1897-06", True),
-    "railroads1879": ("미국 철도주 1879", "1879-03", "1879-03", True),
+    "steelRail1897": ("미국 철강·철도 1897", "1897-06", "1897-06", True),
 }
 
-_COWLES_FILE = Path(__file__).resolve().parents[2] / "data/statistics/reference/industrial_cycles_v1.csv"
-_COWLES_SERIES = {"P-12": ("steel1897", "Steel and Iron"), "P-3": ("railroads1879", "Railroads")}
+_COWLES_FILE = Path(__file__).resolve().parents[2] / "data/statistics/reference/industrial_cycles_v2.csv"
 
 
-def _industrial_cycles(path: Path) -> list[dict[str, Any]]:
-    """Read two fixed price-index windows for display only, outside the analog model."""
-    rows: dict[str, list[tuple[str, float]]] = {key: [] for key in _COWLES_SERIES}
+def _industrial_cycle(path: Path) -> dict[str, Any]:
+    """Hold equal initial amounts in two contemporaneous, price-only industry indexes."""
+    era_id = "steelRail1897"
+    label, start, anchor, known = ERA_ANCHORS[era_id]
+    year, month = map(int, start.split("-"))
     with path.open(encoding="utf-8", newline="") as source:
-        for row in csv.DictReader(source):
-            code, month = row["series_id"], row["month"]
-            if code not in rows:
-                raise ValueError(f"Unknown Cowles series: {code}")
-            price = float(row["price_index"])
-            if not math.isfinite(price) or price <= 0:
-                raise ValueError(f"Invalid Cowles price: {code} {month}")
-            rows[code].append((month, price))
+        reader = csv.reader(source)
+        if next(reader, None) != ["month", "steel_p12", "railroads_p3"]:
+            raise ValueError("Cowles: expected month, Steel and Iron (P-12), Railroads (P-3)")
+        rows = list(reader)
+    if len(rows) != 61:
+        raise ValueError(f"Cowles: expected 61 paired months, got {len(rows)}")
 
-    result = []
-    for code, (era_id, name) in _COWLES_SERIES.items():
-        label, start, anchor, known = ERA_ANCHORS[era_id]
-        year, month = map(int, start.split("-"))
-        observations = rows[code]
-        if len(observations) != 61:
-            raise ValueError(f"Cowles {code}: expected 61 monthly observations, got {len(observations)}")
-        for offset, (observed, _) in enumerate(observations):
-            y, m = divmod(year * 12 + month - 1 + offset, 12)
-            if observed != f"{y:04}-{m+1:02}":
-                raise ValueError(f"Cowles {code}: expected {y:04}-{m+1:02}, got {observed}")
-        base = observations[0][1]
-        peak = max(range(len(observations)), key=lambda i: observations[i][1])
-        result.append({
-            "id": era_id, "label": label, "overlay_start": start, "anchor_month": anchor,
-            "model_anchor": anchor, "anchor_index": 100, "result_known": known,
-            "alignment_mode": "cycle_start", "peak_aligned": False, "available_through_m": 60,
-            "display_only": True, "model_use": False,
-            "log10_index": [round(math.log10(price / base), 6) for _, price in observations],
-            "source_audit": {
-                "series_id": code, "source_label": f"Cowles {name}",
-                "source_class": "academic_public_dataset", "frequency": "monthly",
-                "source_url": "https://som.yale.edu/sites/default/files/2021-12/Stock_Prices-Cowles.xls",
-                "source_sha256": "45b9f2b6501d404b7ac695f494f047de83ffe82e5fadde366ce94cbc06b8e7eb",
-                "price_basis": "price_index_excluding_cash_dividends",
-                "anchor_basis": "NBER US business cycle trough",
-                "observed_through": observations[-1][0],
-                "displayed_peak_month": observations[peak][0], "displayed_peak_offset_months": peak,
-            },
-        })
-    return result
+    relatives = []
+    for offset, row in enumerate(rows):
+        y, m = divmod(year * 12 + month - 1 + offset, 12)
+        expected = f"{y:04}-{m + 1:02}"
+        if len(row) != 3 or row[0] != expected:
+            raise ValueError(f"Cowles: expected both prices for {expected}, got {row!r}")
+        try:
+            steel, rail = Fraction(row[1]), Fraction(row[2])
+        except (ValueError, ZeroDivisionError) as exc:
+            raise ValueError(f"Cowles: invalid price at {expected}") from exc
+        if steel <= 0 or rail <= 0:
+            raise ValueError(f"Cowles: nonpositive price at {expected}")
+        if offset == 0:
+            steel_base, rail_base = steel, rail
+        # Buy and hold. Combine exact price relatives before logging or rounding.
+        relatives.append((steel / steel_base + rail / rail_base) / 2)
+
+    peak = relatives.index(max(relatives))
+    return {
+        "id": era_id, "label": label, "overlay_start": start, "anchor_month": anchor,
+        "model_anchor": anchor, "anchor_index": 100, "result_known": known,
+        "alignment_mode": "cycle_start", "peak_aligned": False, "available_through_m": 60,
+        "display_only": True, "model_use": False,
+        "log10_index": [math.log10(value) for value in relatives],
+        "source_audit": {
+            "series_id": "cowles_steel_rail_buy_hold_1897",
+            "source_label": "Cowles Steel and Iron (P-12) + Railroads (P-3)",
+            "initial_weights": {"P-12": 0.5, "P-3": 0.5},
+            "rebalancing": "none",
+            "source_class": "academic_public_dataset", "frequency": "monthly",
+            "source_url": "https://som.yale.edu/sites/default/files/2021-12/Stock_Prices-Cowles.xls",
+            "source_sha256": "45b9f2b6501d404b7ac695f494f047de83ffe82e5fadde366ce94cbc06b8e7eb",
+            "price_basis": "price_index_excluding_cash_dividends",
+            "anchor_basis": "NBER US business cycle trough",
+            "observed_through": rows[-1][0],
+            "displayed_peak_month": rows[peak][0], "displayed_peak_offset_months": peak,
+        },
+    }
 
 
 # The overlay is deliberately start-aligned, not peak-aligned.  Keep the
@@ -225,7 +231,7 @@ def build_era_analog(
     } for rank, era in enumerate(order, start=1)]
     # A display reference must neither unlock a blocked comparison nor enter the k-NN ranking.
     if len(series) >= 2:
-        series.extend(_industrial_cycles(_COWLES_FILE))
+        series.append(_industrial_cycle(_COWLES_FILE))
     return {
         "status": "ok" if len(series) >= 2 else "blocked",
         "reason": None if len(series) >= 2 else "비교 가능한 시대 곡선이 2개 미만입니다.",

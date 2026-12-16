@@ -451,7 +451,7 @@ surfaces:
     source_artifacts:
       - data/ml_history/2026.jsonl
       - data/model_runs/knn_analog_latest.json
-      - data/statistics/reference/industrial_cycles_v1.csv
+      - data/statistics/reference/industrial_cycles_v2.csv
       - src/ai_fc/era_analog.py
     payload_locations:
       - {artifact: dashboard_base, key: era_analog, materialization: summary}
