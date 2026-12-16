@@ -75,8 +75,22 @@ captures are never combined. A supplemental calculation failure does not mark
 a successful current-chart update as failed. A broken original source lineage
 still prevents either result from passing verification.
 
-Prices remain in memory and are not uploaded to GitHub, the public site, or
-another server. The page does not store chart data or a connection preference
+The public Pages client never uploads prices. The owner can also sign in to
+a separate owner-only dashboard. Its sender forwards only the verified
+personal display envelopes and their status to that private service.
+The original receipts, archives and ledgers remain on the collection PC.
+The sender checks every ten minutes while that Windows user is logged in.
+If collection or delivery stops, other devices retain the previous chart with
+its actual date and a delay warning. Never make this service public.
+
+Use 개인 자료 내보내기 in each previous browser origin, including the loopback
+preview if used. Use 개인 계정 → 개인 자료 가져오기 in the signed-in dashboard.
+The export is a private file. It includes drawings, drafts, templates, watch
+lists, chart preferences, alerts, recent views, pins and notes. It never
+contains an analytics credential or the original price archive. Preserve the
+file and the old origin until every imported chart has been checked.
+
+In the public Pages client, the page does not store chart data or a connection preference
 in browser storage. Leaving the trendline page stops its polling, and a hidden
 page pauses checks until it becomes visible again. The browser may show its
 normal local/loopback-network permission prompt. Grant it for the intended

@@ -1658,3 +1658,22 @@ globalThis.localStorage={getItem:()=>original};const state=loadUIState();process
     assert result['state']['notes']['#future/trendlines/soxx'] == 'old note'
     assert result['state']['notes']['#trendlines/soxx'] == 'new note\nold note'
     assert result['old'] == '#trendlines/bitcoin' and result['mag7'] == '#trendlines/nasdaq'
+
+
+def test_owner_export_is_explicit_and_only_reads_personal_keys(tmp_path):
+    data = run(tmp_path, r"""
+const touched=[];
+globalThis.localStorage={getItem:k=>{touched.push(k);return k==='jin-investing-ui-v1'?'{"version":4}':null}};
+globalThis.document={createElement:()=>({click(){}})};
+let result;
+URL.createObjectURL=blob=>{result=blob;return 'blob:test'};
+globalThis.setTimeout=()=>0;
+globalThis.fetch=()=>{throw Error('no network during export')};
+trendWorkspaceRead=async()=>[{key:'asset:nasdaq',lines:[]}];
+(async()=>{await exportOwnerWorkspace();process.stdout.write(JSON.stringify({touched,body:JSON.parse(await result.text())}));})();
+""")
+    assert data["body"]["format"] == "jins-owner-v1"
+    assert data["body"]["docs"] == [{"key": "asset:nasdaq", "lines": []}]
+    assert list(data["body"]["prefs"]) == ["jin-investing-ui-v1"]
+    assert all(key.startswith(("jins-trend-ws-", "jins-trendlines-drawings-v1:", "jin-investing-ui-v1"))
+               for key in data["touched"])

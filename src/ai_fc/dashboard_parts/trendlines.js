@@ -2257,6 +2257,7 @@ function renderCriticalTrendlinePage(initial={},loadState=null,localSession=null
   if(localDetail&&detail)loadState=null;
   const nav=TREND_VISIBLE_ASSETS.map(([id,label])=>`<a href="#trendlines/${id}"${id===assetId?' aria-current="page"':''}>${esc(label)}</a>`).join(''),fixture=detail?.fixture_only===true?'<p class="trend-fixture" role="alert">검토용 가상 시세 · 실제 시장 분석이 아닙니다</p>':'';
   const root=el(`<div class="trend-page"><header class="trend-heading"><p class="eyebrow">상·하방 추세선 · 03</p><h1>상·하방 추세선</h1></header><nav class="trend-assets" aria-label="추세선 자산 선택">${nav}</nav>${fixture}<section class="trend-body"><p class="trend-update-status" data-trend-local-message role="status"></p><div class="trend-content"></div></section></div>`),body=root.querySelector('.trend-content');
+  ownerAccess(root,assetId);
   const held=!asset||!['ready','stale','unverified_display'].includes(asset.status)||!detail||!['ready','stale','unverified_display'].includes(detail.status);
   if(loadState||held){const invalid=validationError||loadState?.error,phase=invalid?'invalid':Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId)?'checking':'idle';body.innerHTML=`<div class="trend-empty" data-trend-empty role="status">${trendEmptyMarkup(assetId,phase,invalid?'가격 기준을 확인한 뒤 표시합니다.':null)}</div>`;mount(root);if(Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId))bindTrendLocalConnection(root,initial,localSession);return;}
   const previousView=TREND_VIEW_OPTIONS.get(assetId);let period=previousView?.period||63,scale=previousView?.scale||'linear',direction=previousView?.direction||'all',fullScope=previousView?.fullScope||'anchors';
@@ -2287,6 +2288,32 @@ function trendRepresentativeCards(analysis,asset,family='all'){
   const rows=analysis.representatives.length?analysis.representatives:TREND_REPRESENTATIVE_SLOTS.map(slot=>({slot,status:'hold'})),selected=rows.filter(line=>family==='all'||line.slot===family),reference=analysis.critical_reference;
   return `<section class="trend-representative-insights"><div class="trend-insight-heading"><h3>추세 인사이트</h3></div><div class="trend-representative-cards">${selected.map(line=>{const ready=line.status==='ready',priceReady=ready&&typeof line.current_price==='number'&&line.current_price>0,direction=line.direction==='rising'?'상승':line.direction==='falling'?'하락':'횡보',distance=priceReady&&reference?(line.current_price/reference.price-1)*100:null,period=ready&&line.kind!=='regression'?`${line.first_anchor.session} → ${line.second_anchor.session}`:'',description=!ready?(analysis.representative_body?'확정 일봉이 더 필요합니다.':'자료 확인 중'):line.kind==='regression'?(line.slot==='regression_200'?'':`${line.fit.n}일 회귀`):`${line.origin_role==='support'?'저점':'고점'} 연결 · ${line.contact_count}개 확정 기준점`;return `<article data-trend-representative-card="${esc(line.slot)}" style="--trend-slot:${TREND_REPRESENTATIVE_COLORS[line.slot]}"><div><span>${esc(TREND_REPRESENTATIVE_LABELS[line.slot])}</span>${ready?`<small>${direction}</small>`:''}</div><strong${ready?` data-trend-border="${esc(line.line_id)}"`:''}>${priceReady?esc(trendPrice(line.current_price,asset)):'—'}</strong>${description?`<p>${esc(description)}</p>`:''}${ready?`<small>${distance===null?'현재 선 값 미산출':`${distance>0?'+':''}${distance.toFixed(2)}% · 종가 대비`}</small>${period?`<small>${esc(period)}</small>`:''}${line.kind==='pivot_structure'&&!['active','reclaimed'].includes(line.structural_state)?'<small>이탈 상태</small>':''}`:''}</article>`;}).join('')}</div></section>`;
 }
+// Only explicit, user-initiated file export. No browser storage is sent over the network.
+async function exportOwnerWorkspace(){
+  const docs=await trendWorkspaceRead(),prefs={};
+  for(const key of ['jin-investing-ui-v1',TREND_WS_WATCH_KEY,TREND_WS_ALERTS_KEY,TREND_WS_PREFS_KEY,TREND_WS_RECENT_KEY]){
+    const raw=globalThis.localStorage?.getItem(key);if(raw!==null&&raw!==undefined){JSON.parse(raw);prefs[key]=raw;}
+  }
+  for(const [asset_id] of TREND_VISIBLE_ASSETS){
+    const key='asset:'+asset_id;
+    if(docs.some(doc=>doc.key===key))continue;
+    const raw=globalThis.localStorage?.getItem(TREND_MANUAL_STORAGE_PREFIX+asset_id);
+    if(raw)docs.push({key,asset_id,schema_version:2,unit:trendManualUnit(asset_id),lines:trendManualValidate(JSON.parse(raw),asset_id).map(trendManualUpgrade),view:{family:'all',scope:'all',scale:'linear',window:null,priceStep:1,snap:'weak',continuous:false}});
+  }
+  const file=new Blob([JSON.stringify({format:'jins-owner-v1',docs,prefs})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='jins-owner-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function ownerAccess(root,asset){
+  const heading=root.querySelector?.('.trend-heading');
+  if(!heading||typeof document?.createElement!=='function')return;
+  const actions=document.createElement('div');actions.className='trend-local-actions';
+  const link=document.createElement('a');link.href='https://jins-investing-private-charts.jovial-frog-4374.chatgpt.site/#trendlines/'+encodeURIComponent(asset);
+  link.textContent='개인 계정으로 열기';link.rel='noreferrer noopener';link.target='_blank';
+  const backup=document.createElement('button');backup.type='button';backup.textContent='개인 자료 내보내기';
+  backup.onclick=()=>exportOwnerWorkspace().catch(()=>{backup.textContent='내보내기 실패 · 저장소 확인';});
+  actions.append(link,backup);heading.after(actions);
+}
+
 function trendlineAppNavigation(origin,view,hash,asset='nasdaq'){
   if(origin==='https://sung-jinpark.github.io'&&view==='trendlines')return 'http://127.0.0.1:8878/#future/trendlines/'+encodeURIComponent(asset);
   if(origin==='http://127.0.0.1:8878'&&view!=='trendlines')return 'https://sung-jinpark.github.io/Jin-s-investing-prediction/'+hash;
@@ -2319,7 +2346,7 @@ function renderTrendlineEntry(assetId,target){
   let sequence=0;
   const paint=phase=>{host.dataset.trendLocalEntry=phase;host.innerHTML=trendEntryMarkup(phase,target);const button=host.querySelector('[data-trend-local-check]');if(button)button.onclick=()=>check();};
   const check=async()=>{const current=++sequence;paint('checking');const ok=await probeTrendLocalApp();if(current!==sequence||!root.isConnected)return;if(ok)globalThis.location.replace(target);else paint('offline');};
-  paint('checking');mount(root);
+  ownerAccess(root,assetId);paint('checking');mount(root);
   trendLocalPermission().then(state=>{if(!root.isConnected||sequence)return;if(state==='granted')check();else paint('idle');});
 }
 function renderTrendlinePage(initial={},loadState=null,localSession=null){
@@ -2333,6 +2360,7 @@ function renderTrendlinePage(initial={},loadState=null,localSession=null){
   const asset=localDetail&&detail?{...officialAsset,asset_id:assetId,label:TREND_ASSETS.find(row=>row[0]===assetId)?.[1],currency:detail.asset.currency,price_unit:detail.asset.unit,status:'unverified_display',last_session:detail.observation_through}:officialAsset;if(localDetail&&detail)loadState=null;
   const nav=TREND_VISIBLE_ASSETS.map(([id,label])=>`<a href="#trendlines/${id}"${id===assetId?' aria-current="page"':''}>${esc(label)}</a>`).join(''),fixture=detail?.fixture_only===true?'<p class="trend-fixture" role="alert">검토용 가상 시세 · 실제 시장 분석이 아닙니다</p>':'';
   const root=el(`<div class="trend-page"><header class="trend-heading"><p class="eyebrow">상·하방 추세선 · 03</p><h1>상·하방 추세선</h1></header><nav class="trend-assets" aria-label="추세선 자산 선택">${nav}</nav>${fixture}<section class="trend-body"><p class="trend-update-status" data-trend-local-message role="status"></p><div class="trend-content"></div></section></div>`),body=root.querySelector('.trend-content');
+  ownerAccess(root,assetId);
   const held=!asset||!['ready','stale','unverified_display'].includes(asset.status)||!detail||!['ready','stale','unverified_display'].includes(detail.status);
   if(loadState||held){const invalid=validationError||loadState?.error,phase=invalid?'invalid':Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId)?'checking':'idle';body.innerHTML=`<div class="trend-empty" data-trend-empty role="status">${trendEmptyMarkup(assetId,phase)}</div>`;mount(root);if(Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId))bindTrendLocalConnection(root,initial,localSession);return;}
   const previous=TREND_REPRESENTATIVE_VIEW_OPTIONS.get(assetId)||workspace.view;let family=previous?.family||'all',scope=previous?.scope||'all',scale=previous?.scale||'linear';const reference=trendReference(detail);
