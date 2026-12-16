@@ -8,7 +8,7 @@
     },
     "issuance_forecasts": 1,
     "shadow_forecasts": 25,
-    "shadow_resolutions": 47,
+    "shadow_resolutions": 53,
     "verdicts": 0
   },
   "display": "none — 화면 없음(scoring_excluded_from_official). d̄·CI 는 이 파일에 두지 않는다",
@@ -16,7 +16,7 @@
     "noninferiority": {
       "members": {
         "A5:h21": {
-          "pairs": 0,
+          "pairs": 1,
           "reached": false,
           "required": 26
         },
@@ -36,7 +36,7 @@
     "superiority": {
       "members": {
         "A1:h21": {
-          "pairs": 0,
+          "pairs": 1,
           "reached": false,
           "required": 26
         },
@@ -51,7 +51,7 @@
           "required": 39
         },
         "A2:h21": {
-          "pairs": 0,
+          "pairs": 1,
           "reached": false,
           "required": 26
         },
@@ -66,7 +66,7 @@
           "required": 39
         },
         "A3:h21": {
-          "pairs": 0,
+          "pairs": 1,
           "reached": false,
           "required": 26
         },
@@ -81,7 +81,7 @@
           "required": 39
         },
         "A4:h21": {
-          "pairs": 0,
+          "pairs": 1,
           "reached": false,
           "required": 26
         },
