@@ -42,7 +42,7 @@
         "2026-11-20",
         "2026-11-23"
       ],
-      "n_dates_evaluated": 37,
+      "n_dates_evaluated": 38,
       "n_episodes": 6,
       "n_flagged": 7,
       "single_episode": false
@@ -122,7 +122,7 @@
         "2026-12-11",
         "2026-12-14"
       ],
-      "n_dates_evaluated": 28,
+      "n_dates_evaluated": 29,
       "n_episodes": 9,
       "n_flagged": 26,
       "single_episode": false
@@ -190,7 +190,7 @@
         "2026-11-09",
         "2026-11-10"
       ],
-      "n_dates_evaluated": 51,
+      "n_dates_evaluated": 52,
       "n_episodes": 1,
       "n_flagged": 28,
       "single_episode": true
@@ -278,7 +278,7 @@
         "2026-11-25",
         "2026-11-27"
       ],
-      "n_dates_evaluated": 51,
+      "n_dates_evaluated": 52,
       "n_episodes": 1,
       "n_flagged": 38,
       "single_episode": true
@@ -296,7 +296,7 @@
         "2026-11-05",
         "2026-12-02"
       ],
-      "n_dates_evaluated": 37,
+      "n_dates_evaluated": 38,
       "n_episodes": 2,
       "n_flagged": 2,
       "single_episode": false
@@ -332,7 +332,7 @@
         "2026-11-23",
         "2026-12-11"
       ],
-      "n_dates_evaluated": 27,
+      "n_dates_evaluated": 28,
       "n_episodes": 4,
       "n_flagged": 5,
       "single_episode": false
@@ -340,7 +340,7 @@
     "C4": {
       "episodes": [],
       "flagged_dates": [],
-      "n_dates_evaluated": 36,
+      "n_dates_evaluated": 37,
       "n_episodes": 0,
       "n_flagged": 0,
       "single_episode": true
@@ -403,7 +403,8 @@
           "2026-12-09",
           "2026-12-10",
           "2026-12-11",
-          "2026-12-14"
+          "2026-12-14",
+          "2026-12-15"
         ]
       ],
       "flagged_dates": [
@@ -444,11 +445,12 @@
         "2026-12-09",
         "2026-12-10",
         "2026-12-11",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
-      "n_dates_evaluated": 45,
+      "n_dates_evaluated": 46,
       "n_episodes": 6,
-      "n_flagged": 38,
+      "n_flagged": 39,
       "single_episode": false
     },
     "C7": {
@@ -468,7 +470,7 @@
         "2026-11-18",
         "2026-12-08"
       ],
-      "n_dates_evaluated": 51,
+      "n_dates_evaluated": 52,
       "n_episodes": 3,
       "n_flagged": 3,
       "single_episode": false
@@ -504,7 +506,7 @@
         "2026-11-02",
         "2026-11-03"
       ],
-      "n_dates_evaluated": 51,
+      "n_dates_evaluated": 52,
       "n_episodes": 3,
       "n_flagged": 10,
       "single_episode": false
@@ -520,39 +522,38 @@
         "2026-11-27",
         "2026-11-30"
       ],
-      "n_dates_evaluated": 51,
+      "n_dates_evaluated": 52,
       "n_episodes": 1,
       "n_flagged": 2,
       "single_episode": true
     }
   },
-  "last_as_of": "2026-12-14",
+  "last_as_of": "2026-12-15",
   "latest": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-15",
     "c12_stalled_series": [],
     "c6_triggered": [
       "near_tie",
       "disagree"
     ],
-    "coherence_id": "coh-2026-12-14-v1",
-    "computed_at": "2026-12-16T05:59:17.109863+00:00",
+    "coherence_id": "coh-2026-12-15-v1",
+    "computed_at": "2026-12-16T08:51:06.919707+00:00",
     "flags": [
-      "C6",
-      "C10"
+      "C6"
     ],
     "n": 11,
-    "result_hash": "343eafb7bf5deed51e01c71f1ae3a409afad051e4249bf288f159283b4b6c63c",
-    "retrospective": true,
+    "result_hash": "978ae4f46060ca335433121a44b9ea36d5fdea78449ad12407555363901aed37",
+    "retrospective": false,
     "status": "ok",
     "threshold_hash": "bcc24081030d654a845a50dd4a434aebb11b6c0fae7213bcbae4457577702d76",
     "threshold_status": "ok"
   },
   "ledger": "data/mts_research/ledgers/coherence_daily.jsonl",
-  "ledger_last_content_hash": "8a38ff95494477032c3f74ca560433b43f5c24e4b28c0efde01b006d59f56f9f",
-  "ledger_rows": 51,
+  "ledger_last_content_hash": "5f7598c8e18caf0ca2475e3ad773ab78f35f87aae4b465fb6cd260c92da23253",
+  "ledger_rows": 52,
   "monitor_version": "coherence_monitor_v1",
-  "n": 51,
-  "n_dates": 51,
+  "n": 52,
+  "n_dates": 52,
   "notice": "참고 의견, 매매 신호 아님",
   "retrospective_rows": 40,
   "schema_version": 1,
