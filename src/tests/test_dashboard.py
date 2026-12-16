@@ -367,6 +367,12 @@ def test_template_self_contained() -> None:
     assert "self.QrCreator=H" not in embedded
 
 
+def test_owner_login_link_only_in_pages_navigation() -> None:
+    url = "https://jins-investing-private-charts.jovial-frog-4374.chatgpt.site/#trendlines/nasdaq"
+    assert url not in dashboard.render_html({}, mode="embed")
+    assert dashboard.render_html({}, mode="pages").count(url) == 2
+
+
 def test_pages_use_version_pinned_korean_webfont_without_changing_audit_html() -> None:
     html = dashboard.render_html({}, mode="pages")
     assert dashboard.WANTED_SANS_CSS in html

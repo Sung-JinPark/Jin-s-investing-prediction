@@ -625,7 +625,8 @@ def test_dependency_cap_circularity_and_2027_distinctness_gates() -> None:
 
 
 def test_pre_post_comparison_includes_paths_probabilities_and_timing() -> None:
-    comparison = _candidate()["pre_post_jobs_comparison"]
+    candidate = _candidate()
+    comparison = candidate["pre_post_jobs_comparison"]
     before = comparison["before_jobs_prior_only"]
     after = comparison["after_jobs_full_evidence"]
     for row in (before, after):
@@ -635,7 +636,12 @@ def test_pre_post_comparison_includes_paths_probabilities_and_timing() -> None:
         timing = row["first_touch_distribution"]
         assert timing["exact_date_forecast"] is False
         assert all(timing["conditional_on_touch_quantiles"].values())
-    assert before["year_end_p50"] != after["year_end_p50"]
+    # Reweighting the same discrete paths can leave the median on the same path.
+    # Check every reported metric against the corresponding evidence run.
+    for row, name in ((before, "prior_only"), (after, "full_evidence")):
+        metrics = candidate["ablations"][name]["probabilities"]
+        assert {key: value for key, value in row.items() if key != "first_touch_distribution"} == metrics
+    assert before["scenario_probabilities"] != after["scenario_probabilities"]
     assert before["first_touch_distribution"]["cdf"] != after["first_touch_distribution"]["cdf"]
 
 

@@ -2002,6 +2002,11 @@ def render_html(read_model: dict, mode: str = "embed") -> str:
         ))
     shell = shell.replace("<!--WEBFONTS-->", webfonts)
     shell = shell.replace(
+        "<!--OWNER_LOGIN-->",
+        '<a class="admin-entry owner-login" style="right:76px;opacity:1" href="https://jins-investing-private-charts.jovial-frog-4374.chatgpt.site/#trendlines/nasdaq" rel="noreferrer noopener" target="_blank" aria-label="개인 계정으로 로그인">로그인</a>'
+        if mode == "pages" else "",
+    )
+    shell = shell.replace(
         "<!--ANALYTICS-->", _analytics_snippet() if mode == "pages" else ""
     )
     scenario = read_model.get("scenario") or {}
