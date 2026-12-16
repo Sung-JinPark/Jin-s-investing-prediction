@@ -46,6 +46,39 @@ console.log(JSON.stringify({rows,legacy}));
     }]
 
 
+def test_innovation_cycle_hover_follows_segments_and_reports_overlaps() -> None:
+    source = (
+        Path(__file__).parents[1] / "ai_fc" / "dashboard_parts" / "dashboard.js"
+    ).read_text(encoding="utf-8")
+    helper = source[source.index("function nearestEraLines("):source.index("function drawOverlay(")]
+    program = helper + r"""
+const lines=[
+  {id:'crypto',points:[{x:0,y:100},{x:10,y:0}]},
+  {id:'dotcom',points:[{x:0,y:50},{x:10,y:50}]},
+  {id:'short',points:[{x:0,y:20},{x:3,y:20}]},
+  {id:'gap',points:[{x:0,y:90},null,{x:10,y:90}]}
+];
+console.log(JSON.stringify([
+  nearestEraLines(lines,4,60,8),
+  nearestEraLines(lines,9,50,8),
+  nearestEraLines(lines,5,50,8).sort(),
+  nearestEraLines(lines.slice(3),5,90,8),
+  nearestEraLines(lines,0,20,8),
+  nearestEraLines(lines,20,20,8),
+  nearestEraLines(lines.slice(1,2),5,55,4),
+  nearestEraLines(lines.slice(1,2),5,55,8)
+]));
+"""
+    result = subprocess.run(
+        ["node", "-e", program], check=True, capture_output=True,
+        text=True, encoding="utf-8",
+    )
+    assert json.loads(result.stdout) == [
+        ["crypto"], ["dotcom"], ["crypto", "dotcom"], [],
+        ["short"], [], [], ["dotcom"],
+    ]
+
+
 def test_cross_asset_endpoint_labels_keep_minimum_gap() -> None:
     script_path = (
         Path(__file__).parents[1]

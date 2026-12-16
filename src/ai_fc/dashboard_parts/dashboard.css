@@ -851,6 +851,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,tr
 .research-layout-cards .mobile-question-card{min-height:310px}
 
 .analog-focus{padding-bottom:2px}.analog-readout{grid-template-columns:repeat(auto-fit,minmax(156px,1fr))}
+#ovchart .analog-tracing [data-analog-line]:not(.analog-hit){opacity:.2}
+#ovchart .analog-tracing circle:not(.analog-hit){opacity:.2}
+#ovchart path.analog-hit{opacity:1;stroke-width:4.5;stroke-linecap:round}
+#ovchart circle.analog-hit{r:6.5px;stroke-width:2.2}
+.tip .analog-tip{border-left:5px solid var(--era-color);padding-left:10px;width:max-content;max-width:100%;line-height:1.4}
+.tip .analog-tip+.analog-tip{margin-top:8px}
+.tip .analog-tip strong{display:block;font:800 16px/1.4 var(--sans);color:#fff}
+.tip .analog-tip span{display:block;font-size:12px;font-variant-numeric:tabular-nums;color:#e2e1db}
 .analog-readout>div{min-height:82px}.analog-readout .flow-date{min-width:0}
 
 .round-delta-slot{background:var(--paper);border-bottom:1px solid var(--line)}

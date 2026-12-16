@@ -4782,6 +4782,24 @@ function drawIndexedCompare(host,config){
   svg.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();paint(selected+(event.key==='ArrowLeft'?-1:1));}else if(event.key==='Home'){event.preventDefault();paint(0);}else if(event.key==='End'){event.preventDefault();paint(n-1);}});
   host.replaceChildren(svg,readout);paint(selected);
 }
+// 그려진 선분까지의 거리를 비교한다. 월별 점만 비교하면 가파른 구간에서 다른 선이 잡힌다.
+function nearestEraLines(lines,x,y,radius){
+  const distances=[];
+  for(const {id,points} of lines){
+    let best=Infinity;
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i];
+      if(!a||!b||x<a.x-radius||x>b.x+radius)continue;
+      const dx=b.x-a.x,dy=b.y-a.y;
+      const t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy)));
+      best=Math.min(best,Math.hypot(x-a.x-t*dx,y-a.y-t*dy));
+    }
+    if(best<=radius)distances.push({id,distance:best});
+  }
+  distances.sort((a,b)=>a.distance-b.distance);
+  // 교차점에서 한 픽셀 안쪽으로 겹친 선은 이름을 같이 보여 준다.
+  return distances.filter(hit=>hit.distance<=distances[0].distance+radius/12).map(hit=>hit.id);
+}
 function drawOverlay(host,o,eras,starts=ERA_START,focus='ALL'){
   const NS='http://www.w3.org/2000/svg';
   const W=1160,H=430,ML=58,MR=120,MT=26,MB=34,CAP=60;
@@ -4795,17 +4813,24 @@ function drawOverlay(host,o,eras,starts=ERA_START,focus='ALL'){
   [100,200,400,800,1600].forEach(v=>{svg.appendChild(mk('line',{x1:ML,y1:Y(v),x2:ML+PW,y2:Y(v),stroke:v===100?'rgba(17,17,15,.22)':'rgba(17,17,15,.09)','stroke-width':1}));
     svg.appendChild(tx(ML-8,Y(v)+4,String(v),{anc:'end',fill:'rgba(17,17,15,.5)'}));});
   for(let m=0;m<=CAP;m+=12){svg.appendChild(tx(X(m),MT+PH+18,'M+'+m,{anc:'middle',fs:12,fill:m?'#5f5d57':'#34322e'}));}
-  eras.forEach(e=>{const[label,color,sw,dash,alpha]=ERA_META[e],on=focus==='ALL'||focus===e;const vals=o[e].slice(0,CAP+1);let d='';
-    vals.forEach((v,i)=>{d+=(i?'L':'M')+X(i)+','+Y(Math.max(v,60))+' ';});
-    svg.appendChild(mk('path',{d,fill:'none',stroke:color,'stroke-width':on?Math.max(2.4,sw):1.1,'stroke-linejoin':'round',
-      'stroke-dasharray':dash,opacity:on?alpha:.1}));
-    if(e==='ai'){const last=vals[vals.length-1];const i=vals.length-1;
-      svg.appendChild(mk('circle',{cx:X(i),cy:Y(last),r:on?3.8:2.5,fill:color,stroke:'#fff','stroke-width':1.5,opacity:on?1:.12}));
-      svg.appendChild(tx(X(i)+8,Y(last)+4,`현재 ${monthAt(starts.ai,i)} · M+${i}`,{fill:'#34322e',fs:12,w:650,opacity:on?1:.12}));}});
+  const lines=eras.map(e=>{
+    const [,color,sw,dash,alpha]=ERA_META[e],on=focus==='ALL'||focus===e;
+    const points=o[e].slice(0,CAP+1).map((v,i)=>v==null?null:{x:X(i),y:Y(Math.max(v,60))});
+    const d=points.map((p,i)=>p?(points[i-1]?'L':'M')+p.x+','+p.y:'').join(' ');
+    const path=mk('path',{d,fill:'none',stroke:color,'stroke-width':on?Math.max(2.4,sw):1.1,'stroke-linejoin':'round',
+      'stroke-dasharray':dash,opacity:on?alpha:.1,'data-analog-line':e});
+    svg.appendChild(path);
+    const last=points.at(-1);
+    if(e==='ai'&&last){
+      svg.appendChild(mk('circle',{cx:last.x,cy:last.y,r:on?3.8:2.5,fill:color,stroke:'#fff','stroke-width':1.5,opacity:on?1:.12}));
+      svg.appendChild(tx(last.x+8,last.y+4,`현재 ${monthAt(starts.ai,points.length-1)} · M+${points.length-1}`,{fill:'#34322e',fs:12,w:650,opacity:on?1:.12}));
+    }
+    return {id:e,points,path};
+  });
   const xh=mk('line',{stroke:'rgba(17,17,15,.44)','stroke-width':1.2,'stroke-dasharray':'4 3',opacity:1});svg.appendChild(xh);
-  const markers=eras.map(e=>{const marker=mk('circle',{r:4.8,fill:ERA_META[e][1],stroke:'#fff','stroke-width':1.8});svg.appendChild(marker);return marker;});
+  const markers=eras.map(e=>{const marker=mk('circle',{'data-analog-marker':e,r:4.8,fill:ERA_META[e][1],stroke:'#fff','stroke-width':1.8});svg.appendChild(marker);return marker;});
   const ov=mk('rect',{x:ML,y:MT,width:PW,height:PH,fill:'transparent'});svg.appendChild(ov);
-  const tip=document.getElementById('tip'),finePointer=window.matchMedia('(pointer: fine)').matches;
+  const tip=document.getElementById('tip');
   const readout=document.createElement('div');readout.className='flow-readout analog-readout';
   const visibleEras=focus==='ALL'?eras:eras.filter(e=>e===focus);
   const maxIndex=focus==='ALL'?CAP:Math.min(CAP,Math.max(0,(o[focus]?.length||1)-1));
@@ -4819,22 +4844,56 @@ function drawOverlay(host,o,eras,starts=ERA_START,focus='ALL'){
   const paintCursor=index=>{
     cursorIndex=Math.max(0,Math.min(maxIndex,index));const x=X(cursorIndex);
     xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('y1',MT);xh.setAttribute('y2',MT+PH);
-    eras.forEach((e,i)=>{const value=o[e][cursorIndex];if(value!=null){markers[i].setAttribute('cx',x);markers[i].setAttribute('cy',Y(Math.max(value,60)));markers[i].style.display='';markers[i].style.opacity=String(focus==='ALL'||focus===e?1:.1);}else markers[i].style.display='none';});
+    eras.forEach((e,i)=>{const value=o[e][cursorIndex];if(value!=null){markers[i].setAttribute('cx',x);markers[i].setAttribute('cy',Y(Math.max(value,60)));markers[i].style.display='';markers[i].setAttribute('opacity',focus==='ALL'||focus===e?1:.1);}else markers[i].style.display='none';});
     const values=visibleEras.filter(e=>o[e][cursorIndex]!=null);
     readout.innerHTML=`<div class="flow-date"><span>SELECTED MONTH</span><strong>M+${cursorIndex}</strong><small>시작월 = 100 · 로그 비교</small></div>${values.map(e=>`<div><span>${esc(ERA_META[e][0])}</span><strong style="color:${ERA_META[e][1]}">${num(o[e][cursorIndex])}</strong><small>${esc(monthAt(starts[e],cursorIndex))}</small></div>`).join('')}`;
     if(historyStats)readout.insertAdjacentHTML('beforeend',historyStats);
     svg.setAttribute('aria-label',`과거 혁신 사이클 비교, 선택 월 M+${cursorIndex}. 좌우 화살표로 이동`);
   };
-  const indexFromPointer=event=>{const rect=svg.getBoundingClientRect(),viewX=(event.clientX-rect.left)*(W/rect.width);
-    return Math.max(0,Math.min(maxIndex,Math.round((viewX-ML)/(PW/CAP))));};
-  ov.addEventListener('pointermove',event=>{const index=indexFromPointer(event);paintCursor(index);if(finePointer){
-    tip.style.display='block';tip.style.left=(event.clientX+14)+'px';tip.style.top=(event.clientY-10)+'px';
-    tip.innerHTML=`<b>M+${index} · 시작월 대비</b>`+visibleEras.filter(e=>o[e][index]!=null).map(e=>
-      `<span class="tip-series" style="--tip-series:${ERA_META[e][1]}"><i aria-hidden="true"></i><span>${esc(ERA_META[e][0])}<small>${esc(monthAt(starts[e],index))}</small></span><strong>${num(o[e][index])}</strong></span>`).join('');}});
-  ov.addEventListener('pointerdown',event=>{paintCursor(indexFromPointer(event));if(!finePointer)tip.style.display='none';svg.focus();});
-  ov.addEventListener('pointerleave',()=>{tip.style.display='none';});
-  svg.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();paintCursor(cursorIndex+(event.key==='ArrowLeft'?-1:1));}
-    else if(event.key==='Home'){event.preventDefault();paintCursor(0);}else if(event.key==='End'){event.preventDefault();paintCursor(maxIndex);}});
+  const candidates=lines.filter(line=>visibleEras.includes(line.id));
+  let highlighted='';
+  const highlight=ids=>{
+    const key=ids.join(',');
+    if(highlighted===key)return;
+    highlighted=key;
+    svg.classList.toggle('analog-tracing',ids.length>0);
+    lines.forEach(({id,path},i)=>{
+      const hit=ids.includes(id);
+      path.classList.toggle('analog-hit',hit);
+      markers[i].classList.toggle('analog-hit',hit);
+    });
+  };
+  let tipIndex=-1;
+  const clearHover=()=>{tipIndex=-1;highlight([]);tip.style.display='none';};
+  const trackPointer=event=>{
+    const matrix=svg.getScreenCTM();
+    if(!matrix)return;
+    const {x,y}=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    const index=Math.max(0,Math.min(maxIndex,Math.round((x-ML)/(PW/CAP))));
+    if(index!==cursorIndex)paintCursor(index);
+    if(event.pointerType==='touch'){clearHover();return;}
+    const ids=nearestEraLines(candidates.filter(line=>line.points[index]),x,y,8/matrix.a);
+    if(!ids.length){clearHover();return;}
+    if(tipIndex!==index||highlighted!==ids.join(',')){
+      tipIndex=index;
+      highlight(ids);
+      tip.innerHTML=ids.map(e=>{
+        const [label,color]=ERA_META[e];
+        if(ids.length>3)return `<span class="tip-series" style="--tip-series:${color}"><i></i><span>${esc(label)}</span><strong>${num(o[e][index])}</strong></span>`;
+        return `<div class="analog-tip" style="--era-color:${color}"><strong>${esc(label)}</strong><span>${esc(monthAt(starts[e],index))} · M+${index} · 지수 ${num(o[e][index])}</span></div>`;
+      }).join('');
+    }
+    tsPlaceTip(tip,event);
+  };
+  ov.addEventListener('pointermove',trackPointer);
+  ov.addEventListener('pointerdown',event=>{trackPointer(event);svg.focus({preventScroll:true});});
+  ov.addEventListener('pointerleave',clearHover);
+  ov.addEventListener('pointercancel',clearHover);
+  svg.addEventListener('keydown',event=>{
+    if(['ArrowLeft','ArrowRight','Home','End','Escape'].includes(event.key))clearHover();
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();paintCursor(cursorIndex+(event.key==='ArrowLeft'?-1:1));}
+    else if(event.key==='Home'){event.preventDefault();paintCursor(0);}else if(event.key==='End'){event.preventDefault();paintCursor(maxIndex);}
+  });
   host.replaceChildren(svg,readout);paintCursor(cursorIndex);
 }
 function flowHorizonEndIndex(sc,horizonDays=126){
