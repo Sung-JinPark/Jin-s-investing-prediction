@@ -140,12 +140,12 @@
     "policy": "아카이브 날짜를 달력으로 쓰지 않는다 — 비세션 행은 무시하고 목록으로만 보고",
     "window": [
       "1995-01-03",
-      "2026-12-11"
+      "2026-12-15"
     ],
     "xnas_sessions_missing_nasdaqcom": [],
     "xnas_sessions_missing_nasdaqcom_since_first_origin": []
   },
-  "as_of_session": "2026-12-11",
+  "as_of_session": "2026-12-15",
   "bootstrap": {
     "caveats": [
       "serial overlap ignored — 주간 원점의 h21 창은 약 16/21 세션이 겹친다. 원점 i.i.d. 복원추출이라 CI 가 좁게 나올 수 있다(설계 §1.1 은 h21 에 블록 부트스트랩)",
@@ -202,10 +202,10 @@
       "h": 63,
       "origin": "2026-09-04",
       "pit": 0.085,
-      "pit_ledger": null,
-      "stage": "provisional",
+      "pit_ledger": 0.07,
+      "stage": "reconciled",
       "xnas_target_session": "2026-12-04",
-      "y_ledger": null,
+      "y_ledger": -0.10970773457802885,
       "y_xnas": -0.09160226888986556
     },
     {
@@ -385,16 +385,16 @@
       "h": 21,
       "origin": "2026-11-06",
       "pit": 0.255,
-      "pit_ledger": null,
-      "stage": "provisional",
+      "pit_ledger": 0.2,
+      "stage": "reconciled",
       "xnas_target_session": "2026-12-08",
-      "y_ledger": null,
+      "y_ledger": -0.037062854815753,
       "y_xnas": -0.022768767991451177
     }
   ],
   "emission_timing": {
-    "emit_lag_days_median": 3.6034499999999996,
-    "n_origins": 16,
+    "emit_lag_days_median": 3.6148,
+    "n_origins": 17,
     "rows": [
       {
         "emit_lag_days": 16.1318,
@@ -603,14 +603,27 @@
         "h63_target_closed_at_emit": false,
         "knowledge_cutoff": "2026-12-08T14:16:15+00:00",
         "origin": "2026-12-04"
+      },
+      {
+        "emit_lag_days": 4.0823,
+        "h1_sessions_closed_at_emit": 1,
+        "h1_target_closed_at_emit": true,
+        "h21_sessions_closed_at_emit": 2,
+        "h21_target_closed_at_emit": false,
+        "h5_sessions_closed_at_emit": 2,
+        "h5_target_closed_at_emit": false,
+        "h63_sessions_closed_at_emit": 2,
+        "h63_target_closed_at_emit": false,
+        "knowledge_cutoff": "2026-12-15T22:58:35+00:00",
+        "origin": "2026-12-11"
       }
     ],
     "rule": "post_dated_k = 1[knowledge_cutoff > XNAS close(s_k)] — 조기폐장일은 실제 close",
     "target_closed_at_emit": {
-      "h1": "16/16",
-      "h21": "0/16",
-      "h5": "1/16",
-      "h63": "0/16"
+      "h1": "17/17",
+      "h21": "0/17",
+      "h5": "1/17",
+      "h63": "0/17"
     }
   },
   "grid": {
@@ -618,7 +631,7 @@
       "2026-10-12",
       "2026-11-11"
     ],
-    "observed_through": "2026-12-04",
+    "observed_through": "2026-12-11",
     "projected_closure_rule": "미관측 미래 날짜: 미국 연방휴일(pandas USFederalHolidayCalendar)이면 국채 휴장·H.10 미발표로 grid 에서 빠진다고 투영한다. 2026년 행정명령 추가 휴장 여부는 [미검증].",
     "projected_dropped_next_120d": []
   },
@@ -631,38 +644,38 @@
       "status": "checked",
       "window": [
         "2025-01-01",
-        "2028-02-04"
+        "2028-02-08"
       ]
     },
     "daily6m": {
       "mismatches": [],
-      "n_dates": 41,
-      "n_forecasts": 36,
-      "n_rows": 736,
+      "n_dates": 43,
+      "n_forecasts": 38,
+      "n_rows": 811,
       "status": "checked"
     },
     "diagnostics_chain": {
       "error": null,
       "ok": true,
-      "rows": 60
+      "rows": 66
     },
     "failed_checks": [],
     "status": "PASS",
     "v13": {
       "mismatches": [],
-      "n": 345,
+      "n": 363,
       "status": "checked"
     },
     "v8": {
       "crps_bit_reproduction": {
         "failures": [],
         "max_abs_diff": 0.0,
-        "n": 43
+        "n": 47
       },
       "forecast_id_derivation_mismatch": [],
       "ledger_flag_reproduction_failures": [],
-      "n_forecasts": 16,
-      "n_resolutions": 43,
+      "n_forecasts": 17,
+      "n_resolutions": 47,
       "orphan_resolutions": [],
       "resolution_duplicates": [],
       "resolution_field_mismatch": [],
@@ -685,6 +698,12 @@
           "h": 63,
           "origin": "2026-08-28",
           "xnas": "2026-11-27"
+        },
+        {
+          "grid": "2026-12-08",
+          "h": 63,
+          "origin": "2026-09-04",
+          "xnas": "2026-12-04"
         },
         {
           "grid": "2026-10-13",
@@ -751,6 +770,12 @@
           "h": 5,
           "origin": "2026-11-06",
           "xnas": "2026-11-13"
+        },
+        {
+          "grid": "2026-12-09",
+          "h": 21,
+          "origin": "2026-11-06",
+          "xnas": "2026-12-08"
         }
       ],
       "identity_resid_explained_by_archive_revision": [],
@@ -758,7 +783,7 @@
       "identity_resid_unexplained": [],
       "identity_resid_violations": 0,
       "ledger_vs_predicted_grid_mismatch": [],
-      "n_resolved": 43
+      "n_resolved": 47
     }
   },
   "label_bases": [
@@ -769,42 +794,28 @@
   "ledger": {
     "fresh_rows_covered": true,
     "path": "data/mts_research/ledgers/v8_xnas_label_diagnostics.jsonl",
-    "rows": 60,
+    "rows": 66,
     "rows_by_stage": {
-      "provisional": 17,
-      "reconciled": 43
+      "provisional": 19,
+      "reconciled": 47
     }
   },
-  "n": 48,
-  "n_dates": 38,
-  "n_origins": 16,
+  "n": 50,
+  "n_dates": 40,
+  "n_origins": 17,
   "network_fetch_enabled": false,
   "notice": "참고 의견, 매매 신호 아님",
   "pairs": {
     "pending_archive": [],
-    "resolved": 43,
+    "resolved": 47,
     "rows_by_stage": {
-      "provisional": 5,
-      "reconciled": 43
+      "provisional": 3,
+      "reconciled": 47
     },
-    "total": 64,
+    "total": 68,
     "unresolved": 21,
-    "unresolved_any_dropped_nonempty": 11,
+    "unresolved_any_dropped_nonempty": 9,
     "unresolved_list": [
-      {
-        "dropped_sessions_confirmed": [
-          "2026-10-12",
-          "2026-11-11"
-        ],
-        "dropped_sessions_projected": [],
-        "grid_target_session": "2026-12-08",
-        "h": 63,
-        "ledger_resolution_eta": "2026-12-15T03:10:00+00:00",
-        "official_resolution_status": "pending_h10",
-        "origin": "2026-09-04",
-        "state": "provisional",
-        "xnas_target_session": "2026-12-04"
-      },
       {
         "dropped_sessions_confirmed": [
           "2026-10-12",
@@ -814,7 +825,7 @@
         "grid_target_session": "2026-12-14",
         "h": 63,
         "ledger_resolution_eta": "2026-12-22T03:10:00+00:00",
-        "official_resolution_status": "pending_grid",
+        "official_resolution_status": "pending_h10",
         "origin": "2026-09-11",
         "state": "provisional",
         "xnas_target_session": "2026-12-10"
@@ -919,19 +930,6 @@
           "2026-11-11"
         ],
         "dropped_sessions_projected": [],
-        "grid_target_session": "2026-12-09",
-        "h": 21,
-        "ledger_resolution_eta": "2026-12-15T03:10:00+00:00",
-        "official_resolution_status": "pending_h10",
-        "origin": "2026-11-06",
-        "state": "provisional",
-        "xnas_target_session": "2026-12-08"
-      },
-      {
-        "dropped_sessions_confirmed": [
-          "2026-11-11"
-        ],
-        "dropped_sessions_projected": [],
         "grid_target_session": "2027-02-10",
         "h": 63,
         "ledger_resolution_eta": "2027-02-17T03:10:00+00:00",
@@ -946,9 +944,9 @@
         "grid_target_session": "2026-12-15",
         "h": 21,
         "ledger_resolution_eta": "2026-12-22T03:10:00+00:00",
-        "official_resolution_status": "pending_grid",
+        "official_resolution_status": "pending_h10",
         "origin": "2026-11-13",
-        "state": "target_open",
+        "state": "provisional",
         "xnas_target_session": "2026-12-15"
       },
       {
@@ -1009,28 +1007,6 @@
       {
         "dropped_sessions_confirmed": [],
         "dropped_sessions_projected": [],
-        "grid_target_session": "2026-12-07",
-        "h": 1,
-        "ledger_resolution_eta": "2026-12-15T03:10:00+00:00",
-        "official_resolution_status": "pending_h10",
-        "origin": "2026-12-04",
-        "state": "provisional",
-        "xnas_target_session": "2026-12-07"
-      },
-      {
-        "dropped_sessions_confirmed": [],
-        "dropped_sessions_projected": [],
-        "grid_target_session": "2026-12-11",
-        "h": 5,
-        "ledger_resolution_eta": "2026-12-15T03:10:00+00:00",
-        "official_resolution_status": "pending_h10",
-        "origin": "2026-12-04",
-        "state": "provisional",
-        "xnas_target_session": "2026-12-11"
-      },
-      {
-        "dropped_sessions_confirmed": [],
-        "dropped_sessions_projected": [],
         "grid_target_session": "2027-01-06",
         "h": 21,
         "ledger_resolution_eta": "2027-01-12T03:10:00+00:00",
@@ -1049,6 +1025,50 @@
         "origin": "2026-12-04",
         "state": "target_open",
         "xnas_target_session": "2027-03-09"
+      },
+      {
+        "dropped_sessions_confirmed": [],
+        "dropped_sessions_projected": [],
+        "grid_target_session": "2026-12-14",
+        "h": 1,
+        "ledger_resolution_eta": "2026-12-22T03:10:00+00:00",
+        "official_resolution_status": "pending_h10",
+        "origin": "2026-12-11",
+        "state": "provisional",
+        "xnas_target_session": "2026-12-14"
+      },
+      {
+        "dropped_sessions_confirmed": [],
+        "dropped_sessions_projected": [],
+        "grid_target_session": "2026-12-18",
+        "h": 5,
+        "ledger_resolution_eta": "2026-12-22T03:10:00+00:00",
+        "official_resolution_status": "pending_grid",
+        "origin": "2026-12-11",
+        "state": "target_open",
+        "xnas_target_session": "2026-12-18"
+      },
+      {
+        "dropped_sessions_confirmed": [],
+        "dropped_sessions_projected": [],
+        "grid_target_session": "2027-01-13",
+        "h": 21,
+        "ledger_resolution_eta": "2027-01-20T03:10:00+00:00",
+        "official_resolution_status": "pending_grid",
+        "origin": "2026-12-11",
+        "state": "target_open",
+        "xnas_target_session": "2027-01-13"
+      },
+      {
+        "dropped_sessions_confirmed": [],
+        "dropped_sessions_projected": [],
+        "grid_target_session": "2027-03-16",
+        "h": 63,
+        "ledger_resolution_eta": "2027-03-23T03:10:00+00:00",
+        "official_resolution_status": "pending_grid",
+        "origin": "2026-12-11",
+        "state": "target_open",
+        "xnas_target_session": "2027-03-16"
       }
     ],
     "unresolved_projected_nonempty": 0
@@ -1071,71 +1091,138 @@
       "h1": {
         "bootstrap_valid_draws": 5000,
         "ci90": [
-          -0.08016266352042058,
-          0.00022577233826829535
+          -0.08612502295713607,
+          -0.006874332288454632
         ],
-        "cov80": 0.6666666666666666,
-        "n": 15,
-        "n_origins": 15,
-        "pit_mean": 0.483,
-        "skill": -0.038761661524319146,
+        "cov80": 0.6875,
+        "n": 16,
+        "n_origins": 16,
+        "pit_mean": 0.46406250000000004,
+        "skill": -0.044578003209710504,
         "sufficiency": "ok",
-        "up_brier_mean": 0.2935233333333334,
+        "up_brier_mean": 0.296934375,
         "wins": 7
       },
       "h21": {
         "bootstrap_valid_draws": 5000,
         "ci90": [
-          -0.07417420597204206,
-          -0.0014101563112537956
+          -0.07524029341963749,
+          -0.009143698075787464
         ],
-        "cov80": 0.6363636363636364,
-        "n": 11,
-        "n_origins": 11,
-        "pit_mean": 0.2713636363636363,
-        "skill": -0.046439380440765454,
+        "cov80": 0.6666666666666666,
+        "n": 12,
+        "n_origins": 12,
+        "pit_mean": 0.26541666666666663,
+        "skill": -0.049617050518232064,
         "sufficiency": "ok",
-        "up_brier_mean": 0.3160045454545455,
+        "up_brier_mean": 0.3238041666666667,
         "wins": 5
       },
       "h5": {
         "bootstrap_valid_draws": 5000,
         "ci90": [
-          -0.08847024486626319,
-          0.03363738701898058
+          -0.091940388207924,
+          0.025687194039595882
         ],
-        "cov80": 0.8,
-        "n": 15,
-        "n_origins": 15,
-        "pit_mean": 0.35133333333333333,
-        "skill": -0.009935592767568835,
+        "cov80": 0.8125,
+        "n": 16,
+        "n_origins": 16,
+        "pit_mean": 0.3453125,
+        "skill": -0.019053644011401305,
         "sufficiency": "ok",
-        "up_brier_mean": 0.26776,
+        "up_brier_mean": 0.27168906249999997,
         "wins": 8
       },
       "label": "원장 grid 라벨(공식 basis) — 원장 model_crps·baseline_crps 그대로",
       "mean_h1_h5_h21": {
         "bootstrap_valid_draws": 5000,
         "ci90": [
-          -0.0645033049644968,
-          -0.0028133177824644466
+          -0.06894680997395934,
+          -0.010920955371784787
         ],
         "insufficient_horizons": [],
-        "n": 41,
+        "n": 44,
         "n_by_h": {
-          "h1": 15,
-          "h21": 11,
-          "h5": 15
+          "h1": 16,
+          "h21": 12,
+          "h5": 16
         },
-        "n_origins": 15,
+        "n_origins": 16,
         "note": "같은 basis 안의 지평 단순 평균 — basis 간 평균은 금지",
-        "skill": -0.03171221157755114,
+        "skill": -0.037749565913114624,
         "sufficiency": "ok"
       }
     },
     "xnas_diagnostic_v1": {
       "all_closed_targets": {
         "cohort": "reconciled+provisional",
+        "h1": {
+          "bootstrap_valid_draws": 5000,
+          "ci90": [
+            -0.08708182624255062,
+            -0.013849616578747453
+          ],
+          "cov80": 0.7058823529411765,
+          "n": 17,
+          "n_origins": 17,
+          "pit_mean": 0.4429411764705883,
+          "skill": -0.048170954747357,
+          "sufficiency": "ok",
+          "up_brier_mean": 0.29726176470588234,
+          "wins": 7
+        },
+        "h21": {
+          "bootstrap_valid_draws": 5000,
+          "ci90": [
+            -0.07033710979536939,
+            -0.008969243539812797
+          ],
+          "cov80": 0.6923076923076923,
+          "n": 13,
+          "n_origins": 13,
+          "pit_mean": 0.2573076923076923,
+          "skill": -0.044364289167959425,
+          "sufficiency": "ok",
+          "up_brier_mean": 0.35425000000000006,
+          "wins": 4
+        },
+        "h5": {
+          "bootstrap_valid_draws": 5000,
+          "ci90": [
+            -0.0990314760052794,
+            0.02196525875680466
+          ],
+          "cov80": 0.8125,
+          "n": 16,
+          "n_origins": 16,
+          "pit_mean": 0.3725,
+          "skill": -0.026382308359660378,
+          "sufficiency": "ok",
+          "up_brier_mean": 0.2654390625,
+          "wins": 8
+        },
+        "label": "XNAS 목표 종가가 확정된 모든 쌍(원장 미해소 잠정 포함)",
+        "mean_h1_h5_h21": {
+          "bootstrap_valid_draws": 5000,
+          "ci90": [
+            -0.07249901038095337,
+            -0.0125849268148404
+          ],
+          "insufficient_horizons": [],
+          "n": 46,
+          "n_by_h": {
+            "h1": 17,
+            "h21": 13,
+            "h5": 16
+          },
+          "n_origins": 17,
+          "note": "같은 basis 안의 지평 단순 평균 — basis 간 평균은 금지",
+          "skill": -0.03963918409165893,
+          "sufficiency": "ok"
+        }
+      },
+      "matched_ledger_rows": {
+        "cohort": "resolved_ledger_rows",
         "h1": {
           "bootstrap_valid_draws": 5000,
           "ci90": [
@@ -1181,7 +1268,7 @@
           "up_brier_mean": 0.2654390625,
           "wins": 8
         },
-        "label": "XNAS 목표 종가가 확정된 모든 쌍(원장 미해소 잠정 포함)",
+        "label": "원장 해소 행과 같은 쌍을 XNAS 라벨로 재채점",
         "mean_h1_h5_h21": {
           "bootstrap_valid_draws": 5000,
           "ci90": [
@@ -1198,73 +1285,6 @@
           "n_origins": 16,
           "note": "같은 basis 안의 지평 단순 평균 — basis 간 평균은 금지",
           "skill": -0.04013771650716961,
-          "sufficiency": "ok"
-        }
-      },
-      "matched_ledger_rows": {
-        "cohort": "resolved_ledger_rows",
-        "h1": {
-          "bootstrap_valid_draws": 5000,
-          "ci90": [
-            -0.08116733823159568,
-            -0.002245853543284943
-          ],
-          "cov80": 0.6666666666666666,
-          "n": 15,
-          "n_origins": 15,
-          "pit_mean": 0.4746666666666667,
-          "skill": -0.040051936652762965,
-          "sufficiency": "ok",
-          "up_brier_mean": 0.2935233333333334,
-          "wins": 7
-        },
-        "h21": {
-          "bootstrap_valid_draws": 5000,
-          "ci90": [
-            -0.07286135841395093,
-            0.0028107406469443266
-          ],
-          "cov80": 0.6363636363636364,
-          "n": 11,
-          "n_origins": 11,
-          "pit_mean": 0.27136363636363636,
-          "skill": -0.04387910143451812,
-          "sufficiency": "ok",
-          "up_brier_mean": 0.3441863636363637,
-          "wins": 4
-        },
-        "h5": {
-          "bootstrap_valid_draws": 5000,
-          "ci90": [
-            -0.09768944108986824,
-            0.030932431907943415
-          ],
-          "cov80": 0.8,
-          "n": 15,
-          "n_origins": 15,
-          "pit_mean": 0.38033333333333336,
-          "skill": -0.01813171530451596,
-          "sufficiency": "ok",
-          "up_brier_mean": 0.2610933333333333,
-          "wins": 8
-        },
-        "label": "원장 해소 행과 같은 쌍을 XNAS 라벨로 재채점",
-        "mean_h1_h5_h21": {
-          "bootstrap_valid_draws": 5000,
-          "ci90": [
-            -0.06780358593486208,
-            -0.003681609607545934
-          ],
-          "insufficient_horizons": [],
-          "n": 41,
-          "n_by_h": {
-            "h1": 15,
-            "h21": 11,
-            "h5": 15
-          },
-          "n_origins": 15,
-          "note": "같은 basis 안의 지평 단순 평균 — basis 간 평균은 금지",
-          "skill": -0.03402091779726568,
           "sufficiency": "ok"
         }
       }
