@@ -2368,15 +2368,24 @@ function renderTrendlineEntry(assetId,target){
     </section>
     <details class="trend-private-options"><summary>개인 작업공간</summary><div class="trend-local-actions"><a href="${esc(target)}" rel="noreferrer noopener" target="_blank">이 PC의 갱신기에서 열기</a></div></details>
   </div>`);
-  const frame=root.querySelector('[data-public-chart]'),link=root.querySelector('[data-chart-detail]');
+  let frame=root.querySelector('[data-public-chart]');
+  // TradingView puts its options in the URL fragment. A fragment navigation
+  // keeps the old chart running, so start a fresh frame for each selection.
+  const show=src=>{
+    const next=frame.cloneNode(false);
+    next.src=src;
+    frame.replaceWith(next);
+    frame=next;
+  };
+  const link=root.querySelector('[data-chart-detail]');
   const buttons=root.querySelectorAll('[data-frame-period]');
   for(const button of buttons)button.onclick=()=>{
     const next=publicTrendChart(id,button.dataset.framePeriod);
     if(!next)return;
     for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
-    link.href=next.link;frame.src=next.src;
+    link.href=next.link;show(next.src);
   };
-  root.querySelector('[data-chart-reload]').onclick=()=>{frame.src=frame.src;};
+  root.querySelector('[data-chart-reload]').onclick=()=>show(frame.src);
   ownerAccess(root,id);mount(root);
 }
 function renderTrendlinePage(initial={},loadState=null,localSession=null){

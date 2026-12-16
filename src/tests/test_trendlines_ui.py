@@ -95,16 +95,17 @@ globalThis.location={origin:'https://sung-jinpark.github.io',replace:url=>target
 globalThis.fetch=url=>requests.push(url);
 globalThis.mount=root=>mounted.push(root);
 globalThis.el=html=>{
-  const frame={},link={},reload={},buttons=['1d','1w','1M'].map(framePeriod=>({dataset:{framePeriod},setAttribute(k,v){this[k]=v}}));
-  return {html,frame,link,reload,buttons,querySelectorAll:()=>buttons,querySelector:key=>({
+  const frame={count:0,cloneNode(){return {...this}},replaceWith(newFrame){root.frame=newFrame;newFrame.count++;}};
+  const link={},reload={},buttons=['1d','1w','1M'].map(framePeriod=>({dataset:{framePeriod},setAttribute(k,v){this[k]=v}}));
+  const root={html,frame,link,reload,buttons,querySelectorAll:()=>buttons,querySelector:key=>({
     '[data-public-chart]':frame,'[data-chart-detail]':link,'[data-chart-reload]':reload
-  })[key]};
+  })[key]};return root;
 };
 for(const asset of assets)renderTrendlinePage({asset});
 const results=mounted.map(({html,frame,link,buttons,reload},n)=>{
  const initial=publicTrendChart(assets[n]);
  buttons[1].onclick();reload.onclick();
- return {initial,week:frame.src,link:link.href,selected:buttons[1]['aria-pressed'],
+ return {initial,week:mounted[n].frame.src,replaced:mounted[n].frame.count,link:link.href,selected:buttons[1]['aria-pressed'],
          visible:html.includes('src="'+initial.src+'"')&&html.includes('referrerpolicy="no-referrer"')&&html.includes('sandbox="allow-scripts')};
 });
 process.stdout.write(JSON.stringify({assets,results,requests,targets,unchanged:JSON.stringify(DATA)===before,
@@ -117,7 +118,7 @@ process.stdout.write(JSON.stringify({assets,results,requests,targets,unchanged:J
     assert out['invalid'] == [None] * 3
     assert set(out['assets']) == set(expected) and len(out['results']) == 10
     for asset, result in zip(out['assets'], out['results']):
-        assert result['visible'] and result['selected'] == 'true'
+        assert result['visible'] and result['selected'] == 'true' and result['replaced'] == 2
         assert result['initial']['symbol'] == expected[asset]
         for url, period in [(result['initial']['src'], '1d'), (result['week'], '1w')]:
             parsed = urlsplit(url)
