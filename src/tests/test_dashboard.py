@@ -370,7 +370,10 @@ def test_template_self_contained() -> None:
 def test_owner_login_link_only_in_pages_navigation() -> None:
     url = "https://jins-investing-private-charts.jovial-frog-4374.chatgpt.site/#trendlines/nasdaq"
     assert url not in dashboard.render_html({}, mode="embed")
-    assert dashboard.render_html({}, mode="pages").count(url) == 2
+    pages = dashboard.render_html({}, mode="pages")
+    assert pages.count(url) == 2
+    assert "frame-src https://esi-trade.vercel.app/chart/embed https://www.tradingview-widget.com/embed-widget/advanced-chart/" in pages
+    assert "esi-trade.vercel.app" not in dashboard.render_html({}, mode="embed")
 
 
 def test_pages_use_version_pinned_korean_webfont_without_changing_audit_html() -> None:
