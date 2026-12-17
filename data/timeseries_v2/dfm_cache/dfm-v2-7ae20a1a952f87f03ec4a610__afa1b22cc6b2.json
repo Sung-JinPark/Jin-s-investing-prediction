@@ -1,0 +1,97 @@
+{
+  "cache_id": "dfm-v2-7ae20a1a952f87f03ec4a610",
+  "cache_key": {
+    "contract_hash": "529d2989bda19bcecd5925545325f38bf12e3b0cbc5500d6e0f99ab16fde593c",
+    "cutoff": "2026-12-05T04:59:59+00:00",
+    "input_hash": "4957e56ae7cb3a36ec505c6a594d2263abf8d3dc14c2c743258ea6e805d99a31"
+  },
+  "content_hash": "be8eaaa0dd1cda803ae2ed7de3931cc1349397d1a8a664508272e837c74c1140",
+  "cutoff": "2026-12-05T04:59:59+00:00",
+  "data_grade": "native_pit",
+  "errors": [],
+  "factors": {
+    "growth_factor": 0.8001049880221633,
+    "inflation_factor": -3.8378897301462085
+  },
+  "fit_diagnostics": {
+    "growth_factor": {
+      "finite_state_and_parameters": true,
+      "iterations": 14,
+      "log_likelihood_decreased": false,
+      "maximum_iterations": 300,
+      "relative_log_likelihood_change": 7.5879682201931705e-06,
+      "rows": 1294,
+      "series": 5,
+      "tolerance": 1e-05,
+      "warm_start": true,
+      "warnings": [
+        "The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.",
+        "The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead."
+      ]
+    },
+    "inflation_factor": {
+      "finite_state_and_parameters": true,
+      "iterations": 8,
+      "log_likelihood_decreased": false,
+      "maximum_iterations": 300,
+      "relative_log_likelihood_change": 6.263677615638297e-06,
+      "rows": 813,
+      "series": 4,
+      "tolerance": 1e-05,
+      "warm_start": true,
+      "warnings": []
+    }
+  },
+  "fit_parameters": {
+    "growth_factor": [
+      -0.10756696049146555,
+      -0.14613598198886918,
+      -0.13012544808574164,
+      0.07829797726458955,
+      0.0276149299342325,
+      -0.009910141774155768,
+      0.9483188959228622,
+      0.6170293735316199,
+      0.09947916593273715,
+      0.9517203993208716,
+      0.44889439926857083,
+      -0.024037103248646344,
+      -0.34900163708995896,
+      -0.6824408051950923,
+      0.9219281912549679,
+      0.09422487363256911,
+      0.736953115943099,
+      1.0223393563000738,
+      0.8782139143109042,
+      0.1126752373433585
+    ],
+    "inflation_factor": [
+      -0.04971160151880765,
+      -0.04503309603405033,
+      -0.052775237257962064,
+      0.052775237261671874,
+      0.9848351109209875,
+      2.350882704147005,
+      0.33460773764477963,
+      0.3516284293596387,
+      0.339873751661371,
+      0.9088003415601902,
+      0.6795361425619182,
+      0.5702599454657459,
+      0.4011671947890966,
+      0.4598261773008847
+    ]
+  },
+  "input_hash": "4957e56ae7cb3a36ec505c6a594d2263abf8d3dc14c2c743258ea6e805d99a31",
+  "model_id": "shadow.mf_dfm_ridge_varx_v2",
+  "parameter_estimation": "origin_specific_native_pit",
+  "runtime": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "python": "3.12.16",
+    "scipy": "1.18.1",
+    "statsmodels": "0.14.6"
+  },
+  "schema_version": 2,
+  "status": "ready"
+}
