@@ -1,0 +1,44 @@
+{
+  "anchor": null,
+  "as_of": "2026-12-17",
+  "backtest": {
+    "gate_pass": false,
+    "metrics": {},
+    "reasons": [
+      "PIT common sample does not reach the preregistered expanding-start year"
+    ],
+    "run_id": null
+  },
+  "combined_with_existing_models": false,
+  "contributions_1d": {},
+  "display_state": "validation_pending",
+  "ensemble": {},
+  "forecast_id": "ts-c2f11d90baa86ccc0784",
+  "freshness": {
+    "missing_features": [],
+    "required_daily_sla_hours": 48
+  },
+  "generated_at": "2026-12-17T08:55:51+00:00",
+  "hashes": {
+    "content": "507102f2bd4dc9c31b5d8e6a83e6c573e278e50115e479be27c338da7776fcfa",
+    "contract": "0ca655293c7b91812a3e6e68393a66667281864f81936a014e7382c4d68b776d",
+    "model": null,
+    "sources": null
+  },
+  "horizons": {},
+  "knowledge_cutoff": "2026-12-17T08:55:51+00:00",
+  "model_id": "shadow.mf_dfm_ridge_varx_v1",
+  "model_version": 1,
+  "path": {},
+  "probability_space": "research_timeseries_conditional",
+  "probability_unit": "fraction",
+  "publication": {
+    "automatic_champion_promotion": false,
+    "customer_numbers_visible": false,
+    "minimum_shadow_sessions": 126
+  },
+  "schema_version": 1,
+  "status": "shadow",
+  "target": "NASDAQCOM",
+  "transform": "daily_log_return"
+}
