@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-11",
-  "content_hash": "9728b43c97776ee32266450ee59a86033cd6b466229fa1cc601fabfe5f9cf41e",
+  "content_hash": "c49a36eb9a52399b4d03e3711e183b7a1bf9af002626197896c25d7d8beee09f",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 15.318888888888889,
+          "age_hours": 16.910555555555554,
           "available_at": "2026-12-17T10:01:31.920774+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-16",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 15.318888888888889,
+          "age_hours": 16.910555555555554,
           "available_at": "2026-12-17T02:59:15+00:00",
           "group": "VIX",
           "observation_time": "2026-12-16",
@@ -37,7 +37,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.515833333333333,
+          "age_hours": 18.1075,
           "available_at": "2026-12-16T22:48:10+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-16",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.515833333333333,
+          "age_hours": 18.1075,
           "available_at": "2026-12-16T22:48:10+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-16",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 135.3188888888889,
+          "age_hours": 136.91055555555556,
           "available_at": "2026-12-15T08:36:08+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-11",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-17T15:19:07+00:00",
+  "knowledge_cutoff": "2026-12-17T16:54:37+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
