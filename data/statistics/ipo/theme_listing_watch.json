@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "theme_listing_watch_v1",
-  "checked_at": "2026-12-18T01:39:08+00:00",
+  "checked_at": "2026-12-18T06:55:55+00:00",
   "watch_start": "2026-10-01",
   "census_through": "2026-10-22",
   "role": "listing_watch_with_auto_review",
@@ -11,19 +11,17 @@
     "reviewer": "auto_rule_v3",
     "outcomes": {
       "counted": 1,
-      "no_text": 7,
-      "not_first_listing": 1,
-      "not_theme": 4
+      "no_text": 7
     },
     "added": 1,
-    "reviewed": 5,
+    "reviewed": 0,
     "pipeline_moved": []
   },
   "auto_rule": {
     "contract": "data/contracts/theme_listing_auto_review_v3.yaml",
     "reviewer": "auto_rule_v3",
     "rules_fixed_at": "2026-10-27T09:34:42Z",
-    "auto_counted": 16,
+    "auto_counted": 17,
     "auto_not_counted": 78,
     "holdout": {
       "n": 811,
@@ -41,13 +39,13 @@
     }
   },
   "review_grace_days": 7,
-  "additions_sha256": "9714250e9cea14e123905732b5ee591a07e8e8b833c7fa335f9337cd95af7e53",
+  "additions_sha256": "7f5e6b7050299b2f958ff6ab48df428fd5ca132f2880bcbdc5550d5d6c32318d",
   "venues": {
     "cn_a": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 19,
       "label": "중국 A주(상해·심천·북경)",
       "source_url": "https://data.eastmoney.com/xg/xg/"
@@ -55,26 +53,26 @@
     "hk_main": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 18,
       "label": "홍콩 Main Board",
       "source_url": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board"
     },
     "kr": {
-      "status": "stale",
-      "error": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-17T13:08:39+00:00",
-      "rows": 31,
+      "status": "current",
+      "error": null,
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
+      "rows": 32,
       "label": "한국 KOSPI·KOSDAQ",
       "source_url": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"
     },
     "jp": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 20,
       "label": "일본 JPX",
       "source_url": "https://www.jpx.co.jp/listing/stocks/new/index.html"
@@ -82,8 +80,8 @@
     "tw_twse": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 8,
       "label": "대만 TWSE",
       "source_url": "https://www.twse.com.tw/zh/listed/listed-company/newlisting.html"
@@ -91,8 +89,8 @@
     "tw_tpex": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 9,
       "label": "대만 TPEx",
       "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
@@ -100,8 +98,8 @@
     "euronext": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 17,
       "label": "Euronext(파리·밀라노·암스테르담·브뤼셀·오슬로·리스본·더블린)",
       "source_url": "https://live.euronext.com/en/ipo-showcase"
@@ -109,8 +107,8 @@
     "lse": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 12,
       "label": "런던 LSE(Main·AIM)",
       "source_url": "https://www.londonstockexchange.com/reports?tab=new-issues-and-ipos"
@@ -118,8 +116,8 @@
     "us_adr": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-18T01:39:08+00:00",
-      "last_ok_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
+      "last_ok_at": "2026-12-18T06:55:55+00:00",
       "rows": 1,
       "label": "미국 ADS 첫 공모(SEC 424B4)",
       "source_url": "https://efts.sec.gov/LATEST/search-index"
@@ -127,7 +125,7 @@
     "us_ipo": {
       "status": "stale",
       "error": "TimeoutError: The read operation timed out",
-      "checked_at": "2026-12-18T01:39:08+00:00",
+      "checked_at": "2026-12-18T06:55:55+00:00",
       "last_ok_at": "2026-12-17T13:08:39+00:00",
       "rows": 0,
       "label": "미국 보통주(상장 대기 회사만)",
@@ -147,10 +145,10 @@
     "아부다비 ADX"
   ],
   "summary": {
-    "listings": 137,
+    "listings": 138,
     "by_status": {
       "auto_excluded": 16,
-      "counted": 20,
+      "counted": 21,
       "pending_review": 7,
       "reviewed": 94
     },
@@ -160,7 +158,7 @@
     "pending_overdue": 3,
     "oldest_pending_listing": "2026-12-03",
     "reviewed_through": "2026-12-02",
-    "venues_ok": 8,
+    "venues_ok": 9,
     "venues_total": 10
   },
   "listings": [
@@ -2668,15 +2666,7 @@
       "status": "reviewed",
       "reason": "not_theme",
       "theme_hint": false,
-      "pipeline_match": false,
-      "auto_review": {
-        "decision": "not_theme",
-        "theme": null,
-        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
-        "text": "汽车零部件、工装装备的设计、研发、生产和销售 汽车零部件、工装装备的设计、研发、生产和销售",
-        "industry": "交运设备-汽车-汽车零部件",
-        "text_source": "https://data.eastmoney.com/xg/xg/detail/920097.html"
-      }
+      "pipeline_match": false
     },
     {
       "isin": "NO0010715394",
@@ -2696,15 +2686,7 @@
       "status": "reviewed",
       "reason": "not_first_listing",
       "theme_hint": false,
-      "pipeline_match": false,
-      "auto_review": {
-        "decision": "not_first_listing",
-        "theme": null,
-        "evidence": "상장 유형 Transfer Direct listing Transfer details Euronext Oslo Børs - Euronext Growth Regulated news Subscribe See All 14/12/2026 Aqualis ASA: Completion of share buyback program 14/12/2026 Aqualis ASA: Subsidiary engaged for Timor-Leste drilling campaign 08/12/2026 Aqualis ASA: Transactions made under share buyback program 01/12/2026 Aqualis ASA: Transactions made under share buyback program 29/11/2026 Aqualis ASA: Fourth quarter trading update Press release Open in new window Press release Open in new window Press release Open in new window Press release Open in new window Press release Open in new window × To subscribe to Press releases from this issuer, visit the Subscription to Company news section in your account section or create an account . Cancel",
-        "text": "",
-        "industry": "60101030 Oil Equipment and Services",
-        "text_source": "https://live.euronext.com/en/ipo-showcase/aqualis-asa"
-      }
+      "pipeline_match": false
     },
     {
       "isin": "IT0005790768",
@@ -2724,15 +2706,7 @@
       "status": "reviewed",
       "reason": "not_theme",
       "theme_hint": false,
-      "pipeline_match": false,
-      "auto_review": {
-        "decision": "not_theme",
-        "theme": null,
-        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
-        "text": "",
-        "industry": "50101015 Engineering and Contracting Services",
-        "text_source": "https://live.euronext.com/en/ipo-showcase/groma"
-      }
+      "pipeline_match": false
     },
     {
       "venue": "jp",
@@ -2816,6 +2790,33 @@
       }
     },
     {
+      "venue": "kr",
+      "country": "KR",
+      "exchange": "KRX",
+      "board": "KOSDAQ",
+      "code": "0012G",
+      "company": "다비오",
+      "listing_date": "2026-12-18",
+      "industry": "소프트웨어 개발 및 공급업",
+      "business": "다출처 데이터 융합 기반 AI데이터 인텔리전스 플랫폼",
+      "offer": "10,000",
+      "auto_exclusion": null,
+      "source_url": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain",
+      "first_seen_at": "2026-12-18T06:55:55+00:00",
+      "status": "counted",
+      "reason": null,
+      "theme_hint": false,
+      "pipeline_match": false,
+      "auto_review": {
+        "decision": "counted",
+        "theme": "ai",
+        "evidence": "사업 설명 AI",
+        "text": "다출처 데이터 융합 기반 AI데이터 인텔리전스 플랫폼",
+        "industry": "소프트웨어 개발 및 공급업",
+        "text_source": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"
+      }
+    },
+    {
       "venue": "tw_twse",
       "country": "TW",
       "exchange": "TWSE",
@@ -2832,15 +2833,7 @@
       "status": "counted",
       "reason": null,
       "theme_hint": false,
-      "pipeline_match": false,
-      "auto_review": {
-        "decision": "counted",
-        "theme": "semiconductor",
-        "evidence": "산업 분류 半導體業",
-        "text": "工業級快閃記憶體模組、工業級快閃記憶體控制器與方案",
-        "industry": "半導體業",
-        "text_source": "https://mops.twse.com.tw/mops/#/web/t05st03?companyId=7843"
-      }
+      "pipeline_match": false
     },
     {
       "venue": "tw_twse",
@@ -2859,15 +2852,7 @@
       "status": "reviewed",
       "reason": "not_theme",
       "theme_hint": false,
-      "pipeline_match": false,
-      "auto_review": {
-        "decision": "not_theme",
-        "theme": null,
-        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
-        "text": "經營各式電腦、電子及通訊產品有關之電子連接器之銷售",
-        "industry": "電子零組件業",
-        "text_source": "https://mops.twse.com.tw/mops/#/web/t05st03?companyId=7861"
-      }
+      "pipeline_match": false
     },
     {
       "venue": "tw_twse",
@@ -2886,15 +2871,7 @@
       "status": "reviewed",
       "reason": "not_theme",
       "theme_hint": false,
-      "pipeline_match": false,
-      "auto_review": {
-        "decision": "not_theme",
-        "theme": null,
-        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
-        "text": "寬頻服務",
-        "industry": "通信網路業",
-        "text_source": "https://mops.twse.com.tw/mops/#/web/t05st03?companyId=7901"
-      }
+      "pipeline_match": false
     }
   ]
 }
