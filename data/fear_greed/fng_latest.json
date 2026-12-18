@@ -3,15 +3,15 @@
   "source_id": "fear_greed_index",
   "source_url": "https://feargreedmeter.com/",
   "source_label": "Stock Market Fear and Greed Index",
-  "observed_date": "2026-12-18",
-  "value": 32,
-  "value_raw": 32,
-  "history_days": 348,
+  "observed_date": "2026-12-19",
+  "value": 40,
+  "value_raw": 40,
+  "history_days": 349,
   "seeded_days": 250,
   "band": "fear",
   "band_label": "공포",
-  "previous_close": 23,
-  "week_ago": 25,
+  "previous_close": 32,
+  "week_ago": 24,
   "month_ago": 25,
   "bands": [
     {
@@ -46,10 +46,6 @@
     }
   ],
   "trail": [
-    {
-      "d": "2026-01-13",
-      "v": 59.09
-    },
     {
       "d": "2026-01-14",
       "v": 58.63
@@ -1085,10 +1081,14 @@
     {
       "d": "2026-12-18",
       "v": 32
+    },
+    {
+      "d": "2026-12-19",
+      "v": 40
     }
   ],
   "stability": {
-    "streak_days": 3,
+    "streak_days": 4,
     "gate_days": 14,
     "gate_met": false
   },
