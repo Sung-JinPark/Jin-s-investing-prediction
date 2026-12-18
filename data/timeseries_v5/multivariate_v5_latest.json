@@ -2,19 +2,19 @@
   "as_of": "2026-08-14",
   "backtest_run_id": "tsv5-research-32fcbd97081870d56f3eead9",
   "combined_with_existing_models": false,
-  "content_hash": "2ed713de88004568363e70e6c6a5bc0fa5116fb59a3b241cd33357d4510d4acf",
+  "content_hash": "c3ab7e2a73a4f782658b09efab5a9ad1b3394cb39657fc9524c16c6eab5599cc",
   "footnote": "*미국 시장·미국 공식 거시자료 기준",
   "horizons": {},
-  "knowledge_cutoff": "2026-12-17T03:06:30.357375+00:00",
+  "knowledge_cutoff": "2026-12-18T02:05:04.267084+00:00",
   "label": "연구모델 · 기존 전망과 미결합",
   "model_id": "shadow.nasdaq_pit_hybrid_distribution_v5",
   "model_version": 5,
   "numbers_visible": false,
   "operational_gate": {
-    "missing_completed_sessions": 87,
+    "missing_completed_sessions": 88,
     "pass": false,
     "reasons": [
-      "NASDAQ target is 87 completed XNAS sessions stale"
+      "NASDAQ target is 88 completed XNAS sessions stale"
     ]
   },
   "path": {},
