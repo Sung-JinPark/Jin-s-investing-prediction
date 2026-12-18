@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-11",
-  "content_hash": "f42478ee08d91e3a4ae9ba9156e2b9b57022d84aa0a5efea10d70b50ae7b135e",
+  "content_hash": "cd07ca7679c8269b5c00bbf8bed60888b03a73e68a2c969867ec302bcc1eabb0",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 15.242777777777778,
+          "age_hours": 18.194444444444443,
           "available_at": "2026-12-18T05:57:01.132418+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-17",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 15.242777777777778,
+          "age_hours": 18.194444444444443,
           "available_at": "2026-12-18T02:50:47+00:00",
           "group": "VIX",
           "observation_time": "2026-12-17",
@@ -37,7 +37,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.02611111111111,
+          "age_hours": 18.977777777777778,
           "available_at": "2026-12-17T23:12:59+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-17",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 16.02611111111111,
+          "age_hours": 18.977777777777778,
           "available_at": "2026-12-17T23:12:59+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-17",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 159.24277777777777,
+          "age_hours": 162.19444444444446,
           "available_at": "2026-12-15T08:36:08+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-11",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-18T15:14:33+00:00",
+  "knowledge_cutoff": "2026-12-18T18:11:39+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
