@@ -3,7 +3,7 @@
 > 이 문서는 정적 수기 현황표가 아닙니다. `ai-fc inventory`가 원천 파일과 재구축된
 > 읽기 인덱스에서 결정론적으로 생성합니다. 숫자를 직접 수정하지 마세요.
 
-- Source fingerprint: `48fe1add55e60cdda2863034e0c43114a3fd7affcdb3d5ff67168feb7951038e`
+- Source fingerprint: `628131aef0f976ce4dd6c3e58ccc04e47444b3d97a3e9904be3a6eb105208d84`
 - Registered questions: 80
 - Forecast bodies: 90
 - Evidence files: 54
