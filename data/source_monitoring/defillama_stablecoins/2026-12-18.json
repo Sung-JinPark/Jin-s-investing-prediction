@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_id": "defillama_stablecoins",
+  "checked_date": "2026-12-18",
+  "status": "success",
+  "http_status": 200,
+  "observations": 3307,
+  "schema_fingerprint": "8611b0465560a9b3cf982de9f9d91f3711eea4a11acbe8b1d7654473a43e8f88",
+  "response_sha256": "3a327214a69da90a55b1d3a0a8df0ec6571685c03969d521850f3e84d13e10d6",
+  "observation_period": "2026-12-18",
+  "available_at": "2026-12-18T08:55:45+00:00",
+  "source_url": "https://stablecoins.llama.fi/stablecoincharts/all",
+  "source_fingerprint": "8611b0465560a9b3cf982de9f9d91f3711eea4a11acbe8b1d7654473a43e8f88",
+  "revision_vintage": "captured_current",
+  "raw_values_redistributed": false
+}
