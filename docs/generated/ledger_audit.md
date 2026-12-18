@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-18T07:10:18+00:00`
+- Generated: `2026-12-18T13:25:19+00:00`
 - Latest completed NYSE day: `2026-12-17`
 - Result: accumulating 89 · frozen 2 · stalled 4 · inactive 12 · violation 0 · planned 10
 
@@ -41,8 +41,8 @@
 | `realty_o_entry_cohort_archive` | monthly | 6 | 2026-12-01 | **accumulating** | — |
 | `ai_capital_archives` | monthly | 12 | 2026-12-03 | **accumulating** | — |
 | `dualdb_model_runs` | weekly | 0 | — | **inactive** | — |
-| `source_monitoring` | trading_daily | 129 | 2026-12-17 | **accumulating** | missing trading days: 2026-08-25, 2026-08-27, 2026-08-28, 2026-10-23, 2026-11-04, 2026-12-02; writer settles within 18h of the close; expects 2026-12-16 |
-| `source_monitoring_status` | trading_daily | 1 | 2026-12-17 | **accumulating** | writer settles within 18h of the close; expects 2026-12-16 |
+| `source_monitoring` | trading_daily | 130 | 2026-12-18 | **accumulating** | missing trading days: 2026-08-25, 2026-08-27, 2026-08-28, 2026-10-23, 2026-11-04, 2026-12-02; writer settles within 18h of the close; expects 2026-12-16 |
+| `source_monitoring_status` | trading_daily | 1 | 2026-12-18 | **accumulating** | writer settles within 18h of the close; expects 2026-12-16 |
 | `ipo_reference_batch_receipts` | event | 13 | 2026-12-18 | **accumulating** | — |
 | `ipo_reference_batch_status` | weekly | 1 | 2026-12-18 | **accumulating** | — |
 | `ipo_edgar_candidates` | weekly | 1 | 2026-11-14 | **stalled** | — |
@@ -52,7 +52,7 @@
 | `timeseries_observation_facts` | trading_daily | 1 | — | **accumulating** | — |
 | `timeseries_event_facts` | event | 0 | — | **inactive** | — |
 | `timeseries_event_raw_receipts` | event | 0 | — | **inactive** | — |
-| `timeseries_shadow_forecasts` | trading_daily | 1 | 2026-12-17 | **accumulating** | writer settles within 18h of the close; expects 2026-12-16 |
+| `timeseries_shadow_forecasts` | trading_daily | 1 | 2026-12-18 | **accumulating** | writer settles within 18h of the close; expects 2026-12-16 |
 | `timeseries_shadow_resolutions` | trading_daily | 0 | — | **inactive** | — |
 | `timeseries_shadow_corrections` | event | 0 | — | **inactive** | — |
 | `timeseries_model_runs` | weekly | 17 | — | **accumulating** | — |
