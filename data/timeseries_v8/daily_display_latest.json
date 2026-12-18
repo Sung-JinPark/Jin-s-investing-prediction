@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-17",
-  "content_hash": "b5d7f825c08013871b5e6f2de97823468f65c03911b2cbd5638873d7d84443eb",
+  "content_hash": "69340d6de1e76bce78bf0924dddeb632e3e1e02acfb08bdcd3d36c632fd1a7a8",
   "daily": {
     "anchor": {
       "provisional": false,
@@ -81,13 +81,13 @@
       "probability_up": 0.685
     }
   },
-  "knowledge_cutoff": "2026-12-18T22:19:05+00:00",
+  "knowledge_cutoff": "2026-12-18T23:03:02+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 22.318482,
+        "age_hours": 23.050834,
         "expected_observation": "2026-12-17",
         "group": "NASDAQCOM",
         "next_publication_deadline": "2026-12-19T15:00:00+00:00",
@@ -101,7 +101,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 22.318482,
+        "age_hours": 23.050834,
         "expected_observation": "2026-12-17",
         "group": "VIX",
         "next_publication_deadline": "2026-12-19T15:00:00+00:00",
@@ -143,7 +143,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 166.318482,
+        "age_hours": 167.050834,
         "expected_observation": "2026-12-11",
         "group": "DTWEXBGS_or_DTWEXB",
         "next_publication_deadline": "2026-12-21T23:15:00+00:00",
