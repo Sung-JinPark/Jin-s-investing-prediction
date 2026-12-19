@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T06:50:24+00:00",
+  "generated_at": "2026-12-19T11:02:38+00:00",
   "market_cutoff": "2026-12-18",
   "summary": {
     "accumulating": 91,
@@ -58,7 +58,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-12",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -82,6 +82,10 @@
         {
           "date": "2026-12-12",
           "count": 27
+        },
+        {
+          "date": "2026-12-19",
+          "count": 28
         }
       ]
     },
@@ -478,7 +482,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -562,6 +566,10 @@
         {
           "date": "2026-12-18",
           "count": 41
+        },
+        {
+          "date": "2026-12-19",
+          "count": 42
         }
       ]
     },
@@ -574,7 +582,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": "2026-12-18",
       "settle_hours": null,
       "missing_trading_days": [],
@@ -654,6 +662,10 @@
         {
           "date": "2026-12-18",
           "count": 40
+        },
+        {
+          "date": "2026-12-19",
+          "count": 41
         }
       ]
     },
@@ -664,9 +676,9 @@
       "cadence": "weekly",
       "criticality": "high",
       "status": "accumulating",
-      "file_count": 41,
+      "file_count": 42,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -750,6 +762,10 @@
         {
           "date": "2026-12-18",
           "count": 41
+        },
+        {
+          "date": "2026-12-19",
+          "count": 42
         }
       ]
     },
@@ -762,7 +778,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -826,6 +842,10 @@
         {
           "date": "2026-12-18",
           "count": 20
+        },
+        {
+          "date": "2026-12-19",
+          "count": 21
         }
       ]
     },
@@ -838,7 +858,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -910,6 +930,10 @@
         {
           "date": "2026-12-18",
           "count": 21
+        },
+        {
+          "date": "2026-12-19",
+          "count": 22
         }
       ]
     },
@@ -939,9 +963,9 @@
       "cadence": "weekly",
       "criticality": "medium",
       "status": "accumulating",
-      "file_count": 20,
+      "file_count": 21,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -1005,6 +1029,10 @@
         {
           "date": "2026-12-18",
           "count": 20
+        },
+        {
+          "date": "2026-12-19",
+          "count": 21
         }
       ]
     },
@@ -1615,9 +1643,9 @@
       "cadence": "trading_daily",
       "criticality": "low",
       "status": "accumulating",
-      "file_count": 130,
+      "file_count": 131,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": "2026-12-17",
       "settle_hours": 18,
       "missing_trading_days": [
@@ -1748,6 +1776,10 @@
         {
           "date": "2026-12-18",
           "count": 130
+        },
+        {
+          "date": "2026-12-19",
+          "count": 131
         }
       ]
     },
@@ -1760,7 +1792,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": "2026-12-17",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -1770,7 +1802,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "count": 1
         }
       ]
@@ -1996,7 +2028,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": "2026-12-17",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -2072,6 +2104,10 @@
         {
           "date": "2026-12-18",
           "count": 72
+        },
+        {
+          "date": "2026-12-19",
+          "count": 73
         }
       ]
     },
@@ -2120,7 +2156,7 @@
       "cadence": "weekly",
       "criticality": "high",
       "status": "accumulating",
-      "file_count": 17,
+      "file_count": 18,
       "row_count": null,
       "latest_date": null,
       "expected_date": null,
@@ -2510,7 +2546,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-16",
+      "latest_date": "2026-12-19",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -2546,6 +2582,10 @@
         {
           "date": "2026-12-16",
           "count": 8
+        },
+        {
+          "date": "2026-12-19",
+          "count": 9
         }
       ]
     },
@@ -2689,7 +2729,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-18",
+      "latest_date": "2026-12-19",
       "expected_date": "2026-12-17",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -2773,6 +2813,10 @@
         {
           "date": "2026-12-18",
           "count": 67
+        },
+        {
+          "date": "2026-12-19",
+          "count": 68
         }
       ]
     },
@@ -2937,7 +2981,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-17",
+      "latest_date": "2026-12-18",
       "expected_date": "2026-12-17",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -3025,6 +3069,10 @@
         {
           "date": "2026-12-17",
           "count": 65
+        },
+        {
+          "date": "2026-12-18",
+          "count": 66
         }
       ]
     },
