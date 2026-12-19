@@ -42,7 +42,7 @@
         "2026-11-20",
         "2026-11-23"
       ],
-      "n_dates_evaluated": 40,
+      "n_dates_evaluated": 41,
       "n_episodes": 6,
       "n_flagged": 7,
       "single_episode": false
@@ -95,7 +95,8 @@
         ],
         [
           "2026-12-16",
-          "2026-12-17"
+          "2026-12-17",
+          "2026-12-18"
         ]
       ],
       "flagged_dates": [
@@ -126,11 +127,12 @@
         "2026-12-11",
         "2026-12-14",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
-      "n_dates_evaluated": 31,
+      "n_dates_evaluated": 32,
       "n_episodes": 10,
-      "n_flagged": 28,
+      "n_flagged": 29,
       "single_episode": false
     },
     "C11": {
@@ -196,7 +198,7 @@
         "2026-11-09",
         "2026-11-10"
       ],
-      "n_dates_evaluated": 54,
+      "n_dates_evaluated": 55,
       "n_episodes": 1,
       "n_flagged": 28,
       "single_episode": true
@@ -284,7 +286,7 @@
         "2026-11-25",
         "2026-11-27"
       ],
-      "n_dates_evaluated": 54,
+      "n_dates_evaluated": 55,
       "n_episodes": 1,
       "n_flagged": 38,
       "single_episode": true
@@ -296,15 +298,19 @@
         ],
         [
           "2026-12-02"
+        ],
+        [
+          "2026-12-18"
         ]
       ],
       "flagged_dates": [
         "2026-11-05",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-18"
       ],
-      "n_dates_evaluated": 40,
-      "n_episodes": 2,
-      "n_flagged": 2,
+      "n_dates_evaluated": 41,
+      "n_episodes": 3,
+      "n_flagged": 3,
       "single_episode": false
     },
     "C3a": {
@@ -331,7 +337,8 @@
           "2026-12-11"
         ],
         [
-          "2026-12-17"
+          "2026-12-17",
+          "2026-12-18"
         ]
       ],
       "flagged_dates": [
@@ -340,17 +347,18 @@
         "2026-11-19",
         "2026-11-23",
         "2026-12-11",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
-      "n_dates_evaluated": 30,
+      "n_dates_evaluated": 31,
       "n_episodes": 5,
-      "n_flagged": 6,
+      "n_flagged": 7,
       "single_episode": false
     },
     "C4": {
       "episodes": [],
       "flagged_dates": [],
-      "n_dates_evaluated": 39,
+      "n_dates_evaluated": 40,
       "n_episodes": 0,
       "n_flagged": 0,
       "single_episode": true
@@ -416,7 +424,8 @@
           "2026-12-14",
           "2026-12-15",
           "2026-12-16",
-          "2026-12-17"
+          "2026-12-17",
+          "2026-12-18"
         ]
       ],
       "flagged_dates": [
@@ -460,11 +469,12 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
-      "n_dates_evaluated": 48,
+      "n_dates_evaluated": 49,
       "n_episodes": 6,
-      "n_flagged": 41,
+      "n_flagged": 42,
       "single_episode": false
     },
     "C7": {
@@ -484,7 +494,7 @@
         "2026-11-18",
         "2026-12-08"
       ],
-      "n_dates_evaluated": 54,
+      "n_dates_evaluated": 55,
       "n_episodes": 3,
       "n_flagged": 3,
       "single_episode": false
@@ -520,7 +530,7 @@
         "2026-11-02",
         "2026-11-03"
       ],
-      "n_dates_evaluated": 54,
+      "n_dates_evaluated": 55,
       "n_episodes": 3,
       "n_flagged": 10,
       "single_episode": false
@@ -536,40 +546,40 @@
         "2026-11-27",
         "2026-11-30"
       ],
-      "n_dates_evaluated": 54,
+      "n_dates_evaluated": 55,
       "n_episodes": 1,
       "n_flagged": 2,
       "single_episode": true
     }
   },
-  "last_as_of": "2026-12-17",
+  "last_as_of": "2026-12-18",
   "latest": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "c12_stalled_series": [],
     "c6_triggered": [
-      "switch",
       "near_tie"
     ],
-    "coherence_id": "coh-2026-12-17-v1",
-    "computed_at": "2026-12-18T17:44:45.239352+00:00",
+    "coherence_id": "coh-2026-12-18-v1",
+    "computed_at": "2026-12-19T17:08:06.333515+00:00",
     "flags": [
+      "C2",
       "C3b",
       "C6",
       "C10"
     ],
     "n": 11,
-    "result_hash": "7878d65db31ddad81bcf357fd0380f549c710583f77332a6518fb1789a0a4189",
+    "result_hash": "830b50a3bc088fb710ec976c1d9a622221cf24d9ce6ff5be4d2079c058c71c79",
     "retrospective": false,
     "status": "ok",
     "threshold_hash": "bcc24081030d654a845a50dd4a434aebb11b6c0fae7213bcbae4457577702d76",
     "threshold_status": "ok"
   },
   "ledger": "data/mts_research/ledgers/coherence_daily.jsonl",
-  "ledger_last_content_hash": "204ee70d47fc6fb0882bdc0670d9ecfd8282a71ae1aa8f805a79d2c8075515dd",
-  "ledger_rows": 54,
+  "ledger_last_content_hash": "fa7e4b5a00826528d95f2671b8e4b36f0a750de2c81880b3891252a4e67f6ea8",
+  "ledger_rows": 55,
   "monitor_version": "coherence_monitor_v1",
-  "n": 54,
-  "n_dates": 54,
+  "n": 55,
+  "n_dates": 55,
   "notice": "참고 의견, 매매 신호 아님",
   "retrospective_rows": 40,
   "schema_version": 1,
