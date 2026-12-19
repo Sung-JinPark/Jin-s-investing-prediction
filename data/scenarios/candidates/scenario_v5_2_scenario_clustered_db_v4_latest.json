@@ -23681,12 +23681,12 @@
     "archive": "not_opened_for_write"
   },
   "model_content_sha256": "dacaf4adf7eacd631a02e8b2e2f5d6b2e875ba19c67564e6cbb0730ed8bb741c",
-  "generated_at": "2026-12-18T23:02:27+00:00",
+  "generated_at": "2026-12-19T05:46:13+00:00",
   "build_receipt": {
     "artifact_type": "scenario_v5_2_research_candidate",
     "candidate_id": "scenario_v5_2_scenario_clustered_db_v4",
     "model_content_sha256": "dacaf4adf7eacd631a02e8b2e2f5d6b2e875ba19c67564e6cbb0730ed8bb741c",
-    "generated_at": "2026-12-18T23:02:27+00:00",
+    "generated_at": "2026-12-19T05:46:13+00:00",
     "source_hashes": {
       "data/raw/macro/bls_empsit_2026_07_20260807_browser_capture.txt": "9277c5da5507eda6689f9ae5a7d41063a105c3f5f03e84a33e31fc6b55b5dc79",
       "data/normalized/macro/bls_empsit_2026_07_20260807.json": "a86bd117ccb90081ae95cb59f1be7c51c59fa9061ef5023d8a11fdb0d3d0b035",
@@ -24126,9 +24126,10 @@
         "data/cross_asset/archive/2026-12-15.json": "8941090d0cd1404be9d82d36bb95a9b6b022bec6f47f3d05a150c8e9424587dc",
         "data/cross_asset/archive/2026-12-16.json": "134c0f4897bd6b78db9a34e1fa8cd285f070f4de61a251d0a5087cac582b5341",
         "data/cross_asset/archive/2026-12-17.json": "00ae33894df892b2857c94ebb4f3a685c7423dd10b94edcb1e203d863bc9bfd9",
-        "data/cross_asset/cross_asset_latest.json": "00ae33894df892b2857c94ebb4f3a685c7423dd10b94edcb1e203d863bc9bfd9",
+        "data/cross_asset/archive/2026-12-18.json": "bde1db8406df17d09c509da0b01a08ee36972dd9c091764ce7f2db90149e0e85",
+        "data/cross_asset/cross_asset_latest.json": "bde1db8406df17d09c509da0b01a08ee36972dd9c091764ce7f2db90149e0e85",
         "data/cross_asset/path_tracking.csv": "1c39695f8dfbc89f0f9b25d8754aca3e103d5f883137f274df01a59e585c5453",
-        "data/cross_asset/path_tracking_v2.csv": "39308dd11df187fda627370de5053e001fe9c7b913bacc8735931463f6ebf7fe",
+        "data/cross_asset/path_tracking_v2.csv": "c69d4a438d19b73c391932015bf733e1881128ef0a1ef28a728a02f66f021f93",
         "data/cross_asset/receipts/2026-07-31_0f40b3636e5e.json": "b5dc815b2eac1b0a46dcbe10c7a8f21350f9e34ec37eb4abbb09f88023b4595c",
         "data/cross_asset/receipts/2026-07-31_ab2ab50e4cca.json": "c9d22350ab144bf7371618a6a63f205cf619df5b79a1aca7cf6d8394d14f8e64",
         "data/cross_asset/receipts/2026-07-31_b1e7c681fd2b.json": "c1d0e76d97e657c1fb31fd29df95c7251dcc6d9bf73ec1c4710f8353e043a5c7",
@@ -24216,6 +24217,7 @@
         "data/cross_asset/receipts/2026-12-15_3298c97124a4.json": "9f1ac986e65dbca76f9d5c8feee17368458d9076a4e6b0c8b305e85241bd46ed",
         "data/cross_asset/receipts/2026-12-16_8ad7b368cee8.json": "f9c004c17eba30d5f567aee0520c107971bba7a24e955c81d70bee9ef5f08592",
         "data/cross_asset/receipts/2026-12-17_1254aebcfd61.json": "d250eb7a833c1ec66c1c5e840e50e549bfef224e539d0224e6dfcc30131635e6",
+        "data/cross_asset/receipts/2026-12-18_d722d2e05f1b.json": "a07499784726feaacf530b2bfc566bcc08bc74041baa1c9a8deb61628cb59041",
         "data/ai_capital_cycle/ai_regime_latest.json": "7614bf197a7944a9695f09ee8d0cbc637f25b8fd4ef02de85e2cf12155a63a60",
         "data/ai_capital_cycle/canonical_segment_map.yaml": "e21be70a85473fd2d7c185b6a8c276f7266d5111142bc1a46a4928609b1d356c",
         "data/ai_capital_cycle/circular_finance_candidates.csv": "5801a917659c430654829d4d60a50944933d289958c0b1f606c2548a23d42b65",
@@ -24239,15 +24241,15 @@
         "data/ai_capital_cycle/segment_filing_accessions_latest.json": "f03243db385a2a6697026e7120eadd5327c009c717764ae5e56ac3b50a5745d8"
       },
       "missing_roots": [],
-      "manifest_sha256": "210f6c82b28c0108f2ae9feb897462e1babfe7eefc3d7c32b28edf677950ea47"
+      "manifest_sha256": "8f3be21505c9b01c795a734bc049767feec755bd33c5126c4f6eb92c0b861bb5"
     },
     "build_context": {
-      "head": "e78094ccb1f09b0bafca99a0263a2065ef65ca79",
+      "head": "bfdad58bb91fe875ce4244ab079c47ba470fe868",
       "branch": "main",
       "dirty": true,
       "status_entry_count": 8,
       "python": "3.12.16"
     }
   },
-  "build_receipt_sha256": "0305059f2ee550390716a0608c22b87b270ab49b5f62bf5a1e8348f086a62c0f"
+  "build_receipt_sha256": "d7e2c99442ba0c0e518d735c80de33f7dab0858fa1d4a9b60aca3f361624dab7"
 }
