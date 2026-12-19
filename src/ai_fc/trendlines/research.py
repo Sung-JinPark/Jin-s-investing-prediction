@@ -15,7 +15,7 @@ import threading
 from collections import OrderedDict, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from contextvars import ContextVar
+from contextvars import ContextVar, copy_context
 from copy import deepcopy
 from datetime import datetime, timedelta
 from itertools import islice
@@ -24,7 +24,7 @@ from typing import Any
 from urllib.parse import parse_qsl, unquote, urlsplit
 from zoneinfo import ZoneInfo
 
-from . import contracts as C, display as D, engine as E, storage as S
+from . import contracts as C, display as D, engine as E, packing, storage as S
 
 ROOT = Path("data/trendlines_research")
 CONTEXT = "user_authorized_public_html_research"
@@ -228,12 +228,14 @@ def _source_replayed(root: Path, archive: dict[str, Any], archive_sha256: str) -
 class _AuditRecord:
     """What the current audit has read: file digests, its roots' resolution and the registry."""
 
-    __slots__ = ("files", "roots", "registries")
+    __slots__ = ("files", "roots", "registries", "stored")
 
     def __init__(self):
         self.files: dict[str, tuple[str, int]] = {}
         self.roots: dict[str, Any] = {}
         self.registries: dict[str, dict[str, Any]] = {}
+        # Digests of files other artifacts are rebuilt from (see packing.hashed).
+        self.stored: dict[str, str] = {}
 
 
 @contextmanager
@@ -266,43 +268,59 @@ def _audited(verify):
     return audited
 
 
-def _read_hash(path: Path) -> tuple[bytes, str]:
-    data = path.read_bytes()
-    return data, hashlib.sha256(data).hexdigest()
+def _read_hash(path: Path) -> tuple[bytes | None, str, int]:
+    """packing.hashed(): a plain file is read and hashed; so are a packed one's stored bytes."""
+    record = _AUDIT.get()
+    return packing.hashed(path, record.stored if record is not None else None)
 
 
-def _audit_read(path: Path) -> tuple[bytes, str]:
+def _audit_read(path: Path) -> tuple[bytes | None, str, int]:
     """Read and hash a file, recording its digest for the rest of the current audit."""
-    data, digest = _read_hash(path)
+    data, digest, length = _read_hash(path)
     record = _AUDIT.get()
     if record is not None:
-        record.files[str(path)] = (digest, len(data))
-    return data, digest
+        record.files[str(path)] = (digest, length)
+    return data, digest, length
 
 
 def _audit_reads(paths):
     """(path, bytes, SHA256) of each path in order, read and hashed a few files ahead on threads.
 
     The same files are read and hashed as by _audit_read() in a loop, and each
-    digest is of the bytes yielded with it. A failed read is raised when its
-    path is reached, after the checks of every earlier file. At most
+    digest is of the bytes yielded with it. The bytes are None for a packed
+    artifact this process has already reconstructed from identical stored bytes;
+    _audit_data() restores them when a check needs them. A failed read is raised
+    when its path is reached, after the checks of every earlier file. At most
     AUDIT_READ_AHEAD + 1 files are held at once.
     """
     paths = iter(paths)
     record = _AUDIT.get()
     with ThreadPoolExecutor(AUDIT_READ_AHEAD) as pool:
-        pending = deque((path, pool.submit(_read_hash, path)) for path in islice(paths, AUDIT_READ_AHEAD))
+        def submit(path):
+            # The worker thread sees the current audit record.
+            return path, pool.submit(copy_context().run, _read_hash, path)
+
+        pending = deque(submit(path) for path in islice(paths, AUDIT_READ_AHEAD))
         try:
             while pending:
                 path, future = pending.popleft()
-                data, digest = future.result()
-                pending.extend((path_, pool.submit(_read_hash, path_)) for path_ in islice(paths, 1))
+                data, digest, length = future.result()
+                pending.extend(submit(following) for following in islice(paths, 1))
                 if record is not None:
-                    record.files[str(path)] = (digest, len(data))
+                    record.files[str(path)] = (digest, length)
                 yield path, data, digest
         finally:
             for _path, future in pending:
                 future.cancel()
+
+
+def _audit_data(path: Path, data: bytes | None, digest: str) -> bytes:
+    """The bytes _audit_reads() hashed, reconstructed now if it only yielded their digest."""
+    if data is None:
+        data = S.read_bytes(path)
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise C.TrendlinesError("research_artifact_changed_during_audit")
+    return data
 
 
 def _audit_digest(path: Path) -> tuple[str, int]:
@@ -310,8 +328,8 @@ def _audit_digest(path: Path) -> tuple[str, int]:
     record = _AUDIT.get()
     if record is not None and str(path) in record.files:
         return record.files[str(path)]
-    data, digest = _audit_read(path)
-    return digest, len(data)
+    _data, digest, length = _audit_read(path)
+    return digest, length
 
 
 def _audit_path(root: Path, relative: str) -> Path:
@@ -458,8 +476,8 @@ def _receipt_of(sha: str, length: int, receipt: dict[str, Any], asset: dict[str,
 
 def _write_raw(root: Path, receipt: dict[str, Any], raw: bytes) -> None:
     path = S.safe_path(root, receipt["raw_path"])
-    if path.is_file():
-        if path.read_bytes() != raw:
+    if S.is_file(path):
+        if S.read_bytes(path) != raw:
             raise C.TrendlinesError("research_immutable_raw_collision")
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -670,7 +688,7 @@ def verify(root: Path, *, replay: bool = True) -> dict[str, Any]:
     functions = _replay_functions() if cache is not None else ()
     try:
         pointer = _latest(root)
-        for path, _data, digest in _audit_reads(sorted((store / ROOT / "raw").glob("*.bin"))):
+        for path, _data, digest in _audit_reads(S.glob(store / ROOT / "raw", "*.bin")):
             if path.stem != digest:
                 raise C.TrendlinesError("research_original_raw_sha_mismatch")
         receipts, receipt_file_hashes = {}, {}
@@ -689,13 +707,13 @@ def verify(root: Path, *, replay: bool = True) -> dict[str, Any]:
                 raise C.TrendlinesError("research_receipt_binding_invalid")
             receipts[receipt["receipt_id"]] = receipt
             receipt_file_hashes[receipt["receipt_id"]] = receipt_sha
-        for path, data, file_sha in _audit_reads(sorted((store / ROOT / "snapshots").glob("*.json"))):
+        for path, data, file_sha in _audit_reads(S.glob(store / ROOT / "snapshots", "*.json")):
             evidence_key = ("research_archive", resolved, file_sha, CONTEXT, RIGHTS,
                             tuple(id(function) for function in functions)) if cache is not None else None
             bindings = cache._recall(evidence_key, functions) if cache is not None else None
             archive = None
             if bindings is None:
-                archive = _checked_bytes(data, path.name)
+                archive = _checked_bytes(_audit_data(path, data, file_sha), path.name)
                 asset = asset_definition(root, archive["asset_id"])
                 _archive_identity(archive, asset, path.name)
                 bindings = _archive_bindings(archive)
@@ -724,10 +742,10 @@ def verify(root: Path, *, replay: bool = True) -> dict[str, Any]:
             full_hit = cache is not None and cache._contains(key, functions)
             metadata_hit = metadata_key is not None and cache._contains(metadata_key, functions)
             if not full_hit and not metadata_hit:
-                raw = S.safe_path(root, receipt["raw_path"]).read_bytes()
+                raw = S.read_bytes(S.safe_path(root, receipt["raw_path"]))
                 if hashlib.sha256(raw).hexdigest() != receipt["raw_sha256"]:
                     raise C.TrendlinesError("research_original_raw_sha_mismatch")
-                archive = archive or _checked_bytes(data, path.name)
+                archive = archive or _checked_bytes(_audit_data(path, data, file_sha), path.name)
                 bars, meta, gaps = _prepare(raw, receipt, asset, archive["capture_asof"], config=archive["config"],
                                             allow_rejected_rows=archive["row_validation_policy"]["allow_rejected_rows"])
                 if bars != archive["bars"] or meta != archive["metadata"] or gaps != archive["gaps"]:
