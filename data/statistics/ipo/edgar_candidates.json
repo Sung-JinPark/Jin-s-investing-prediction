@@ -2,10 +2,10 @@
   "schema_version": 2,
   "dataset_id": "ipo_edgar_424b4_auto_classification_v1",
   "cadence": "weekly",
-  "checked_at": "2026-11-14T03:32:23+00:00",
-  "reviewed_through": "2026-11-07",
-  "window_start": "2026-11-08",
-  "window_end": "2026-11-14",
+  "checked_at": "2026-12-19T02:37:21+00:00",
+  "reviewed_through": "2026-11-14",
+  "window_start": "2026-11-15",
+  "window_end": "2026-12-19",
   "status": "current",
   "form": "424B4",
   "source": "sec_edgar_full_text_search",
@@ -23,13 +23,13 @@
   "historical_rows_locked": true,
   "allowed_update_scope": "current_era_rows_only_after_automatic_sec_prospectus_classification",
   "counts": {
-    "candidates": 37,
+    "candidates": 56,
     "already_in_cohort": 22,
     "pending_review": 0,
-    "new_decisions": 0,
-    "auto_included": 0,
-    "auto_excluded": 0,
-    "new_cohort_rows": 0
+    "new_decisions": 19,
+    "auto_included": 5,
+    "auto_excluded": 14,
+    "new_cohort_rows": 5
   },
   "errors": [],
   "candidates": [
@@ -791,6 +791,386 @@
       "already_in_cohort": false,
       "review_status": "auto_exclude",
       "decision_id": "326ffa35f77dd055526bffdba01d4a44523a7b207e09b83f70020505443ca16d",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "vVARDIS Holding AG",
+      "cik": "0001907709",
+      "accession": "0001140361-26-043938",
+      "filed_at": "2026-11-16",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1907709/000114036126043938/ny20076472x18_424b4.htm",
+      "ticker_hint": "VVVV",
+      "matched_keywords": [
+        "artificial intelligence",
+        "generative AI",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_include_core",
+      "decision_id": "7aef4104450a085edc1e8736cc0d4b9eef1a3d1439eb4383e728354af449d3cf",
+      "reason_codes": [
+        "eligible_initial_public_offering",
+        "ai_label_present_in_final_prospectus",
+        "user_directed_core_inclusion"
+      ]
+    },
+    {
+      "company": "WINDWARD BIO GROUP AG",
+      "cik": "0002145089",
+      "accession": "0001193125-26-461203",
+      "filed_at": "2026-11-16",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461203/d111653d424b4.htm",
+      "ticker_hint": "WWB",
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_include_core",
+      "decision_id": "63006a7be28758639c3a9873b87060e00af1075e9d67abd2bb07ed4ce52cad66",
+      "reason_codes": [
+        "eligible_initial_public_offering",
+        "ai_label_present_in_final_prospectus",
+        "user_directed_core_inclusion"
+      ]
+    },
+    {
+      "company": "Ocean Power Technologies, Inc.",
+      "cik": "0001378140",
+      "accession": "0001493152-26-051974",
+      "filed_at": "2026-11-16",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1378140/000149315226051974/form424b4.htm",
+      "ticker_hint": "OPTT",
+      "matched_keywords": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "f0edd8b568187587e4c3e0ad9ee840fbe6f5058cf636e0d329fae724ed9cc500",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "Medline Inc.",
+      "cik": "0002046386",
+      "accession": "0001193125-26-468586",
+      "filed_at": "2026-11-19",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2046386/000119312526468586/trident_iv_424b4.htm",
+      "ticker_hint": "MDLN",
+      "matched_keywords": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "11f529bb370a1fa4a04c60f9778e990b08a3a6eb581c18f6844377c4b3c8dd9a",
+      "reason_codes": [
+        "not_initial_public_offering"
+      ]
+    },
+    {
+      "company": "Anthropic, PBC",
+      "cik": "0002130357",
+      "accession": "0001628280-26-074944",
+      "filed_at": "2026-11-19",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "ticker_hint": "ANT",
+      "matched_keywords": [
+        "artificial intelligence",
+        "deep learning",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_include_core",
+      "decision_id": "80b340f07ae89afe46e3f91c6891189590d9a40b522801d59bd5fd5508514d15",
+      "reason_codes": [
+        "eligible_initial_public_offering",
+        "ai_label_present_in_final_prospectus",
+        "user_directed_core_inclusion"
+      ]
+    },
+    {
+      "company": "Yesway, Inc.",
+      "cik": "0001859836",
+      "accession": "0001104659-26-130740",
+      "filed_at": "2026-11-23",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1859836/000110465926130740/tm2629448-10_424b4.htm",
+      "ticker_hint": "YSWY",
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "54518db56aee0e10a99f1689f5bce5e22abe81dcc8c342e3dbe3625d987b5750",
+      "reason_codes": [
+        "not_initial_public_offering"
+      ]
+    },
+    {
+      "company": "Uptrend Holdings Ltd",
+      "cik": "0002046370",
+      "accession": "0001213900-26-124757",
+      "filed_at": "2026-11-30",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2046370/000121390026124757/ea0221953-30.htm",
+      "ticker_hint": null,
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "3dbc0ea5644cf0721ff3fc6635f97506b423c653a68469a2d7c9d84c3782ccd2",
+      "reason_codes": [
+        "not_initial_public_offering"
+      ]
+    },
+    {
+      "company": "Research Alliance Corp V",
+      "cik": "0002137779",
+      "accession": "0001193125-26-485374",
+      "filed_at": "2026-12-02",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526485374/d154414d424b4.htm",
+      "ticker_hint": null,
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_include_core",
+      "decision_id": "e700710e015e5b7f70dcfa3b2af2adcced38e84200a5eee7a3a33af6175b4091",
+      "reason_codes": [
+        "eligible_initial_public_offering",
+        "ai_label_present_in_final_prospectus",
+        "user_directed_core_inclusion",
+        "spac_or_blank_check_vehicle"
+      ]
+    },
+    {
+      "company": "Liftoff Mobile, Inc.",
+      "cik": "0001850351",
+      "accession": "0001193125-26-485715",
+      "filed_at": "2026-12-03",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1850351/000119312526485715/iron_ii_-_424b4.htm",
+      "ticker_hint": "LFTO",
+      "matched_keywords": [
+        "artificial intelligence",
+        "generative AI",
+        "machine learning",
+        "neural network"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "4dfb0c22034e6938a200a2a93f999c833a49487adc1463b41123710aabc62267",
+      "reason_codes": [
+        "not_initial_public_offering"
+      ]
+    },
+    {
+      "company": "Reformation Inc.",
+      "cik": "0001787117",
+      "accession": "0001628280-26-077078",
+      "filed_at": "2026-12-03",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1787117/000162828026077078/reformationinc-424b4.htm",
+      "ticker_hint": "REF",
+      "matched_keywords": [
+        "artificial intelligence",
+        "generative AI",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "17f1355a8442e122a930f9d507f2602aa9c4c41536d7bc97efae78e2c4471509",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "GeoVax Labs, Inc.",
+      "cik": "0000832489",
+      "accession": "0001185185-26-005817",
+      "filed_at": "2026-12-07",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/832489/000118518526005817/govx424b4120726.htm",
+      "ticker_hint": "GOVX",
+      "matched_keywords": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "66dc0a1a39c718173e24661e0ec6d9af36925c86dea9e2dbfd73b399b88df477",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "Our Bond, Inc.",
+      "cik": "0001756064",
+      "accession": "0001493152-26-055569",
+      "filed_at": "2026-12-07",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226055569/form424b4.htm",
+      "ticker_hint": "OBAI",
+      "matched_keywords": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "9cc837395d073786af467a7241659df9bd4e384e08f3bd0aa276326161d85ae8",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "Our Bond, Inc.",
+      "cik": "0001756064",
+      "accession": "0001493152-26-055572",
+      "filed_at": "2026-12-07",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226055572/form424b4.htm",
+      "ticker_hint": "OBAI",
+      "matched_keywords": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "d7af5e90750d4a9ebfbb3d4ad3bbfceddb2795c95c17af91a90c7ec2f3aaabb1",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "Arxis, Inc.",
+      "cik": "0002093536",
+      "accession": "0001193125-26-492185",
+      "filed_at": "2026-12-09",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2093536/000119312526492185/dec_2026_secondary_424b4.htm",
+      "ticker_hint": "ARXS",
+      "matched_keywords": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "b4da8b42cb43703c4a94d9527becb0770b0392859dd8c6d905db83d2b77e85cd",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "SOLV Energy, Inc.",
+      "cik": "0002065636",
+      "accession": "0001193125-26-492198",
+      "filed_at": "2026-12-09",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2065636/000119312526492198/d170170d424b4.htm",
+      "ticker_hint": "MWH",
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "e18a1edf6415d35a9699e7a44639149754e45786760f4fe9abbb4d4b210f63d2",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "PURPLE BIOTECH LTD.",
+      "cik": "0001614744",
+      "accession": "0001213900-26-127856",
+      "filed_at": "2026-12-09",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1614744/000121390026127856/ea0314890-424b4_purple.htm",
+      "ticker_hint": "PPBT",
+      "matched_keywords": [
+        "generative AI"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "181ee7914711bd9b165485176c63bfd1aae7afe44ece36f40f2144f32cfd71ae",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "AUDDIA INC.",
+      "cik": "0001554818",
+      "accession": "0001683168-26-009591",
+      "filed_at": "2026-12-16",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009591/auddia_424b4.htm",
+      "ticker_hint": "AUUD",
+      "matched_keywords": [
+        "artificial intelligence",
+        "generative AI",
+        "machine learning"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "9b983cdc916540ae58080cb7e5e406450e0b03b874c9881e73fa76f889852b1c",
+      "reason_codes": [
+        "not_initial_public_offering",
+        "already_public_or_follow_on"
+      ]
+    },
+    {
+      "company": "LIS Technologies Inc",
+      "cik": "0001973276",
+      "accession": "0001493152-26-057152",
+      "filed_at": "2026-12-17",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+      "ticker_hint": "LIS",
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_include_core",
+      "decision_id": "6a258863a598d2805928132eca1a8d6b4bfd30b114442ede86c8cd03fc8154b0",
+      "reason_codes": [
+        "eligible_initial_public_offering",
+        "ai_label_present_in_final_prospectus",
+        "user_directed_core_inclusion"
+      ]
+    },
+    {
+      "company": "TryHard Holdings Ltd",
+      "cik": "0002044241",
+      "accession": "0001493152-26-057514",
+      "filed_at": "2026-12-18",
+      "form": "424B4",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226057514/form424b4.htm",
+      "ticker_hint": "THH",
+      "matched_keywords": [
+        "artificial intelligence"
+      ],
+      "already_in_cohort": false,
+      "review_status": "auto_exclude",
+      "decision_id": "36caf7548f69233650d5cca3275dd7aea19905648f0b58c3ffcd152be850294b",
       "reason_codes": [
         "not_initial_public_offering",
         "already_public_or_follow_on"

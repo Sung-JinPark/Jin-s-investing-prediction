@@ -5,7 +5,7 @@
   "probability_space": "reference_only",
   "model_use": false,
   "official_forecast_input": false,
-  "as_of": "2026-11-14",
+  "as_of": "2026-12-19",
   "coverage": {
     "dotcom_years": [
       1995,
@@ -31,7 +31,7 @@
     "ai_broad_limit": "This is a reviewed market-narrative cohort, not a complete keyword census. It is intentionally broader than the AI-core minimum and should not be read as a pure-play count.",
     "ai_core_series": "Reviewed minimum count: final SEC 424B4, traditional U.S. exchange IPO, offer price at least USD 5, excluding ADRs, SPACs, REITs and direct listings; AI/ML product or compute infrastructure must be central to the prospectus summary",
     "ai_core_limit": "This is a conservative reviewed minimum, not a keyword census. A company that merely uses AI is excluded.",
-    "reviewed_through": "2026-11-14",
+    "reviewed_through": "2026-12-19",
     "excluded_2026_examples": "SharonAI was already public after a business combination; QumulusAI and Ionic Digital used direct listings. They are excluded from both traditional-IPO counts. Reformation is excluded because the public tracker rates it minimal AI usage.",
     "automation_policy": "sec_424b4_ai_label_v5",
     "automation_semantics": "SEC final 424B4 deterministic classification; every current-year actual IPO found by the registered AI keyword search is included in both the broad and core cohorts; structural follow-ons, mergers, and already-public issuers remain excluded"
@@ -207,7 +207,7 @@
     },
     {
       "year": 2026,
-      "through": "2026-11-14",
+      "through": "2026-12-19",
       "issuers": [
         {
           "name": "Rank One Computing",
@@ -446,6 +446,51 @@
           "basis": "SEC final prospectus: AI label + actual initial public offering; core under registered AI-label policy",
           "evidence_source_id": "SEC_AUTO_2044950_000162828026068563",
           "classification_decision_id": "81849cd0bf884d769ca873f8dab7f83ee96dc289c16b71c1e8882f7df9ea39e1"
+        },
+        {
+          "name": "vVARDIS Holding AG",
+          "ticker": "VVVV",
+          "dependency_tier": 5,
+          "core_member": true,
+          "basis": "SEC final prospectus: AI label + actual initial public offering; core under registered AI-label policy",
+          "evidence_source_id": "SEC_AUTO_1907709_000114036126043938",
+          "classification_decision_id": "7aef4104450a085edc1e8736cc0d4b9eef1a3d1439eb4383e728354af449d3cf"
+        },
+        {
+          "name": "WINDWARD BIO GROUP AG",
+          "ticker": "WWB",
+          "dependency_tier": 5,
+          "core_member": true,
+          "basis": "SEC final prospectus: AI label + actual initial public offering; core under registered AI-label policy",
+          "evidence_source_id": "SEC_AUTO_2145089_000119312526461203",
+          "classification_decision_id": "63006a7be28758639c3a9873b87060e00af1075e9d67abd2bb07ed4ce52cad66"
+        },
+        {
+          "name": "Anthropic, PBC",
+          "ticker": "ANT",
+          "dependency_tier": 5,
+          "core_member": true,
+          "basis": "SEC final prospectus: AI label + actual initial public offering; core under registered AI-label policy",
+          "evidence_source_id": "SEC_AUTO_2130357_000162828026074944",
+          "classification_decision_id": "80b340f07ae89afe46e3f91c6891189590d9a40b522801d59bd5fd5508514d15"
+        },
+        {
+          "name": "Research Alliance Corp V",
+          "ticker": "RACV",
+          "dependency_tier": 5,
+          "core_member": true,
+          "basis": "SEC final prospectus: AI label + actual initial public offering; core under registered AI-label policy",
+          "evidence_source_id": "SEC_AUTO_2137779_000119312526485374",
+          "classification_decision_id": "e700710e015e5b7f70dcfa3b2af2adcced38e84200a5eee7a3a33af6175b4091"
+        },
+        {
+          "name": "LIS Technologies Inc",
+          "ticker": "LIS",
+          "dependency_tier": 5,
+          "core_member": true,
+          "basis": "SEC final prospectus: AI label + actual initial public offering; core under registered AI-label policy",
+          "evidence_source_id": "SEC_AUTO_1973276_000149315226057152",
+          "classification_decision_id": "6a258863a598d2805928132eca1a8d6b4bfd30b114442ede86c8cd03fc8154b0"
         }
       ]
     }
@@ -652,8 +697,8 @@
       "unit": "count",
       "scale": "log1p",
       "description": "닷컴기의 인터넷 IPO와 현재의 AI 표방 신규 IPO를 함께 봅니다. 현재 광의선은 SEC 공모 문서에 AI 키워드가 있고 실제 신규 IPO인 운영회사·SPAC을 모두 포함하며, 핵심선도 같은 AI 표방 신규 IPO 전체를 반영합니다.",
-      "caveat": "현재 광의 27건은 AI 표방 여부를 넓게 포착한 관심도 지표라 닷컴기의 Ritter 전통 IPO 정의와 완전히 같은 모집단은 아닙니다. SPAC도 포함합니다. 현재 핵심선은 사용자 지정 AI 표방 기준으로 분류되어 과거의 엄격한 사업 중요도 기준과 직접 비교할 때 이 정의 차이를 함께 봐야 합니다. SK하이닉스 NASDAQ ADS 사건을 더한 영향 포함 값은 28건이며, 세로축은 log(1+x)입니다.",
-      "insight": "SEC 공모 문서에서 AI를 표방한 신규 IPO는 2026-11-14까지 27건이고 NASDAQ ADS를 포함한 자본시장 사건 진단치는 28입니다.",
+      "caveat": "현재 광의 32건은 AI 표방 여부를 넓게 포착한 관심도 지표라 닷컴기의 Ritter 전통 IPO 정의와 완전히 같은 모집단은 아닙니다. SPAC도 포함합니다. 현재 핵심선은 사용자 지정 AI 표방 기준으로 분류되어 과거의 엄격한 사업 중요도 기준과 직접 비교할 때 이 정의 차이를 함께 봐야 합니다. SK하이닉스 NASDAQ ADS 사건을 더한 영향 포함 값은 33건이며, 세로축은 log(1+x)입니다.",
+      "insight": "SEC 공모 문서에서 AI를 표방한 신규 IPO는 2026-12-19까지 32건이고 NASDAQ ADS를 포함한 자본시장 사건 진단치는 33입니다.",
       "source_ids": [
         "RITTER_INTERNET_IPO_2025",
         "RC_AI_MARKET_2024",
@@ -726,8 +771,8 @@
             },
             {
               "period": 36,
-              "date": "2026-11-14",
-              "value": 27
+              "date": "2026-12-19",
+              "value": 32
             }
           ]
         },
@@ -753,8 +798,8 @@
             },
             {
               "period": 36,
-              "date": "2026-11-14",
-              "value": 28
+              "date": "2026-12-19",
+              "value": 33
             }
           ]
         },
@@ -780,8 +825,8 @@
             },
             {
               "period": 36,
-              "date": "2026-11-14",
-              "value": 23
+              "date": "2026-12-19",
+              "value": 28
             }
           ]
         }
@@ -804,8 +849,8 @@
         },
         {
           "period": "2026 YTD",
-          "label": "Rank One Computing · Cerebras Systems · VIDA Global · Csquare · Standard Nuclear · Orion180 Insurance Group Inc. · Londian Wason New Energy Tech Inc. · Rainier Acquisition Corp · Electra Therapeutics, Inc. · SunScout Holding Ltd · Karman Line Acquisition Corp. · Lyntris Inc. · JATT III Acquisition Corp · Haymaker Acquisition Corp V · RUI Holdings Inc · Accelevation Holdings Corp. · Southport Acquisition Corp. II · Pine Tree Acquisition Corp. · Retension Pharmaceuticals, Inc. · Amaero Inc. · Iambic Therapeutics, Inc. · CITY THERAPEUTICS, INC. · Lycia Therapeutics, Inc. · SPACCircle Acquisition Corp. · Aspen Neuroscience, Inc. · BHAV Acquisition Corp II · Bambusa Therapeutics, Inc. + SK hynix SKHY(NASDAQ ADS)",
-          "value": "AI 표방 신규 IPO 27 · ADS 영향 포함 28 · 핵심 23"
+          "label": "Rank One Computing · Cerebras Systems · VIDA Global · Csquare · Standard Nuclear · Orion180 Insurance Group Inc. · Londian Wason New Energy Tech Inc. · Rainier Acquisition Corp · Electra Therapeutics, Inc. · SunScout Holding Ltd · Karman Line Acquisition Corp. · Lyntris Inc. · JATT III Acquisition Corp · Haymaker Acquisition Corp V · RUI Holdings Inc · Accelevation Holdings Corp. · Southport Acquisition Corp. II · Pine Tree Acquisition Corp. · Retension Pharmaceuticals, Inc. · Amaero Inc. · Iambic Therapeutics, Inc. · CITY THERAPEUTICS, INC. · Lycia Therapeutics, Inc. · SPACCircle Acquisition Corp. · Aspen Neuroscience, Inc. · BHAV Acquisition Corp II · Bambusa Therapeutics, Inc. · vVARDIS Holding AG · WINDWARD BIO GROUP AG · Anthropic, PBC · Research Alliance Corp V · LIS Technologies Inc + SK hynix SKHY(NASDAQ ADS)",
+          "value": "AI 표방 신규 IPO 32 · ADS 영향 포함 33 · 핵심 28"
         },
         {
           "period": "역사 맥락",
@@ -2043,6 +2088,71 @@
       "row_count": 1,
       "raw_sha256": "0790b2f3179dcb18f582b24c7005868328717aa87244345f1000bfd7a1c9dbc1",
       "vintage": "SEC_accession_0001628280-26-068563"
+    },
+    {
+      "series_id": "SEC_AUTO_1907709_000114036126043938",
+      "title": "vVARDIS Holding AG final IPO prospectus",
+      "provider": "U.S. Securities and Exchange Commission",
+      "unit": "filing",
+      "native_frequency": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1907709/000114036126043938/ny20076472x18_424b4.htm",
+      "available_at": "2026-11-16T00:00:00Z",
+      "latest_observation": "2026-11-16",
+      "row_count": 1,
+      "raw_sha256": "5d5bcf763b2c8426fec30cfd28d1df82f78387a1aab42b854eb0809a72d48943",
+      "vintage": "SEC_accession_0001140361-26-043938"
+    },
+    {
+      "series_id": "SEC_AUTO_2145089_000119312526461203",
+      "title": "WINDWARD BIO GROUP AG final IPO prospectus",
+      "provider": "U.S. Securities and Exchange Commission",
+      "unit": "filing",
+      "native_frequency": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461203/d111653d424b4.htm",
+      "available_at": "2026-11-16T00:00:00Z",
+      "latest_observation": "2026-11-16",
+      "row_count": 1,
+      "raw_sha256": "c7be48f4d475d5db67cd619df2286b02a91c9537c717179398f360dc187e056e",
+      "vintage": "SEC_accession_0001193125-26-461203"
+    },
+    {
+      "series_id": "SEC_AUTO_2130357_000162828026074944",
+      "title": "Anthropic, PBC final IPO prospectus",
+      "provider": "U.S. Securities and Exchange Commission",
+      "unit": "filing",
+      "native_frequency": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "available_at": "2026-11-19T00:00:00Z",
+      "latest_observation": "2026-11-19",
+      "row_count": 1,
+      "raw_sha256": "0e7870da92efe6c2e4cfd74ac38797ff72819092126d394fcddc643a5101695e",
+      "vintage": "SEC_accession_0001628280-26-074944"
+    },
+    {
+      "series_id": "SEC_AUTO_2137779_000119312526485374",
+      "title": "Research Alliance Corp V final IPO prospectus",
+      "provider": "U.S. Securities and Exchange Commission",
+      "unit": "filing",
+      "native_frequency": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526485374/d154414d424b4.htm",
+      "available_at": "2026-12-02T00:00:00Z",
+      "latest_observation": "2026-12-02",
+      "row_count": 1,
+      "raw_sha256": "2e81f485822bdb3fc78a11b3e4b1fb2c2c2556d6696cdaa86dca9570b3e0590d",
+      "vintage": "SEC_accession_0001193125-26-485374"
+    },
+    {
+      "series_id": "SEC_AUTO_1973276_000149315226057152",
+      "title": "LIS Technologies Inc final IPO prospectus",
+      "provider": "U.S. Securities and Exchange Commission",
+      "unit": "filing",
+      "native_frequency": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+      "available_at": "2026-12-17T00:00:00Z",
+      "latest_observation": "2026-12-17",
+      "row_count": 1,
+      "raw_sha256": "587c95e2a32a5f9cbc603da23b9c509e0a69eee9757979a1934fdd449fc9ac2e",
+      "vintage": "SEC_accession_0001493152-26-057152"
     }
   ]
 }
