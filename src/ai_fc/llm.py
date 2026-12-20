@@ -398,27 +398,40 @@ def research_batch(client: anthropic.Anthropic,
     return [s.result() for s in states]
 
 
-def reconcile_research_batches(client: anthropic.Anthropic, journal_path) -> list[tuple[str, Usage]]:
+def reconcile_research_batches(client: anthropic.Anthropic, journal_path, *,
+                               min_age_seconds: float | None = None) -> list[tuple[str, Usage]]:
     """저널에 제출만 있고 정산이 없는 배치(대기 중 프로세스가 죽은 경우)의 청구분을 회수한다.
 
-    끝난 배치만 정산한다 — 아직 도는 배치는 다음 실행으로 미룬다. 반환: (question_id, Usage).
+    제출 후 min_age_seconds(기본: 대기 상한 + 1시간)가 지난 배치만 고아로 본다 — 그보다
+    어린 배치는 다른 실행이 아직 회수 중일 수 있다. 끝난 배치만 정산하고, 아직 도는 배치는
+    다음 실행으로 미룬다. 반환: (question_id, Usage).
     """
+    from datetime import datetime, timezone
     from pathlib import Path
     p = Path(journal_path)
     if not p.exists():
         return []
-    submitted: dict[str, str] = {}
+    if min_age_seconds is None:
+        min_age_seconds = config.RESEARCH_BATCH_ORPHAN_AGE_SECONDS
+    now = datetime.now(timezone.utc)
+    submitted: dict[str, tuple[str, str]] = {}
     for line in p.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
         if row.get("event") == "submitted":
-            submitted[row["batch_id"]] = row.get("question_id", "")
+            submitted[row["batch_id"]] = (row.get("question_id", ""), row.get("ts", ""))
         elif row.get("event") == "settled":
             submitted.pop(row.get("batch_id"), None)
     model = config.RESEARCH_MODEL
     out: list[tuple[str, Usage]] = []
-    for batch_id, question_id in submitted.items():
+    for batch_id, (question_id, ts) in submitted.items():
+        try:
+            age = (now - datetime.fromisoformat(ts)).total_seconds()
+        except (TypeError, ValueError):
+            age = float("inf")  # 시각이 없거나 깨진 행은 오래된 것으로 본다
+        if age < min_age_seconds:
+            continue
         batch = _with_retries(lambda: client.messages.batches.retrieve(batch_id))
         if batch.processing_status != "ended":
             continue

@@ -239,7 +239,7 @@ def _orphan_client(input_tokens: int):
 
 def _write_orphan_journal(repo: Path) -> Path:
     import json
-    journal = repo / "db" / "research_batches.jsonl"
+    journal = Path(config.RESEARCH_BATCH_JOURNAL)  # conftest 가 임시 경로로 돌려 둔다
     journal.parent.mkdir(parents=True, exist_ok=True)
     journal.write_text(json.dumps({"event": "submitted", "batch_id": "msgbatch_dead",
                                    "question_id": "q-old"}) + "\n", encoding="utf-8")

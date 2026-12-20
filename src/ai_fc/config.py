@@ -142,6 +142,14 @@ RESEARCH_BATCH_POLL_SECONDS = float(os.environ.get("AI_FC_RESEARCH_BATCH_POLL_SE
 RESEARCH_BATCH_MAX_WAIT_SECONDS = float(
     os.environ.get("AI_FC_RESEARCH_BATCH_MAX_WAIT_SECONDS", str(6 * 3600)))
 BATCH_TOKEN_PRICE_FACTOR = 0.5  # Pricing 문서: 배치는 입력·출력(캐시 포함) 50%, 웹검색 요금은 그대로
+# 배치 저널 — 기계 단위 고정 경로. 예약 작업은 회차마다 새 worktree 에서 돌므로 worktree 안
+# (db/)에 두면 다음 실행이 고아 배치를 못 본다. API 키 파일과 같은 ~/.ai_fc/ 에 둔다.
+RESEARCH_BATCH_JOURNAL = Path(os.environ.get(
+    "AI_FC_RESEARCH_BATCH_JOURNAL", str(Path.home() / ".ai_fc" / "research_batches.jsonl")))
+# 고아 판정 나이: 살아 있는 실행은 대기 상한 안에 회수하거나 취소·정산한다. 그보다 1시간
+# 더 지난 미정산 배치만 고아로 본다 — worktree 가 달라 잠금을 공유하지 않는 동시 실행이
+# 회수 중인 배치를 이중 청구하지 않게.
+RESEARCH_BATCH_ORPHAN_AGE_SECONDS = RESEARCH_BATCH_MAX_WAIT_SECONDS + 3600
 REASONING_MAX_TOKENS = int(os.environ.get("AI_FC_REASONING_MAX_TOKENS", "16000"))
 
 # ── 예산 (USD) ────────────────────────────────────────────────────

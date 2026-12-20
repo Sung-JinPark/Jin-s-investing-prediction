@@ -11,7 +11,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from types import SimpleNamespace
 
 import pytest
@@ -200,11 +200,15 @@ def test_reconcile_bills_ended_orphans_once_and_skips_running_batches(tmp_path):
         {"event": "submitted", "batch_id": "msgbatch_running", "question_id": "q-run"},
         {"event": "submitted", "batch_id": "msgbatch_done", "question_id": "q-done"},
         {"event": "settled", "batch_id": "msgbatch_done", "question_id": "q-done"},
+        # 방금 제출된 배치 — 다른 실행(다른 worktree)이 아직 회수 중일 수 있어 건드리지 않는다
+        {"event": "submitted", "batch_id": "msgbatch_young", "question_id": "q-young",
+         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")},
     ]
     journal.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
 
     class Orphans:
         def retrieve(self, batch_id):
+            assert batch_id != "msgbatch_young"
             status = "in_progress" if batch_id == "msgbatch_running" else "ended"
             return SimpleNamespace(id=batch_id, processing_status=status)
 

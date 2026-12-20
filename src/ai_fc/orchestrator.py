@@ -156,7 +156,7 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
         raise PreflightError(provider_block)
 
     budget = PipelineBudget(limit_usd=budget_usd)
-    batch_journal = root / "db" / "research_batches.jsonl"
+    batch_journal = Path(config.RESEARCH_BATCH_JOURNAL)
     if requested_provider == "anthropic":
         api_key = config.get_api_key()
         if not api_key:
@@ -181,7 +181,7 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
     cost_ledger = root / "calibration" / "cost_log.csv"
 
     with _lock(root / "db" / ".ai_fc.lock"):
-        # ── 고아 배치 정산 (잠금 안 — 다른 실행이 아직 회수 중인 배치를 이중 청구하지 않게) ──
+        # ── 고아 배치 정산 — 대기 상한+1시간이 지난 미정산 배치만 (회수 중인 배치 이중 청구 방지) ──
         if requested_provider == "anthropic" and batch_journal.exists():
             _settle_orphan_batches(conn, root, official_provider, batch_journal)
             monthly = queries.month_cost(conn, now.year, now.month)
