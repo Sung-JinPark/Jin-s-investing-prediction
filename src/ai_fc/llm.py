@@ -157,6 +157,12 @@ def research_call(client: anthropic.Anthropic, system: str, user: str,
                 tools=[{"type": "web_search_20260209", "name": "web_search",
                         "max_uses": search_limit}],
                 messages=messages,
+                # 자동 캐싱 (2026-12-21). 서버 측 검색 루프는 반복마다 누적 맥락(검색 결과
+                # 포함)을 입력으로 다시 읽는다 — 캐시가 없으면 그걸 매번 정가로 낸다(원장
+                # 2026-09-11~11-14: 리서치 호출당 입력 ~17만 토큰, cached 0, 입력이 지출의 75%).
+                # 요청에 캐싱이 켜져 있으면 서버가 도구 결과 뒤에 5분 캐시 쓰기를 끼워 넣어
+                # 다음 반복·pause_turn 재개가 0.1x 로 읽는다. 모델·프롬프트·출력은 그대로다.
+                cache_control={"type": "ephemeral"},
             ))
             u = _usage_of(resp, model)
             total = Usage(total.input_tokens + u.input_tokens,
