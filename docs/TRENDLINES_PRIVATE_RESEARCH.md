@@ -49,12 +49,21 @@ HOLD without its exact source. Collection attempts do not imply that every
 source succeeded: errors retain the last verified personal chart and are shown
 with its original acquisition date and current missing-session status.
 
-Opening the trendline page on the published website or the companion's local
-preview automatically checks `http://127.0.0.1:8878`. Select an asset to see its
-available price, date, chart and nearest upper and lower boundaries. There is
-no separate connection button or file-opening step. Source metadata is available
-under **자료 정보**. The distance percentages compare a boundary with the
-displayed observation price; they are not forecast probabilities.
+The [local chart](http://127.0.0.1:8878/#trendlines/nasdaq) reads the companion
+directly. On GitHub Pages, **이 PC의 자동 추세선 연결** requests access to that
+same read-only service. Browsers that report an existing permission reconnect
+automatically. Browsers without a permission query reuse a successful connection
+within the current page. Until a response passes validation, Pages keeps the
+public widget visible. Only a fixed public symbol, interval and display settings
+go to the widget. Saved drawings belong to the origin where they were created.
+
+Each new chart opens at the latest session with all eligible automatic lines,
+the 200-session simple moving average and Bollinger bands (20, 2). Changing a
+filter or hiding an indicator lasts through background updates in that view.
+The public ESI fallback requests 20, 60, 120 and 200 **bars** at the selected
+interval. The Bitcoin fallback requests TradingView's moving average ribbon,
+linear regression and Bollinger bands. The personal trendlines require the
+companion's validated snapshots.
 
 Each asset has two graphs. **전체 추세선** uses every validated daily candle in
 the available capture and shows its actual first and last dates and candle

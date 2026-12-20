@@ -101,6 +101,32 @@ def test_supplement_poll_is_scoped_and_never_clears_base(tmp_path,fixture,comple
     assert out['requests']==[{'url':'http://127.0.0.1:8878/api/private-trendlines/bitcoin/long-boundaries','method':'GET','credentials':'omit'}]
 
 
+def test_transient_connection_loss_preserves_only_verified_matching_overlays(tmp_path, fixture):
+    out = run(tmp_path, local_browser_stub() + setup(fixture) + r'''
+(async()=>{
+  TREND_LOCAL_ENABLED=false;
+  const session=bindTrendLocalConnection(root,{asset:'bitcoin'});await Promise.resolve();
+  TREND_PRIVATE_DETAILS.set('bitcoin',f.current);TREND_FULL_DETAILS.set('bitcoin',f.full);
+  const base=await parseTrendRepresentativeTransport(f.raw_v,f.current,f.full);
+  const extra=await parseTrendLongTransport(f.raw_long,f.current,f.full,base);
+  TREND_REPRESENTATIVE_DETAILS.set('bitcoin',base);TREND_LONG_DETAILS.set('bitcoin',extra);
+  session.representativeMounted=true;session.longMounted=true;TREND_LOCAL_ENABLED=true;
+  const lines=current=>trendRepresentativeAnalysis(current,f.full,'linear').lines.length;
+  const before=lines(f.current);
+  globalThis.fetch=async()=>{throw new TypeError('offline')};
+  await refreshTrendRepresentativeSession(session);await session.longPending;
+  const kept=lines(f.current),phase=session.phase,wrong=lines({...f.current,snapshot_id:'new'});
+  globalThis.fetch=async()=>response('{}');
+  await refreshTrendLongSession(session);
+  const badLong=TREND_LONG_DETAILS.has('bitcoin');
+  await refreshTrendRepresentativeSession(session);stopTrendLocalSession();
+  process.stdout.write(JSON.stringify({before,kept,phase,wrong,badLong,badBase:lines(f.current)}));
+})();''')
+    assert out['before'] >= 3 and out['kept'] == out['before']
+    assert out['phase'] == 'offline' and out['wrong'] == 0
+    assert not out['badLong'] and out['badBase'] == 0
+
+
 def test_mag7_is_hidden_without_changing_registered_source_catalog(tmp_path):
     out=run(tmp_path,"process.stdout.write(JSON.stringify({registered:TREND_ASSETS.length,visible:TREND_VISIBLE_ASSETS.map(p=>p[0])}));")
     assert out['registered']==11 and out['visible']==['kospi','samsung','sk-hynix','nasdaq','sp500','dow','soxx','nvidia','micron','bitcoin']

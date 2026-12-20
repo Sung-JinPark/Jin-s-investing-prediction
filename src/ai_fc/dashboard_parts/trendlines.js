@@ -51,6 +51,7 @@ const TREND_CHART_VIEWS=new Map();
 const TREND_MANUAL_STATES=new Map(),TREND_MANUAL_VIEWS=new Map();
 const TREND_MANUAL_LIMIT=100,TREND_MANUAL_STORAGE_PREFIX='jins-trendlines-drawings-v1:';
 let TREND_LOCAL_ENABLED=readTrendLocalPreference(),TREND_LOCAL_SESSION=null,TREND_LOCAL_EPOCH=0;
+let TREND_LOCAL_CONFIRMED=false;
 function readTrendLocalPreference(){return ['https://sung-jinpark.github.io','http://127.0.0.1:8878'].includes(globalThis.location?.origin);}
 function trendLocalVisible(){return typeof document==='undefined'||document.visibilityState!=='hidden';}
 function trendLocalCurrent(session,sequence=session.sequence){return TREND_LOCAL_SESSION===session&&session.epoch===TREND_LOCAL_EPOCH&&session.active&&session.root.isConnected&&sequence===session.sequence&&TREND_LOCAL_ENABLED;}
@@ -88,7 +89,16 @@ function paintTrendLocalStatus(session){
   if(empty)empty.innerHTML=trendEmptyMarkup(session.assetId,session.phase);
 }
 function pauseTrendLocalSession(session){clearTimeout(session.timer);session.timer=null;session.sequence++;session.controller?.abort();session.fullSequence=(session.fullSequence||0)+1;session.fullController?.abort();session.criticalSequence=(session.criticalSequence||0)+1;session.criticalController?.abort();session.representativeSequence=(session.representativeSequence||0)+1;session.representativeController?.abort();session.longSequence=(session.longSequence||0)+1;session.longController?.abort();}
-function stopTrendLocalSession(){const session=TREND_LOCAL_SESSION;if(!session)return;session.active=false;pauseTrendLocalSession(session);document.removeEventListener('visibilitychange',session.visibility);window.removeEventListener('pagehide',session.unload);TREND_LOCAL_SESSION=null;TREND_LOCAL_EPOCH++;}
+function stopTrendLocalSession(){
+  const session=TREND_LOCAL_SESSION;
+  TREND_LOCAL_EPOCH++;
+  if(!session)return;
+  session.active=false;pauseTrendLocalSession(session);
+  document.removeEventListener('visibilitychange',session.visibility);
+  window.removeEventListener('pagehide',session.unload);
+  window.removeEventListener('pageshow',session.restore);
+  TREND_LOCAL_SESSION=null;
+}
 function scheduleTrendLocalRefresh(session,delay=60000){if(!trendLocalCurrent(session)||!trendLocalVisible())return;clearTimeout(session.timer);session.timer=setTimeout(()=>refreshTrendLocalSession(session),delay);}
 async function refreshTrendLocalSession(session){
   if(!trendLocalCurrent(session)||!trendLocalVisible())return;
@@ -110,7 +120,10 @@ async function refreshTrendLocalSession(session){
     const changed=current?.content_hash!==incoming.content_hash;
     TREND_PRIVATE_DETAILS.set(session.assetId,incoming);
     session.phase=row.stale||row.error?'stale':'connected';
-    if(changed)session.onData();
+    // A repeat visit can receive the exact same verified snapshot while a
+    // public widget is still mounted. It still needs its first private paint.
+    if(session.publicPreview)TREND_LOCAL_CONFIRMED=true;
+    if(changed||session.publicPreview)session.onData();
   })().catch(error=>{
     if(!trendLocalCurrent(session,sequence))return;
     const validation=!(error instanceof TypeError||error.name==='AbortError')&&/기준|검수|무결성|형식|올바|제한|계산|이전|자산|내용/.test(String(error.message));
@@ -120,7 +133,7 @@ async function refreshTrendLocalSession(session){
     if(session.inflight===pending)session.inflight=null;
     if(!session.active||TREND_LOCAL_SESSION!==session)return;
     paintTrendLocalStatus(session);const resume=session.resumePending;session.resumePending=false;scheduleTrendLocalRefresh(session,resume?0:60000);
-    if(session.fullMounted&&trendLocalVisible()){refreshTrendFullSession(session);if(session.representativeMounted)refreshTrendRepresentativeSession(session);else refreshTrendCriticalSession(session);}
+    if(session.fullMounted&&trendLocalVisible()&&['connected','stale'].includes(session.phase)){refreshTrendFullSession(session);if(session.representativeMounted)refreshTrendRepresentativeSession(session);else refreshTrendCriticalSession(session);}
   });
   session.inflight=pending;paintTrendLocalStatus(session);return pending;
 }
@@ -132,10 +145,14 @@ function bindTrendLocalConnection(root,initial,reuse=null){
     session={assetId,initial,root,epoch:++TREND_LOCAL_EPOCH,active:true,sequence:0,inflight:null,controller:null,timer:null,row:null,resumePending:false,phase:TREND_LOCAL_ENABLED?'checking':'idle'};
     TREND_LOCAL_SESSION=session;
     session.visibility=()=>{if(!session.active||!TREND_LOCAL_ENABLED)return;if(!trendLocalVisible()){pauseTrendLocalSession(session);session.phase='paused';paintTrendLocalStatus(session);}else if(TREND_LOCAL_ENABLED)refreshTrendLocalSession(session);};
-    session.unload=()=>stopTrendLocalSession();document.addEventListener('visibilitychange',session.visibility);window.addEventListener('pagehide',session.unload);
+    session.unload=event=>{if(event?.persisted)pauseTrendLocalSession(session);else stopTrendLocalSession();};
+    session.restore=event=>{if(event.persisted&&trendLocalVisible()&&!session.inflight)session.visibility();};
+    document.addEventListener('visibilitychange',session.visibility);
+    window.addEventListener('pagehide',session.unload);
+    window.addEventListener('pageshow',session.restore);
     Promise.resolve().then(()=>{if(TREND_LOCAL_ENABLED&&trendLocalCurrent(session))refreshTrendLocalSession(session);});
   }
-  session.root=root;session.initial=initial;session.onData=()=>renderTrendlinePage(initial,null,session);
+  session.root=root;session.initial=initial;session.publicPreview=false;session.onData=()=>renderTrendlinePage(initial,null,session);
   paintTrendLocalStatus(session);return session;
 }
 async function parseTrendPrivateImport(raw,assetId){
@@ -464,12 +481,27 @@ async function parseTrendRepresentativeTransport(raw,current,full){
   const body=await validateTrendRepresentative(trendUniqueJson(envelope.payload_json),current,full);if(body.snapshot_id!==envelope.snapshot_id)throw new Error('대표 추세선의 snapshot 기준이 다릅니다');
   Object.defineProperty(body,TREND_REPRESENTATIVE_PROOF,{value:{source:current.snapshot_id,sourceHash:current.content_hash,full:full.snapshot_id,manifest:full.critical_manifest_sha256,payload:envelope.payload_sha256}});return body;
 }
+// Only a failed connection may retain an already verified overlay. A bad
+// response or a mismatched source still invalidates the line immediately.
+class TrendOfflineError extends Error {}
+async function readTrendOverlay(url,options){
+  let response;
+  try{response=await fetch(url,options);}
+  catch(error){throw new TrendOfflineError('추세선 연결 지연',{cause:error});}
+  return readTrendLocalResponse(response,524288);
+}
+function trendOverlayOffline(error,session){
+  if(!(error instanceof TrendOfflineError)&&error.name!=='AbortError')return false;
+  session.phase='offline';
+  paintTrendLocalStatus(session);
+  return true;
+}
 async function refreshTrendRepresentativeSession(session){
   const current=TREND_PRIVATE_DETAILS.get(session.assetId),full=TREND_FULL_DETAILS.get(session.assetId);if(!session.representativeMounted||!current||!full||full.source_snapshot_id!==current.snapshot_id||!trendLocalCurrent(session)||!trendLocalVisible())return;
   const key=current.snapshot_id+'|'+full.snapshot_id;if(session.representativePending&&session.representativeSource===key)return session.representativePending;
   session.representativeController?.abort();const controller=new AbortController(),sequence=(session.representativeSequence||0)+1;session.representativeSequence=sequence;session.representativeController=controller;session.representativeSource=key;let changed=false;
   const deadline=setTimeout(()=>controller.abort(),60000),options={method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',targetAddressSpace:'loopback',signal:controller.signal},active=()=>trendLocalCurrent(session)&&session.representativeSequence===sequence&&!controller.signal.aborted&&TREND_PRIVATE_DETAILS.get(session.assetId)?.snapshot_id===current.snapshot_id&&TREND_FULL_DETAILS.get(session.assetId)?.snapshot_id===full.snapshot_id;
-  const pending=(async()=>{const body=await parseTrendRepresentativeTransport(await readTrendLocalResponse(await fetch(TREND_LOCAL_BASE+session.assetId+'/representative',options),524288),current,full);if(!active())return;changed=TREND_REPRESENTATIVE_DETAILS.get(session.assetId)?.snapshot_id!==body.snapshot_id;TREND_REPRESENTATIVE_DETAILS.set(session.assetId,body);session.representativeError=null;})().catch(error=>{if(!trendLocalCurrent(session)||session.representativeSequence!==sequence)return;changed=TREND_REPRESENTATIVE_DETAILS.delete(session.assetId);session.representativeError=String(error.message||error);}).finally(()=>{clearTimeout(deadline);if(session.representativePending===pending)session.representativePending=null;if(changed&&trendLocalCurrent(session)&&session.representativeSequence===sequence)session.onRepresentativeData?.();if(trendLocalCurrent(session)&&session.representativeSequence===sequence)refreshTrendLongSession(session);});session.representativePending=pending;return pending;
+  const pending=(async()=>{const body=await parseTrendRepresentativeTransport(await readTrendOverlay(TREND_LOCAL_BASE+session.assetId+'/representative',options),current,full);if(!active())return;changed=TREND_REPRESENTATIVE_DETAILS.get(session.assetId)?.snapshot_id!==body.snapshot_id;TREND_REPRESENTATIVE_DETAILS.set(session.assetId,body);session.representativeError=null;})().catch(error=>{if(!trendLocalCurrent(session)||session.representativeSequence!==sequence)return;if(!trendOverlayOffline(error,session))changed=TREND_REPRESENTATIVE_DETAILS.delete(session.assetId);session.representativeError=String(error.message||error);}).finally(()=>{clearTimeout(deadline);if(session.representativePending===pending)session.representativePending=null;if(changed&&trendLocalCurrent(session)&&session.representativeSequence===sequence)session.onRepresentativeData?.();if(trendLocalCurrent(session)&&session.representativeSequence===sequence)refreshTrendLongSession(session);});session.representativePending=pending;return pending;
 }
 function trendLongNear(a,b){return typeof a==='number'&&Number.isFinite(a)&&typeof b==='number'&&Number.isFinite(b)&&Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*1e-10);}
 function trendLongTime(value){const stamp=Date.parse(value);if(!Number.isFinite(stamp))throw new Error('장기선 공개 시각이 올바르지 않습니다');return BigInt(stamp)*1000000n+BigInt((String(value).match(/\.(\d+)(?:Z|[+-]\d{2}:\d{2})$/)?.[1]||'').padEnd(9,'0').slice(3,9)||'0');}
@@ -563,7 +595,7 @@ async function refreshTrendLongSession(session){
   session.longController?.abort();const controller=new AbortController(),sequence=(session.longSequence||0)+1;session.longSequence=sequence;session.longController=controller;session.longSource=key;let changed=false;
   const active=()=>trendLocalCurrent(session)&&session.longSequence===sequence&&!controller.signal.aborted&&TREND_PRIVATE_DETAILS.get(session.assetId)?.snapshot_id===current.snapshot_id&&TREND_FULL_DETAILS.get(session.assetId)?.snapshot_id===full.snapshot_id&&TREND_REPRESENTATIVE_DETAILS.get(session.assetId)?.snapshot_id===representative.snapshot_id;
   const deadline=setTimeout(()=>controller.abort(),60000),options={method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',targetAddressSpace:'loopback',signal:controller.signal};
-  const pending=(async()=>{const body=await parseTrendLongTransport(await readTrendLocalResponse(await fetch(TREND_LOCAL_BASE+session.assetId+'/long-boundaries',options),524288),current,full,representative);if(!active())return;changed=TREND_LONG_DETAILS.get(session.assetId)?.snapshot_id!==body.snapshot_id;TREND_LONG_DETAILS.set(session.assetId,body);session.longError=null;})().catch(error=>{if(!trendLocalCurrent(session)||session.longSequence!==sequence)return;TREND_LONG_DETAILS.delete(session.assetId);changed=true;session.longError=String(error.message||error);}).finally(()=>{clearTimeout(deadline);if(session.longPending===pending)session.longPending=null;if(changed&&trendLocalCurrent(session)&&session.longSequence===sequence)session.onRepresentativeData?.();});session.longPending=pending;return pending;
+  const pending=(async()=>{const body=await parseTrendLongTransport(await readTrendOverlay(TREND_LOCAL_BASE+session.assetId+'/long-boundaries',options),current,full,representative);if(!active())return;changed=TREND_LONG_DETAILS.get(session.assetId)?.snapshot_id!==body.snapshot_id;TREND_LONG_DETAILS.set(session.assetId,body);session.longError=null;})().catch(error=>{if(!trendLocalCurrent(session)||session.longSequence!==sequence)return;if(!trendOverlayOffline(error,session))changed=TREND_LONG_DETAILS.delete(session.assetId);session.longError=String(error.message||error);}).finally(()=>{clearTimeout(deadline);if(session.longPending===pending)session.longPending=null;if(changed&&trendLocalCurrent(session)&&session.longSequence===sequence)session.onRepresentativeData?.();});session.longPending=pending;return pending;
 }
 function trendMergeSelectedLines(selected){
   const lines=[];for(const line of selected){const same=lines.find(other=>trendSameGeometry(line,other));if(same){same.alias_labels.push(TREND_REPRESENTATIVE_LABELS[line.slot]);same.alias_slots.push(line.slot);if(line.classification==='reference_structure')same.classification='reference_structure';}else lines.push({...line,label:TREND_REPRESENTATIVE_LABELS[line.slot],independent_contacts:line.markers||[],alias_labels:[TREND_REPRESENTATIVE_LABELS[line.slot]],alias_slots:[line.slot]});}return lines;
@@ -1352,7 +1384,7 @@ function drawTrendInteractiveChart(host,detail,analysis,baseBars,asset,scale,ver
   if(window){state.factor=window.factor;if(window.tail){state.offset=null;state.heldCount=null;}else if(!pendingWindow){const first=baseBars.findIndex(b=>date(b)>=window.start),last=baseBars.findLastIndex(b=>date(b)<=window.end);state.offset=Math.max(0,first);state.heldCount=last>=first?last-first+1:null;}}
   const bars=trendZoomViewport(baseBars,state),maximum=Math.max(1,Math.min(state.maxFactor??8,baseBars.length/20));
   if(ws)return drawTrendWorkspace(host,detail,analysis,baseBars,bars,asset,scale,version,state,ws,maximum,restoreName);
-  const coreRows=detail.bars?.length>=baseBars.length?detail.bars:baseBars,coreKeys=trendCoreKeys(trendWsPrefs()),coreValues=trendCoreSeries(coreRows,coreRows);
+  const coreRows=detail.bars?.length>=baseBars.length?detail.bars:baseBars,coreKeys=trendCoreKeys(host._trendCorePrefs||trendWsPrefs()),coreValues=trendCoreSeries(coreRows,coreRows);
   const m=trendPlotModel(detail,analysis,bars,scale,host.clientWidth||1000,{indicatorPrices:trendCoreVisiblePrices(coreRows,coreValues,coreKeys,bars[0].session_index,bars.at(-1).session_index)});
   m.wsOverlays=trendCoreOverlayMarkup(m,coreRows,coreValues,coreKeys);m.core={keys:coreKeys,values:coreValues,position:trendWsCached(coreRows,'core-position',()=>new Map(coreRows.map((row,i)=>[row.session_index,i])))};
   state.dateWindow=pendingWindow?window:{start:date(bars[0]),end:date(bars.at(-1)),factor:state.factor,tail:state.offset+bars.length>=baseBars.length};workspace.view.window={...state.dateWindow};
@@ -1477,7 +1509,12 @@ function trendCoreText(core,index,format){
   if(!core?.keys.length)return '';const i=core.position.get(index),pick=key=>i===undefined?null:core.values[key][i],show=value=>value!==null&&value>0?format(value):'데이터 부족',parts=[];
   if(core.keys.includes('ma200'))parts.push('200일선 '+show(pick('sma200')));if(core.keys.includes('bb'))parts.push(`BB 상단 ${show(pick('upper'))} · 중심 ${show(pick('middle'))} · 하단 ${show(pick('lower'))}`);return parts.join(' · ');
 }
-function trendCoreToggle(key){const prefs=trendWsPrefs(),order=[...TREND_WS_INDICATORS.map(row=>row[0]),...(prefs.custom||[]).map(row=>row.id)];prefs.indicators=prefs.indicators.includes(key)?prefs.indicators.filter(item=>item!==key):order.filter(item=>item===key||prefs.indicators.includes(item));trendWsPrefsSave(prefs);return prefs;}
+function trendCoreToggle(key,preview=null){
+  const prefs=preview||trendWsPrefs(),order=[...TREND_WS_INDICATORS.map(row=>row[0]),...(prefs.custom||[]).map(row=>row.id)];
+  prefs.indicators=prefs.indicators.includes(key)?prefs.indicators.filter(item=>item!==key):order.filter(item=>item===key||prefs.indicators.includes(item));
+  if(!preview)trendWsPrefsSave(prefs);
+  return prefs;
+}
 function trendCoreToggleMarkup(prefs){const keys=trendCoreKeys(prefs);return TREND_CORE_KEYS.map(key=>`<button type="button" data-trend-core-toggle="${key}" aria-pressed="${keys.includes(key)}" title="${esc(TREND_CORE_LABELS[key])} ${keys.includes(key)?'끄기':'켜기'}"><i style="border-color:${key==='ma200'?TREND_CORE_SMA_COLOR:TREND_CORE_BB_COLOR}"></i>${esc(TREND_CORE_LABELS[key])}</button>`).join('');}
 const TREND_WS_INDICATORS=[['ma20','MA 20','#c98a14',false],['ma50','MA 50','#2f6fb2',false],['ma200',TREND_CORE_LABELS.ma200,TREND_CORE_SMA_COLOR,false],['ema20','EMA 20','#2f8a57',false],['bb',TREND_CORE_LABELS.bb,TREND_CORE_BB_COLOR,false],['volume','거래량','#8a8f86',true],['rsi','RSI 14','#7056a3',true],['macd','MACD 12·26·9','#2f6fb2',true],
   ['ma5','MA 5','#bb4c1c',false],['ma10','MA 10','#2f8a57',false],['ma60','MA 60','#34738d',false],['ma120','MA 120','#8a6d3b',false],['ema50','EMA 50','#2f6fb2',false],['ema200','EMA 200','#7056a3',false],['wma20','WMA 20','#c98a14',false],['vwap','VWAP','#1f2421',false],['keltner','켈트너 20·2','#34738d',false],['donchian','돈치안 20','#2f8a57',false],['ichimoku','일목균형표 9·26·52','#7056a3',false],['psar','파라볼릭 SAR','#bb4c1c',false],['supertrend','슈퍼트렌드 10·3','#2f8a57',false],
@@ -2011,9 +2048,15 @@ function trendWorkspaceSnapshot(host,label){
   image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(clone));
 }
 // One chart cell: its own view state; drawings are shared per asset, so two cells on one asset stay in step.
+function trendWsApplyPreview(ws,context){
+  if(!context.corePrefs)return;
+  ws.family=context.family;ws.hideAuto=false;
+  ws.prefs.indicators=[...ws.prefs.indicators.filter(key=>!TREND_CORE_KEYS.includes(key)),...trendCoreKeys(context.corePrefs)];
+}
 function trendWsCreateCell(layer,host,context,cellId=0){
   const date=bar=>bar.session||bar.session_date;
   const ws={prefs:trendWsPrefs(),cellId,host,pageContext:context,indicatorMenu:false,menu:null,panelTab:'lines',intraday:{},intradayFailed:{},intradayNote:null,intradayLoading:null,compareLoading:new Set(),compareFailed:new Set(),replay:null,watchQuotes:new Map(),searchText:'',searchSeq:0,context,assetId:context.assetId,scale:context.scale||'linear',family:context.family??null,hideAuto:false,helpOpen:false,assetMenu:false,confirmClose:false,pendingAsset:null,range:null};
+  trendWsApplyPreview(ws,context);
   ws.panelOpen=!cellId&&(ws.prefs.layout||1)===1&&(globalThis.innerWidth||1280)>=1180;
   const prime=()=>{ws.state={factor:1,offset:null,heldCount:null,maxFactor:Infinity,yRange:null};const bars=ws.context.initialBars;ws.home=bars?.length?{start:date(bars[0]),end:date(bars.at(-1))}:null;ws.pendingWindow=ws.home;ws.range=null;};
   prime();
@@ -2142,7 +2185,7 @@ function trendWsCreateCell(layer,host,context,cellId=0){
   ws.setScale=scale=>{if(ws.context.fixedScale||!['linear','log'].includes(scale)||scale===ws.scale)return;ws.scale=scale;ws.state.yRange=null;ws.render();};
   ws.setFamily=value=>{if(value==='none')ws.hideAuto=!ws.hideAuto;else{ws.hideAuto=false;ws.family=value;}ws.render();};
   ws.switchAsset=id=>{ws.assetMenu=false;if(id===ws.assetId&&!ws.pendingAsset){ws.render();return;}if(!TREND_VISIBLE_ASSETS.some(row=>row[0]===id))return;if(ws.pageContext?.assetId===id){ws.pendingAsset=null;ws.pendingError=null;ws.attach(ws.pageContext);return;}ws.pendingError=null;ws.pendingAsset=id;ws.render();globalThis.location.hash='#trendlines/'+id;};
-  ws.attach=next=>{if(ws.pendingAsset&&next.assetId!==ws.pendingAsset)return;const switched=next.assetId!==ws.assetId;ws.context=next;ws.pendingAsset=null;ws.pendingError=null;if(!next.symbol)ws.pageContext=next;if(switched){ws.replayExit(false);ws.assetId=next.assetId;if(next.fixedScale)ws.scale=next.scale;prime();trendManualState(ws.assetId).listOpen=true;host._trendWsFrameKey=null;trendWsRememberCells();}ws.render();};
+  ws.attach=next=>{if(ws.pendingAsset&&next.assetId!==ws.pendingAsset)return;const switched=next.assetId!==ws.assetId;ws.context=next;ws.pendingAsset=null;ws.pendingError=null;if(!next.symbol)ws.pageContext=next;if(switched){ws.replayExit(false);ws.assetId=next.assetId;trendWsApplyPreview(ws,next);if(next.fixedScale)ws.scale=next.scale;prime();trendManualState(ws.assetId).listOpen=true;host._trendWsFrameKey=null;trendWsRememberCells();}ws.render();};
   ws.requestClose=()=>{const dirty=(TREND_ZOOM?.cells||[ws]).some(cell=>!cell.pendingAsset&&TREND_MANUAL_STATES.get(cell.assetId)?.saveStatus==='dirty');if(dirty&&!ws.confirmClose){ws.confirmClose=true;ws.render();host.querySelector('[data-trend-ws-action="confirm-save"]')?.focus();return;}closeTrendZoom(true);};
   ws.command=async name=>{
     if(name.startsWith('menu:')){const next=name.slice(5);ws.menu=ws.menu===next?null:next;ws.assetMenu=false;ws.indicatorMenu=false;ws.render();if(ws.menu==='compare')host.querySelector('[data-trend-ws-compare-search]')?.focus();return;}
@@ -2340,17 +2383,50 @@ function publicTrendChart(id,period='1d'){
   if(id==='bitcoin'){
     const config={symbol:'BITSTAMP:BTCUSD',interval:period.slice(1).toUpperCase(),autosize:true,
       width:'100%',height:'100%',theme:'light',style:'1',allow_symbol_change:false,hide_side_toolbar:false,
-      studies:['STD;Linear_Regression','BB@tv-basicstudies'],support_host:'https://www.tradingview.com',
+      studies:['STD;MA%Ribbon','STD;Linear_Regression','BB@tv-basicstudies'],support_host:'https://www.tradingview.com',
       utm_source:'sung-jinpark.github.io',utm_medium:'widget',utm_campaign:'advanced-chart'};
     return {symbol,src:'https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=kr#'+encodeURIComponent(JSON.stringify(config)),
       link:'https://www.tradingview.com/chart/?symbol=BITSTAMP%3ABTCUSD',provider:'TradingView'};
   }
-  const query='market='+market+'&symbol='+encodeURIComponent(symbol)+'&tf='+period;
+  const query='market='+market+'&symbol='+encodeURIComponent(symbol)+'&tf='+period+'&studies=sma:20,sma:60,sma:120,sma:200,bb:20:2';
   const base='https://esi-trade.vercel.app/chart';
-  return {symbol,src:base+'/embed?'+query+'&theme=light&studies=sma:200,bb:20:2&h=540',
-    link:base+'?'+query+'&studies=sma:200,bb:20:2',provider:'esi'};
+  return {symbol,src:base+'/embed?'+query+'&theme=light&h=540',link:base+'?'+query,provider:'esi'};
 }
-function renderTrendlineEntry(assetId,target){
+// Never request network permission from a visitor just for opening Pages.
+// Once granted, use the same validated, read-only session as the local app.
+async function trendLocalPermission(){
+  for(const name of ['loopback-network','local-network-access']){
+    try{
+      const permission=await globalThis.navigator?.permissions?.query({name});
+      if(permission?.state)return permission.state;
+    }catch(_){/* Older browsers may only recognize the other permission. */}
+  }
+  return 'unsupported';
+}
+function bindPublicTrendPreview(root,id,autoConnect){
+  const button=root.querySelector('[data-trend-connect]');
+  if(!button||!TREND_LOCAL_ENABLED||globalThis.location?.origin!=='https://sung-jinpark.github.io')return;
+  let epoch=TREND_LOCAL_EPOCH,session=null,manual=false;
+  const connect=()=>{
+    if(!root.isConnected||epoch!==TREND_LOCAL_EPOCH)return;
+    if(session){refreshTrendLocalSession(session);return;}
+    session=bindTrendLocalConnection(root,{asset:id});epoch=TREND_LOCAL_EPOCH;
+    session.publicPreview=true;
+  };
+  button.onclick=()=>{manual=true;connect();};
+  if(autoConnect)trendLocalPermission().then(state=>{
+    if(!manual&&(state==='granted'||state==='unsupported'&&TREND_LOCAL_CONFIRMED))connect();
+  });
+  // An explicit switch to a different public interval wins over a late reply.
+  return ()=>{
+    manual=true;TREND_LOCAL_CONFIRMED=false;
+    if(session&&session===TREND_LOCAL_SESSION){
+      stopTrendLocalSession();session=null;epoch=TREND_LOCAL_EPOCH;
+      root.querySelector('[data-trend-local-message]').textContent='공개 차트를 보고 있습니다.';
+    }
+  };
+}
+function renderTrendlineEntry(assetId,target,autoConnect=true){
   const id=TREND_PUBLIC_SYMBOLS.has(assetId)?assetId:'nasdaq';
   const label=TREND_VISIBLE_ASSETS.find(([key])=>key===id)[1];
   const chart=publicTrendChart(id),btc=id==='bitcoin';
@@ -2361,10 +2437,12 @@ function renderTrendlineEntry(assetId,target){
     <section class="trend-body">
       <div class="trend-public-head"><h2>${esc(label)} <small>${esc(chart.symbol)}</small></h2>
       <div role="group" aria-label="차트 주기"><button type="button" data-frame-period="1d" aria-pressed="true">일봉</button><button type="button" data-frame-period="1w" aria-pressed="false">주봉</button><button type="button" data-frame-period="1M" aria-pressed="false">월봉</button></div></div>
-      <div class="trend-public-note"><span>${btc?'Bitstamp · 달러 기준 · 선형회귀 채널과 볼린저 밴드':'200봉 이동평균 · 볼린저 밴드 상단과 하단 (20, 2)'} · 지연 시세</span>
+      <div class="trend-public-note"><span>${btc?'Bitstamp · 달러 기준 · 이동평균 리본 · 선형회귀 채널 · 볼린저밴드':'이동평균 20·60·120·200봉 · 볼린저밴드 (20, 2)'} · 지연 시세</span>
       <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${btc?'BTCUSD chart by TradingView':'esi 상세 차트'} ↗</a></div>
+      <div class="trend-public-note"><button type="button" data-trend-connect>이 PC의 자동 추세선 연결</button>
+        <span data-trend-local-message role="status">연결하면 200일선과 장기 고점·저점 연결선을 함께 표시합니다.</span></div>
       <iframe title="${esc(label)} 공개 차트" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(chart.src)}"></iframe>
-      <div class="trend-public-note"><span>${btc?'차트 왼쪽 도구에서 추세선을 그릴 수 있습니다.':'자동 지지선과 저항선은 esi 상세 차트에서 보조지표 → 자동 추세선을 선택하세요.'}</span><button type="button" data-chart-reload>새로고침</button></div>
+      <div class="trend-public-note"><span>공개 차트 · 선택한 주기의 봉 수 기준</span><button type="button" data-chart-reload>새로고침</button></div>
     </section>
     <details class="trend-private-options"><summary>개인 작업공간</summary><div class="trend-local-actions"><a href="${esc(target)}" rel="noreferrer noopener" target="_blank">이 PC의 갱신기에서 열기</a></div></details>
   </div>`);
@@ -2379,20 +2457,23 @@ function renderTrendlineEntry(assetId,target){
   };
   const link=root.querySelector('[data-chart-detail]');
   const buttons=root.querySelectorAll('[data-frame-period]');
+  ownerAccess(root,id);mount(root);
+  const stopPreview=bindPublicTrendPreview(root,id,autoConnect);
   for(const button of buttons)button.onclick=()=>{
     const next=publicTrendChart(id,button.dataset.framePeriod);
     if(!next)return;
+    stopPreview?.();
     for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
     link.href=next.link;show(next.src);
   };
   root.querySelector('[data-chart-reload]').onclick=()=>show(frame.src);
-  ownerAccess(root,id);mount(root);
 }
 function renderTrendlinePage(initial={},loadState=null,localSession=null){
   if(initial?.asset==='mag7'){globalThis.history?.replaceState(null,'','#trendlines/nasdaq');initial={...initial,asset:'nasdaq'};}
   if(TREND_ZOOM&&!(TREND_ZOOM.cells||[TREND_ZOOM.ws]).some(cell=>cell&&[cell.assetId,cell.pendingAsset,cell.pageContext?.assetId].includes(initial?.asset||'nasdaq')))closeTrendZoom(false);if(TRENDLINES_RESIZE){TRENDLINES_RESIZE.disconnect();TRENDLINES_RESIZE=null;}
   const assetId=initial?.asset||'nasdaq',projection=DATA?.trendlines||{},officialAsset=projection.assets?.find(row=>row.asset_id===assetId),localDetail=TREND_PRIVATE_DETAILS.get(assetId);let detail=localDetail||projection.details?.[assetId],validationError=null;
-  const chartNavigation=!['ready','stale'].includes(officialAsset?.status)&&trendlineAppNavigation(globalThis.location?.origin,'trendlines','',assetId);if(chartNavigation){renderTrendlineEntry(assetId,chartNavigation);return;}
+  const chartNavigation=!['ready','stale'].includes(officialAsset?.status)&&trendlineAppNavigation(globalThis.location?.origin,'trendlines','',assetId);
+  if(chartNavigation&&!(localDetail&&localSession?.assetId===assetId&&trendLocalCurrent(localSession))){renderTrendlineEntry(assetId,chartNavigation);return;}
   const workspace=trendManualState(assetId);
   if(workspace.ready&&!TREND_REPRESENTATIVE_VIEW_OPTIONS.has(assetId)&&workspace.view)TREND_REPRESENTATIVE_VIEW_OPTIONS.set(assetId,workspace.view);
   if(detail&&['ready','stale','unverified_display'].includes(detail.status)){try{trendValidateDetail(detail);}catch(error){validationError=error;detail=null;}}
@@ -2402,19 +2483,46 @@ function renderTrendlinePage(initial={},loadState=null,localSession=null){
   ownerAccess(root,assetId);
   const held=!asset||!['ready','stale','unverified_display'].includes(asset.status)||!detail||!['ready','stale','unverified_display'].includes(detail.status);
   if(loadState||held){const invalid=validationError||loadState?.error,phase=invalid?'invalid':Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId)?'checking':'idle';body.innerHTML=`<div class="trend-empty" data-trend-empty role="status">${trendEmptyMarkup(assetId,phase)}</div>`;mount(root);if(Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId))bindTrendLocalConnection(root,initial,localSession);return;}
-  const previous=TREND_REPRESENTATIVE_VIEW_OPTIONS.get(assetId)||workspace.view;let family=previous?.family||'all',scope=previous?.scope||'all',scale=previous?.scale||'linear';const reference=trendReference(detail);
+  // Reopen at the latest session with all automatic lines. Preserve choices
+  // while polling or resizing, without rewriting the user's saved drawings.
+  const previous=TREND_REPRESENTATIVE_VIEW_OPTIONS.get(assetId)||workspace.view;
+  const polling=localSession?.fullMounted===true;
+  let family=polling?previous.family:'all',scope=polling?previous.scope:'all',scale=previous?.scale||'linear';
+  const reference=trendReference(detail);
+  const resetPreview=()=>{
+    workspace.view.window=null;
+    for(const key of TREND_CHART_VIEWS.keys())if(key.startsWith(assetId+':representative:'))TREND_CHART_VIEWS.delete(key);
+  };
+  if(!polling)resetPreview();
   body.innerHTML=`<div class="trend-title"><div><h2>${esc(asset.label)}</h2></div><div class="trend-price"><strong>${esc(trendPrice(reference.price,asset))}</strong></div></div><section class="trend-chart-section" data-trend-version="representative"><div class="trend-chart-heading"><div><h3>대표 추세선</h3></div><div class="trend-controls" role="group" aria-label="가격 축"><div>${[['linear','선형'],['log','로그']].map(([value,label])=>`<button type="button" data-trend-scale="${value}" aria-pressed="${scale===value}">${label}</button>`).join('')}</div></div></div><div class="trend-controls trend-representative-filters" role="group" aria-label="추세선 종류"><div>${[['all','모두'],...TREND_REPRESENTATIVE_SLOTS.map(slot=>[slot,TREND_REPRESENTATIVE_LABELS[slot]]),['long_boundaries','상·하단']].map(([value,label])=>`<button type="button" data-trend-family="${value}" aria-pressed="${family===value}">${label}</button>`).join('')}</div></div><div class="trend-controls trend-representative-scopes" role="group" aria-label="표시 기간"><div>${[['recent','최근 구간'],['anchors','장기 기준점'],['all','최근 4년']].map(([value,label])=>`<button type="button" data-trend-scope="${value}" aria-pressed="${scope===value}">${label}</button>`).join('')}</div></div><div class="trend-chart" data-trend-representative-chart></div><div class="trend-explanation"><div class="trend-core-toggles" role="group" aria-label="지표 표시" data-trend-core-toggles></div><div class="trend-legend" data-trend-line-legend>${TREND_REPRESENTATIVE_SLOTS.map(slot=>`<span><i style="border-color:${TREND_REPRESENTATIVE_COLORS[slot]}"></i>${esc(TREND_REPRESENTATIVE_LABELS[slot])}</span>`).join('')}</div></div><div data-trend-representative-insights></div></section>`;
   mount(root);const session=Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId)?bindTrendLocalConnection(root,initial,localSession):null,host=root.querySelector('[data-trend-representative-chart]');let drawnWidth=0;
+  const corePrefs=polling&&session?.corePrefs||{indicators:[...TREND_CORE_KEYS]};
+  host._trendCorePrefs=corePrefs;
+  if(session)session.corePrefs=corePrefs;
+  if(chartNavigation){
+    const button=document.createElement('button');
+    button.type='button';button.textContent='공개 차트 보기';
+    button.onclick=()=>{
+      TREND_LOCAL_CONFIRMED=false;
+      stopTrendLocalSession();TRENDLINES_RESIZE?.disconnect();TRENDLINES_RESIZE=null;
+      renderTrendlineEntry(assetId,chartNavigation,false);
+    };
+    const local=document.createElement('a');
+    local.href=chartNavigation;local.rel='noreferrer noopener';local.target='_blank';
+    local.textContent='이 PC의 갱신기에서 열기';
+    root.querySelector('.trend-local-actions').append(local,button);
+  }
   const paint=()=>{TREND_REPRESENTATIVE_VIEW_OPTIONS.set(assetId,{family,scope,scale});workspace.view={...workspace.view,family,scope,scale};const full=TREND_FULL_DETAILS.get(assetId),pinnedFull=full?.source_snapshot_id===detail.snapshot_id?full:null,source=pinnedFull||detail,analysis=trendRepresentativeAnalysis(detail,pinnedFull,scale,family),bars=trendRepresentativeViewport(source,analysis,scope);drawnWidth=host.clientWidth;
     root.setAttribute?.('data-trend-representative-snapshot',analysis.representative_body?.snapshot_id||'');root.setAttribute?.('data-trend-long-snapshot',analysis.long_body?.snapshot_id||'');root.querySelectorAll('[data-trend-family]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.trendFamily===family)));root.querySelectorAll('[data-trend-scope]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.trendScope===scope)));root.querySelectorAll('[data-trend-scale]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.trendScale===scale)));
     root.querySelector('[data-trend-representative-insights]').innerHTML=trendRepresentativeCards(analysis,asset,family)+trendLongBoundaryRows(analysis,asset);root.querySelector('[data-trend-line-legend]').innerHTML=analysis.lines.map(line=>`<span><i style="border-color:${TREND_REPRESENTATIVE_COLORS[line.slot]}"></i>${esc(trendRepresentativeName(line))}</span>`).join('');
-    const toggles=root.querySelector('[data-trend-core-toggles]');if(toggles){toggles.innerHTML=trendCoreToggleMarkup(trendWsPrefs());toggles.querySelectorAll('[data-trend-core-toggle]').forEach(button=>button.onclick=()=>{const toggled=button.dataset.trendCoreToggle;trendCoreToggle(toggled);paint();root.querySelector('[data-trend-core-toggle="'+toggled+'"]')?.focus?.();});}
+    const toggles=root.querySelector('[data-trend-core-toggles]');if(toggles){toggles.innerHTML=trendCoreToggleMarkup(corePrefs);toggles.querySelectorAll('[data-trend-core-toggle]').forEach(button=>button.onclick=()=>{const toggled=button.dataset.trendCoreToggle;trendCoreToggle(toggled,corePrefs);paint();root.querySelector('[data-trend-core-toggle="'+toggled+'"]')?.focus?.();});}
     const key=assetId+':representative:'+family+':'+scope;if(!TREND_CHART_VIEWS.has(key))TREND_CHART_VIEWS.set(key,{factor:1,offset:null});
     const context={assetId,asset,scale,family,version:'representative',initialBars:bars,build:(nextScale,nextFamily)=>{const latest=TREND_FULL_DETAILS.get(assetId),pinned=latest?.source_snapshot_id===detail.snapshot_id?latest:null;return {source:pinned||detail,analysis:trendRepresentativeAnalysis(detail,pinned,nextScale,nextFamily||'all')};},onClose:view=>{if(!root.isConnected)return;if(['linear','log'].includes(view?.scale))scale=view.scale;if(view?.family)family=view.family;paint();}};
+    context.corePrefs=corePrefs;
     host._trendWorkspaceContext=context;drawTrendInteractiveChart(host,source,analysis,bars,asset,scale,'representative',TREND_CHART_VIEWS.get(key));
     for(const cell of TREND_ZOOM?.cells||(TREND_ZOOM?.ws?[TREND_ZOOM.ws]:[]))if([cell.assetId,cell.pendingAsset].includes(assetId))cell.attach(context);
   };
-  workspace.onLoaded=()=>{family=workspace.view.family;scope=workspace.view.scope;scale=workspace.view.scale;for(const key of TREND_CHART_VIEWS.keys())if(key.startsWith(assetId+':representative:'))TREND_CHART_VIEWS.delete(key);paint();};
+  workspace.onLoaded=()=>{if(!root.isConnected)return;scale=workspace.view.scale;resetPreview();paint();};
   root.querySelectorAll('[data-trend-family]').forEach(button=>button.onclick=()=>{family=button.dataset.trendFamily;workspace.view.window=null;paint();trendManualPersist(workspace);});root.querySelectorAll('[data-trend-scope]').forEach(button=>button.onclick=()=>{scope=button.dataset.trendScope;workspace.view.window=null;TREND_CHART_VIEWS.delete(assetId+':representative:'+family+':'+scope);paint();trendManualPersist(workspace);});root.querySelectorAll('[data-trend-scale]').forEach(button=>button.onclick=()=>{scale=button.dataset.trendScale;paint();trendManualPersist(workspace);});paint();
   if(session){session.fullMounted=true;session.representativeMounted=true;session.longMounted=true;session.onRepresentativeData=paint;session.onFullData=()=>{paint();refreshTrendRepresentativeSession(session);};Promise.resolve().then(()=>{refreshTrendFullSession(session);refreshTrendRepresentativeSession(session);});}
   if(globalThis.ResizeObserver){TRENDLINES_RESIZE=new ResizeObserver(()=>{if(!root.isConnected){TRENDLINES_RESIZE?.disconnect();TRENDLINES_RESIZE=null;return;}if(Math.abs(host.clientWidth-drawnWidth)>2)paint();});TRENDLINES_RESIZE.observe(host);}
