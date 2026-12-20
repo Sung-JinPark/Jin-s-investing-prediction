@@ -141,12 +141,14 @@ REASONING_MAX_TOKENS = int(os.environ.get("AI_FC_REASONING_MAX_TOKENS", "16000")
 # 45% 여유다. 내리면 회차가 중간에 끊겨 **돈만 쓰고 기록이 안 남는다** — 같은 모양의
 # 손실(원인은 다른 계약 사고였다)이 2026-09-11 에 $4.24 였다. 여유는 남겨 둔다.
 DEFAULT_PIPELINE_BUDGET = float(os.environ.get("AI_FC_PIPELINE_BUDGET", "4.00"))
-# 사용자 결정 2026-11-16: 월 상한 $15, 주 1건. 상한은 **전체 지출**에 걸리며
+# 사용자 결정 2026-12-21: 월 상한 $50 (2026-11-16 의 $15 에서 상향, 주 1건 케이던스는 유지).
+# Anthropic Console 조직 지출 한도($30, 콘솔에서 사용자가 설정)는 이 값과 별개이며 조직 전체
+# (ai-daily-news 포함)에 먼저 걸릴 수 있다. 상한은 **전체 지출**에 걸리며
 # 실패분(stage=failed)도 포함해 센다 — 실패를 예산 밖으로 빼면 상한이 거짓말이 된다.
 # 한 회차를 시작하기 전에는 DEFAULT_PIPELINE_BUDGET 전체 여유도 요구한다
 # (orchestrator.budget_headroom_block_reason). 월말에 일부 단계만 과금되고 결과가 남지 않는
 # 손실을 막기 위한 페일클로즈다.
-MONTHLY_BUDGET = float(os.environ.get("AI_FC_MONTHLY_BUDGET", "15.00"))
+MONTHLY_BUDGET = float(os.environ.get("AI_FC_MONTHLY_BUDGET", "50.00"))
 # 생산 경로(anthropic cli/api)는 전역 상한과 같다. 게이트급 회차 생산자가 하나뿐이므로
 # provider sub-cap 과 전역 cap 이 서로 다른 숫자를 말하지 않게 한다.
 ANTHROPIC_MONTHLY_BUDGET = float(
@@ -156,7 +158,7 @@ ANTHROPIC_MONTHLY_BUDGET = float(
 # 명시적 수동 진단의 방어선으로만 남긴다.
 OPENAI_MONTHLY_BUDGET = float(os.environ.get("AI_FC_OPENAI_MONTHLY_BUDGET", "2.00"))
 
-# 예비 구간 — 월 상한의 마지막 20%($12~$15)는 **마감 임박 질문 전용**이다.
+# 예비 구간 — 월 상한의 마지막 20%($40~$50)는 **마감 임박 질문 전용**이다.
 # 사문화된 '예비비'(쓸 수 없게 캡으로 떼어 둔 돈)가 아니라 우선순위 가드다:
 # 이 구간에 들어가면 마감이 D-30 이내인 질문만 새 회차를 받는다. 막으려는 실패는
 # 실측된 것이다 — `cpi-jun2026-accel` 은 예산이 앞선 질문들에 먼저 쓰여

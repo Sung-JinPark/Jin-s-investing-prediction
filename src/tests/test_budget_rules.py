@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""월 예산 규칙 (2026-11-16 — 상한 $15, 주 1건 체제).
+"""월 예산 규칙 (2026-12-21 — 상한 $50, 주 1건 체제. 2026-11-16 $15 에서 상향).
 
 여기서 지키려는 것은 금액 하나가 아니라 **규칙들이 서로 모순되지 않는다**는 성질이다.
 상한을 올릴 때마다 케이던스·예비 구간·회차당 상한이 따로 놀아서, 상한은 $40 인데
@@ -39,14 +39,14 @@ def _q(question_id: str = "q", *, kind: str = "fixed",
 
 # ── 금액 ──────────────────────────────────────────────────────────
 
-def test_monthly_cap_is_the_user_set_fifteen() -> None:
-    assert config.MONTHLY_BUDGET == 15.00
+def test_monthly_cap_is_the_user_set_fifty() -> None:
+    assert config.MONTHLY_BUDGET == 50.00
 
 
 def test_the_only_gate_producer_is_not_capped_below_the_global_cap() -> None:
     """생산자가 하나뿐일 때 그 하나에 더 낮은 캡을 걸면 전역 상한이 거짓말이 된다.
 
-    남는 금액을 쓸 수 있는 주체가 없어서, 사용자가 정한 $15가 사실상 그 sub-cap 으로
+    남는 금액을 쓸 수 있는 주체가 없어서, 사용자가 정한 $50이 사실상 그 sub-cap 으로
     내려앉는다. 생산을 조이는 것은 캡이 아니라 예비 구간 규칙과 케이던스다.
     """
     assert config.ANTHROPIC_MONTHLY_BUDGET == config.MONTHLY_BUDGET
