@@ -127,12 +127,55 @@ process.stdout.write(JSON.stringify({assets,results,requests,targets,unchanged:J
                 assert parsed.netloc == 'www.tradingview-widget.com'
                 config = json.loads(unquote(parsed.fragment))
                 assert config['symbol'] == 'BITSTAMP:BTCUSD' and config['interval'] == period[-1].upper()
+                assert config['studies'] == ['STD;MA%Ribbon', 'STD;Linear_Regression', 'BB@tv-basicstudies']
             else:
                 assert parsed.netloc == 'esi-trade.vercel.app' and parsed.path == '/chart/embed'
                 query = parse_qs(parsed.query)
                 assert query['symbol'] == [expected[asset]] and query['tf'] == [period]
                 assert query['market'] == ['kr' if asset in ('kospi', 'samsung', 'sk-hynix') else 'us']
-                assert query['studies'] == ['sma:200,bb:20:2']
+                assert query['studies'] == ['sma:20,sma:60,sma:120,sma:200,bb:20:2']
+                assert query['studies'] == parse_qs(urlsplit(result['link']).query)['studies']
+
+
+@pytest.mark.parametrize('permission', ['granted', 'prompt', 'denied', 'unsupported'])
+def test_public_preview_only_auto_connects_with_permission_and_reopens_cached_chart(
+        tmp_path, private_import_envelope, permission):
+    program = local_browser_stub() + 'const envelope=' + json.dumps(private_import_envelope) + ';const status=' + json.dumps(
+        local_status_fixture(private_import_envelope)) + ';const permission=' + json.dumps(permission) + r""";
+globalThis.location={origin:'https://sung-jinpark.github.io'};
+Object.defineProperty(globalThis,'navigator',{value:{permissions:{query:async()=>{
+  if(permission==='unsupported')throw Error('unsupported');return {state:permission};
+}}}});
+const button=nodes['[data-trend-connect]']=node(),requests=[],renders=[];
+globalThis.fetch=async(url,options)=>{
+  requests.push([url,options.credentials,options.method]);
+  return response(JSON.stringify(url.includes('/status/')?status:envelope));
+};
+renderTrendlinePage=(initial,load,session)=>{
+  renders.push([initial.asset,session.publicPreview,trendLocalCurrent(session)]);
+  session.publicPreview=false;
+};
+(async()=>{
+  TREND_LOCAL_ENABLED=true;
+  const tick=()=>new Promise(resolve=>setImmediate(resolve));
+  const settle=async()=>{await tick();await TREND_LOCAL_SESSION?.inflight;};
+  bindPublicTrendPreview(root,'bitcoin',true);await settle();const automatic=requests.length;
+  if(!automatic){button.onclick();await settle();}
+  await refreshTrendLocalSession(TREND_LOCAL_SESSION);stopTrendLocalSession();
+  bindPublicTrendPreview(root,'bitcoin',false);await settle();const afterOptOut=requests.length;
+  button.onclick();await settle();
+  listeners.pagehide({persisted:true});
+  listeners.pageshow({persisted:true});await settle();
+  stopTrendLocalSession();
+  root.isConnected=false;bindPublicTrendPreview(root,'bitcoin',true);await settle();
+  process.stdout.write(JSON.stringify({automatic,afterOptOut,requests,renders}));
+})();"""
+    out = run(tmp_path, program)
+    assert out['automatic'] == (2 if permission == 'granted' else 0)
+    assert out['afterOptOut'] == 4
+    assert out['renders'] == [['bitcoin', True, True]] * 2
+    assert out['requests'] == [[f'http://127.0.0.1:8878/api/private-trendlines/{path}', 'omit', 'GET']
+                               for path in ('status/bitcoin', 'bitcoin')] * 4
 
 
 @pytest.mark.parametrize('origin,hash_value,redirect', [
@@ -499,9 +542,20 @@ globalThis.DATA={trendlines:{assets:[{asset_id:'bitcoin',label:'비트코인',st
 const pieces={},box=()=>({innerHTML:'',textContent:'',clientWidth:390,querySelector:()=>null});for(const key of ['.trend-content','[data-trend-representative-chart]','[data-trend-representative-coverage]','[data-trend-representative-insights]','[data-trend-representative-details]','[data-trend-line-legend]'])pieces[key]=box();pieces['[data-trend-local-message]']=nodes['[data-trend-local-message]'];
 const button=(key,value)=>({dataset:{[key]:value},attrs:{},setAttribute(key,value){this.attrs[key]=value}}),families=['all',...TREND_REPRESENTATIVE_SLOTS].map(value=>button('trendFamily',value)),scopes=['recent','anchors','all'].map(value=>button('trendScope',value)),axes=['linear','log'].map(value=>button('trendScale',value)),attrs={};
 globalThis.el=()=>({isConnected:true,setAttribute(key,value){attrs[key]=value},querySelector:key=>pieces[key]??null,querySelectorAll:key=>key==='[data-trend-family]'?families:key==='[data-trend-scope]'?scopes:key==='[data-trend-scale]'?axes:[]});globalThis.mount=()=>{};bindTrendChart=()=>{};TREND_LOCAL_ENABLED=false;
+const assert=require('node:assert/strict'),savedPrefs=JSON.stringify({coreDefaults:true,indicators:['rsi']});
+storage[TREND_WS_PREFS_KEY]=savedPrefs;
+const toggle=button('trendCoreToggle','ma200');
+pieces['[data-trend-core-toggles]']={querySelectorAll:()=>[toggle]};
 renderTrendlinePage({asset:'bitcoin'});const html=pieces['.trend-content'].innerHTML,chart=pieces['[data-trend-representative-chart]'],initial={lines:(chart.innerHTML.match(/data-trend-line=/g)||[]).length,bars:(chart.innerHTML.match(/data-trend-bar=/g)||[]).length,cards:(pieces['[data-trend-representative-insights]'].innerHTML.match(/data-trend-representative-card=/g)||[]).length};
+const core=()=>[...chart.innerHTML.matchAll(/data-trend-core-line="(\w+)" d="M/g)].map(m=>m[1]);
+assert.deepEqual(core(),['upper','lower','middle','sma200']);
+toggle.onclick();assert.deepEqual(core(),['upper','lower','middle']);
 families.find(row=>row.dataset.trendFamily==='current_structure').onclick();scopes.find(row=>row.dataset.trendScope==='recent').onclick();const current={lines:(chart.innerHTML.match(/data-trend-line=/g)||[]).length,bars:(chart.innerHTML.match(/data-trend-bar=/g)||[]).length};scopes.find(row=>row.dataset.trendScope==='all').onclick();const allBars=(chart.innerHTML.match(/data-trend-bar=/g)||[]).length;axes[1].onclick();const selectedLog=chart.innerHTML.includes(body.analyses.log.representatives[1].line_id),view={...TREND_REPRESENTATIVE_VIEW_OPTIONS.get('bitcoin')};
 const selectedKey='bitcoin:representative:current_structure:all';TREND_CHART_VIEWS.get(selectedKey).factor=4;TREND_CHART_VIEWS.get(selectedKey).dateWindow=null;trendManualState('bitcoin').view.window=null;renderTrendlinePage({asset:'bitcoin'},null,TREND_LOCAL_SESSION);const restored={...TREND_REPRESENTATIVE_VIEW_OPTIONS.get('bitcoin')},pollZoom=TREND_CHART_VIEWS.get(selectedKey).factor;
+assert.deepEqual(core(),['upper','lower','middle']);
+renderTrendlinePage({asset:'bitcoin'});
+assert.deepEqual(core(),['upper','lower','middle','sma200']);
+assert.equal(storage[TREND_WS_PREFS_KEY],savedPrefs);
 TREND_CHART_VIEWS.set('bitcoin:representative:all:all',{factor:8,offset:42});TREND_CHART_VIEWS.set('sk-hynix:representative:all:all',{factor:2,offset:null});renderTrendlinePage({asset:'bitcoin'});const entered={...TREND_REPRESENTATIVE_VIEW_OPTIONS.get('bitcoin')},entryBars=(pieces['[data-trend-representative-chart]'].innerHTML.match(/data-trend-bar=/g)||[]).length,entryLines=(pieces['[data-trend-representative-chart]'].innerHTML.match(/data-trend-line=/g)||[]).length,entryZoom=TREND_CHART_VIEWS.get('bitcoin:representative:all:all'),otherZoom=TREND_CHART_VIEWS.get('sk-hynix:representative:all:all');stopTrendLocalSession();process.stdout.write(JSON.stringify({html,initial,current,allBars,selectedLog,view,restored,pollZoom,entered,entryBars,entryLines,entryZoom,otherZoom,priorZoomCleared:!TREND_CHART_VIEWS.has(selectedKey),snapshot:attrs['data-trend-representative-snapshot'],noCriticalFetch:!TREND_CRITICAL_DETAILS.size,unchanged:before===JSON.stringify(f)}));})();'''
     out = run(tmp_path, program)
     assert out['html'].count('class="trend-chart"') == 1 and 'data-trend-version="representative"' in out['html']
@@ -513,9 +567,9 @@ TREND_CHART_VIEWS.set('bitcoin:representative:all:all',{factor:8,offset:42});TRE
     assert out['current'] == {'lines': 1, 'bars': 126} and out['allBars'] == 900
     assert out['selectedLog'] and out['view'] == out['restored'] == {'family': 'current_structure', 'scope': 'all', 'scale': 'log'}
     assert out['pollZoom'] == 4
-    assert out['entered'] == {'family': 'current_structure', 'scope': 'all', 'scale': 'log'}
-    assert out['entryBars'] == 225 and out['entryLines'] == 1
-    assert out['entryZoom'] == {'factor': 8, 'offset': 42} and not out['priorZoomCleared']
+    assert out['entered'] == {'family': 'all', 'scope': 'all', 'scale': 'log'}
+    assert out['entryBars'] == 900 and out['entryLines'] == 3
+    assert out['entryZoom']['factor'] == 1 and out['priorZoomCleared']
     assert out['otherZoom'] == {'factor': 2, 'offset': None}
     assert out['snapshot'] == f['body']['snapshot_id'] and out['noCriticalFetch'] and out['unchanged']
 
