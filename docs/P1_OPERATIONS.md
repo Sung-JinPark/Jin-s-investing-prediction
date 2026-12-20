@@ -62,7 +62,7 @@ python -m ai_fc sync --check           # 파일↔DB 정합·불변성 검사 (�
   (CLAUDE.md "forecasts/ 아래 파일은 생성 후 절대 수정·삭제 금지"의 문언 그대로). 따라서 양식 변경은
   이 문서와 `/forecast` 스킬에만 기록한다. 2026-09-09 세션에서 TEMPLATE 을 고쳤다가 검증기가
   잡아내 되돌렸다.
-- `--budget 4.00`: 파이프라인당 비용 상한 (기본 $4, 전역·Anthropic 월 상한 **$50** — 환경변수 `AI_FC_MONTHLY_BUDGET`, `AI_FC_ANTHROPIC_MONTHLY_BUDGET`). 새 회차는 $4 전액의 여유가 남아 있을 때만 시작한다. 상세는 아래 '비용·처리량 규율'
+- `--budget 4.00`: 파이프라인당 비용 상한 (기본 $4, 전역·Anthropic 월 상한 **$15** — 환경변수 `AI_FC_MONTHLY_BUDGET`, `AI_FC_ANTHROPIC_MONTHLY_BUDGET`). 새 회차는 $4 전액의 여유가 남아 있을 때만 시작한다. 상세는 아래 '비용·처리량 규율'
 - deadline이 null인 질문은 실행 거부됨 → 발표일 확인 후 registry에 deadline 기록하고 재실행
 
 ## LLM provider 운영과 비용
@@ -76,7 +76,7 @@ python -m ai_fc sync --check           # 파일↔DB 정합·불변성 검사 (�
 - OpenAI shadow는 `AI_FC_OPENAI_SHADOW_MODEL`과 신규 question id allowlist인
   `AI_FC_OPENAI_SHADOW_QUESTIONS`를 함께 지정한 경우에만 실행한다.
 - provider별 월 상한은 `AI_FC_ANTHROPIC_MONTHLY_BUDGET`, `AI_FC_OPENAI_MONTHLY_BUDGET`으로 분리한다.
-  현재 값은 anthropic = 전역($50) · openai = $2(명시적 수동 진단용)다. 월 상한에는 수동 실행과
+  현재 값은 anthropic = 전역($15) · openai = $2(명시적 수동 진단용)다. 월 상한에는 수동 실행과
   실패 비용도 포함하며, 기존 비용 행을 수정하거나 초기화하지 않는다.
 - `python -m ai_fc provider-guard`는 승인 없는 공식 전환을 검사한다. `calibration/approvals.csv`를 임의로 채우는 것은 사용자 승인을 대체하지 않는다.
 - OpenAI 결과는 `calibration/provider_shadow_ledger.csv`에만 append하고 공식 forecast와 결합하지 않는다.
@@ -224,7 +224,7 @@ due 계산은 순수 함수라 PC가 꺼져 있던 날이 있어도 다음 실�
 - **dualdb DB**: `dualdb/db/dualdb.sqlite`·`dualdb/data/raw` 는 gitignore 라 worktree 에 없다.
   메인 체크아웃에서 복사해 쓰고, 끝나면 갱신된 DB 를 메인 체크아웃으로 되돌려 둔다.
 
-## 비용·처리량 규율 (2026-12-21 개정 — 월 상한 $50, 주 1건 유지)
+## 비용·처리량 규율 (2026-11-16 개정 — 월 상한 $15)
 
 ### 실측 (2026-09-11 `calibration/cost_log.csv`)
 
@@ -242,31 +242,30 @@ due 계산은 순수 함수라 PC가 꺼져 있던 날이 있어도 다음 실�
 
 | 규칙 | 값 | 구현 |
 |---|---|---|
-| 전역 월 상한 | **$50** | `config.MONTHLY_BUDGET`, `orchestrator` 프리플라이트 |
-| 새 회차 시작 가드 | 누적 **$46 초과**면 $4 회차 시작 금지 | `budget_headroom_block_reason` |
-| 예비 구간 | 마지막 **20%**($40~$50)는 마감 **D-30** 이내 질문 전용 | `MONTHLY_BUDGET_RESERVE_RATIO`·`RESERVE_DEADLINE_DAYS`, `reserve_zone_block_reason` |
+| 전역 월 상한 | **$15** | `config.MONTHLY_BUDGET`, `orchestrator` 프리플라이트 |
+| 새 회차 시작 가드 | 누적 **$11 초과**면 $4 회차 시작 금지 | `budget_headroom_block_reason` |
+| 예비 구간 | 마지막 **20%**($12~$15)는 마감 **D-30** 이내 질문 전용 | `MONTHLY_BUDGET_RESERVE_RATIO`·`RESERVE_DEADLINE_DAYS`, `reserve_zone_block_reason` |
 | 회차당 상한 | **$4** | `DEFAULT_PIPELINE_BUDGET` (실측 상단 $2.75 대비 45% 여유) |
-| provider sub-cap | anthropic = 전역 $50 · openai $2 | `*_MONTHLY_BUDGET` |
-| Console 조직 지출 한도 | **$30** (2026-12-21, 사용자가 콘솔에서 설정) | 코드 밖. 조직 전체(ai-daily-news 포함)에 걸린다 |
+| provider sub-cap | anthropic = 전역 $15 · openai $2 | `*_MONTHLY_BUDGET` |
+| Console 조직 월 지출 한도 | **$50** (2026-12-21, 사용자가 콘솔에서 설정) | 코드 밖. Anthropic 조직 전체(ai-daily-news 포함)에 걸린다 |
+
+Console 한도는 코드 상한보다 높다. 이 저장소의 예측 지출은 코드 상한 $15가 먼저 막고, Console 한도는
+조직 전체 지출의 안전망이다. 한도에 닿으면 Anthropic 이 400 `invalid_request_error`("You have reached
+your specified API usage limits")로 거부한다.
 
 실패분도 append-only 비용 원장 합계에 포함한다. 일부 호출만 소비한 뒤 월 상한에서 실패하지
-않도록 전역·provider 양쪽 모두에 $4 전체 회차 여유를 요구한다. 따라서 누적 $46.00은 시작할
-수 있지만 $46.01은 시작하지 않는다. 예비 구간 가드는 방어선으로 유지한다.
+않도록 전역·provider 양쪽 모두에 $4 전체 회차 여유를 요구한다. 따라서 누적 $11.00은 시작할
+수 있지만 $11.01은 시작하지 않는다. 예비 구간 가드는 방어선으로 유지한다.
 
-**Console 한도가 코드 상한보다 낮다.** 같은 조직의 ai-daily-news 지출까지 합쳐 $30에 닿으면
-Anthropic 이 요청을 400 `invalid_request_error`("You have reached your specified API usage
-limits")로 거부한다. 코드 가드는 이 원장만 세므로 그 지점을 미리 알지 못한다 — 회차 도중
-거부되면 그 회차는 실패분으로 남는다. 2026-12 기준 조직 지출은 월 $1 안팎(ai-daily-news, Haiku 5.5)이라
-주 1건 케이던스(≈$10)로는 닿지 않는다.
-
-2026년 11월 Anthropic 전체 원장은 **$41.94**였다(당시 상한 $15 도입 전 지출). 과거 행은 그대로 둔다.
+2026년 11월 Anthropic 전체 원장은 이미 **$41.94**로 $15를 넘었다. 과거 행은 그대로 두고
+11월 추가 유료 예측을 차단하며, 새 월 원장으로 계산되는 12월부터 재개한다.
 
 ### 케이던스와 우선순위
 
 - **주 1건** = 4.33회차/월 × $2.303 ≈ **$9.97**. 예약 스킬은 `forecast --due --max 1`만 실행한다.
 - 우선순위 ① 미예측 질문의 r1 ② 마감 D-30 재예측 ③ 정기 재예측.
   게이트 문항 수는 DISTINCT라 **재예측은 문항 수에 0을 더한다** — 빠듯하면 언제나 r1이 먼저다.
-- 자동화의 `--max 1`과 비용 가드는 별개다. 수동 실행을 포함해 월 비용이 먼저 $46를 넘으면
+- 자동화의 `--max 1`과 비용 가드는 별개다. 수동 실행을 포함해 월 비용이 먼저 $11를 넘으면
   그 주의 예약 회차도 시작하지 않는다.
 
 ## 불변성 규칙 (P0과 동일)
