@@ -134,6 +134,14 @@ LITE_RESEARCH_WORDS = 450       # 표준 900 — profiles 공통 규칙의 분�
 LITE_TIER_RETIRED_AT = date(2026, 9, 11)
 LLM_MAX_RETRIES = 3
 RESEARCH_MAX_TOKENS = int(os.environ.get("AI_FC_RESEARCH_MAX_TOKENS", "16000"))
+# 리서치 전송 방식 (2026-12-21 사용자 지시 "배치 전환 진행"). batch = Message Batches API
+# (토큰 50% 할인·결과 최대 24시간), sync = 종전 messages.create. 요청 본문은 같다.
+# 마감 당일 질문은 배치 지연으로 기한을 넘길 수 있어 agents.base 가 sync 로 돌린다.
+RESEARCH_TRANSPORT = os.environ.get("AI_FC_RESEARCH_TRANSPORT", "batch").strip().lower()
+RESEARCH_BATCH_POLL_SECONDS = float(os.environ.get("AI_FC_RESEARCH_BATCH_POLL_SECONDS", "30"))
+RESEARCH_BATCH_MAX_WAIT_SECONDS = float(
+    os.environ.get("AI_FC_RESEARCH_BATCH_MAX_WAIT_SECONDS", str(6 * 3600)))
+BATCH_TOKEN_PRICE_FACTOR = 0.5  # Pricing 문서: 배치는 입력·출력(캐시 포함) 50%, 웹검색 요금은 그대로
 REASONING_MAX_TOKENS = int(os.environ.get("AI_FC_REASONING_MAX_TOKENS", "16000"))
 
 # ── 예산 (USD) ────────────────────────────────────────────────────

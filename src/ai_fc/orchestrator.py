@@ -156,6 +156,7 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
         raise PreflightError(provider_block)
 
     budget = PipelineBudget(limit_usd=budget_usd)
+    batch_journal = root / "db" / "research_batches.jsonl"
     if requested_provider == "anthropic":
         api_key = config.get_api_key()
         if not api_key:
@@ -169,7 +170,7 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
         # llm._with_retries 하나만 갖는다 — SDK 내부 재시도(기본 2회)는 미터링
         # 밖에서 요청을 복제한다.
         client = anthropic.Anthropic(api_key=api_key, timeout=1800.0, max_retries=0)
-        official_provider = AnthropicProvider(client)
+        official_provider = AnthropicProvider(client, batch_journal=batch_journal)
     else:
         official_provider = OpenAIResponsesProvider(
             model=config.OPENAI_OFFICIAL_MODEL,
@@ -180,7 +181,16 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
     cost_ledger = root / "calibration" / "cost_log.csv"
 
     with _lock(root / "db" / ".ai_fc.lock"):
-        # ── 리서치 (병렬) ──
+        # ── 고아 배치 정산 (잠금 안 — 다른 실행이 아직 회수 중인 배치를 이중 청구하지 않게) ──
+        if requested_provider == "anthropic" and batch_journal.exists():
+            _settle_orphan_batches(conn, root, official_provider, batch_journal)
+            monthly = queries.month_cost(conn, now.year, now.month)
+            budget_block = budget_headroom_block_reason(
+                monthly, config.MONTHLY_BUDGET, required_headroom, "전체")
+            if budget_block:
+                raise PreflightError(budget_block)
+
+        # ── 리서치 ──
         try:
             briefs = run_research(official_provider, q, n_agents, budget, today)
         except Exception:
@@ -188,6 +198,12 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
                 conn, root, question_id, official_provider.identity, budget
             )
             raise
+        # 배치 리서치는 몇 시간 걸릴 수 있다 — 기록 시각(as_of)을 리서치 **이후**로 다시 찍어
+        # 기록 시각보다 늦게 나온 정보가 섞이지 않게 한다 (AGENTS.md point-in-time).
+        now = _now_kst()
+        today = now.date()
+        window_end = (today + timedelta(days=q.rolling_days)
+                      if q.deadline_kind == "rolling" else None)
         _dump_scratch(scratch, question_id, "briefs", "\n\n====\n\n".join(
             f"[{b.profile}]\n{b.text}" for b in briefs))
 
@@ -368,6 +384,32 @@ def run_forecast(conn: sqlite3.Connection, root: Path, question_id: str,
     return (f"{question_id} r{rnd}: {agg.probability}% (CI {agg.ci80_lo}~{agg.ci80_hi}) "
             f"비용 ${budget.spent_usd:.2f} → {target.relative_to(root)}\n"
             f"  ※ P1 참고 의견 — 자금 결정의 단독 근거 아님 (P3 게이트 전)")
+
+
+def _settle_orphan_batches(conn, root: Path, provider, journal: Path) -> None:
+    """대기 중 프로세스가 죽어 원장에 안 들어간 배치 청구분을 원장에 넣는다.
+
+    월 상한은 원장을 보고 막는다 — 청구됐는데 원장에 없는 돈은 상한을 거짓말로 만든다.
+    """
+    from .llm import reconcile_research_batches
+    settled = reconcile_research_batches(provider.client, journal)
+    identity = provider.identity
+    for index, (qid, usage) in enumerate(settled, start=1):
+        queries.log_cost(
+            conn,
+            qid or "unknown",
+            f"failed:batch-orphan:{index}",
+            identity.model,
+            usage.input_tokens,
+            usage.output_tokens,
+            usage.cost_usd,
+            provider=identity.provider,
+            snapshot=identity.snapshot,
+            request_id=usage.request_id,
+            cached_input_tokens=usage.cached_input_tokens,
+            web_search_calls=usage.web_search_calls,
+            ledger_path=root / "calibration" / "cost_log.csv",
+        )
 
 
 def _persist_failed_costs(conn, root: Path, question_id: str, identity, budget) -> None:

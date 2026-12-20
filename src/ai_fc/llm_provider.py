@@ -110,8 +110,11 @@ class LLMProvider(Protocol):
 class AnthropicProvider:
     """Adapter that preserves the pre-abstraction Anthropic call path exactly."""
 
-    def __init__(self, client: Any, *, role: str = "official") -> None:
+    def __init__(self, client: Any, *, role: str = "official",
+                 batch_journal: Any = None) -> None:
         self.client = client
+        #: 배치 리서치 저널 경로 (None 이면 저널 없음 — 테스트·일회성 호출용)
+        self.batch_journal = batch_journal
         self.identity = ProviderIdentity(
             provider="anthropic",
             model=config.REASONING_MODEL,
@@ -133,6 +136,22 @@ class AnthropicProvider:
             user,
             budget,
             max_search_uses=max_search_uses,
+        )
+
+    def research_many(
+        self,
+        jobs: list[tuple[str, str, int | None]],
+        budget: PipelineBudget,
+        *,
+        question_id: str = "",
+    ) -> list[tuple[str, int, Usage]]:
+        """같은 질문의 리서치 여러 건을 Batch API 한 번에 보낸다 (요청 본문은 research 와 동일)."""
+        return llm.research_batch(
+            self.client,
+            jobs,
+            budget,
+            question_id=question_id,
+            journal_path=self.batch_journal,
         )
 
     def structured(
