@@ -49,21 +49,31 @@ HOLD without its exact source. Collection attempts do not imply that every
 source succeeded: errors retain the last verified personal chart and are shown
 with its original acquisition date and current missing-session status.
 
-The [local chart](http://127.0.0.1:8878/#trendlines/nasdaq) reads the companion
-directly. On GitHub Pages, **이 PC의 자동 추세선 연결** requests access to that
-same read-only service. Browsers that report an existing permission reconnect
-automatically. Browsers without a permission query reuse a successful connection
-within the current page. Until a response passes validation, Pages keeps the
-public widget visible. Only a fixed public symbol, interval and display settings
-go to the widget. Saved drawings belong to the origin where they were created.
+The [public chart](https://sung-jinpark.github.io/Jin-s-investing-prediction/#trendlines/nasdaq)
+opens daily candles without signing in or contacting the companion. The widget
+loads the selected instrument from its provider when the page opens. No user
+drawings, private prices or model results are sent to the provider.
 
-Each new chart opens at the latest session with all eligible automatic lines,
-the 200-session simple moving average and Bollinger bands (20, 2). Changing a
-filter or hiding an indicator lasts through background updates in that view.
-The public ESI fallback requests 20, 60, 120 and 200 **bars** at the selected
-interval. The Bitcoin fallback requests TradingView's moving average ribbon,
-linear regression and Bollinger bands. The personal trendlines require the
-companion's validated snapshots.
+- The [esi widget](https://esi-trade.vercel.app/chart/widgets) covers KOSPI,
+  Samsung Electronics, SK Hynix, Nasdaq Composite, S&P 500 and the Dow.
+  Its 200-bar upper and lower Bollinger bands are two standard deviations
+  from the simple moving average. A separate SMA highlights the center line.
+  The chart also shows 20-, 60- and 120-bar averages and 20-bar bands.
+- SOXX, NVDA, MU and Bitstamp BTCUSD use TradingView's
+  [moving average ribbon](https://www.tradingview.com/support/solutions/43000644913-moving-average-ribbon/),
+  [linear regression channel](https://www.tradingview.com/support/solutions/43000644936-linear-regression/)
+  and 20-bar Bollinger bands. The ribbon includes the 200-bar SMA.
+
+The provider calculates each study in the selected interval. A 200-day line
+needs 200 daily bars. Weekly and monthly charts require 200 weeks and 200
+months respectively. Coverage and delays vary by provider. Public channels
+follow their statistical definitions and can differ from private pivot lines.
+
+The [local chart](http://127.0.0.1:8878/#trendlines/nasdaq) reads the companion
+directly. Each new personal view opens at the latest session with all eligible
+automatic lines, the 200-session simple moving average and Bollinger bands
+(20, 2). Changing a filter or hiding an indicator lasts through background
+updates in that view. Saved drawings belong to the origin where they were created.
 
 Each asset has two graphs. **전체 추세선** uses every validated daily candle in
 the available capture and shows its actual first and last dates and candle
@@ -99,13 +109,9 @@ lists, chart preferences, alerts, recent views, pins and notes. It never
 contains an analytics credential or the original price archive. Preserve the
 file and the old origin until every imported chart has been checked.
 
-In the public Pages client, the page does not store chart data or a connection preference
-in browser storage. Leaving the trendline page stops its polling, and a hidden
-page pauses checks until it becomes visible again. The browser may show its
-normal local/loopback-network permission prompt. Grant it for the intended
-website if you want the connection. If access is denied or the companion is
-unavailable, the page shows a loading or unavailable state, or retains the last
-validated chart with its original date when one has already been loaded.
+The public Pages client has no loopback permission check. Its connection
+policy excludes loopback. The personal chart pauses background checks while
+hidden and stops polling when the user leaves the page.
 
 For foreground operation, or to start from existing files without an immediate
 acquisition:

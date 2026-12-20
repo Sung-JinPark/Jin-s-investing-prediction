@@ -51,8 +51,7 @@ const TREND_CHART_VIEWS=new Map();
 const TREND_MANUAL_STATES=new Map(),TREND_MANUAL_VIEWS=new Map();
 const TREND_MANUAL_LIMIT=100,TREND_MANUAL_STORAGE_PREFIX='jins-trendlines-drawings-v1:';
 let TREND_LOCAL_ENABLED=readTrendLocalPreference(),TREND_LOCAL_SESSION=null,TREND_LOCAL_EPOCH=0;
-let TREND_LOCAL_CONFIRMED=false;
-function readTrendLocalPreference(){return ['https://sung-jinpark.github.io','http://127.0.0.1:8878'].includes(globalThis.location?.origin);}
+function readTrendLocalPreference(){return globalThis.location?.origin==='http://127.0.0.1:8878';}
 function trendLocalVisible(){return typeof document==='undefined'||document.visibilityState!=='hidden';}
 function trendLocalCurrent(session,sequence=session.sequence){return TREND_LOCAL_SESSION===session&&session.epoch===TREND_LOCAL_EPOCH&&session.active&&session.root.isConnected&&sequence===session.sequence&&TREND_LOCAL_ENABLED;}
 function trendLocalKst(value){return value?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'medium'}).format(new Date(value)):'확인 대기';}
@@ -122,8 +121,7 @@ async function refreshTrendLocalSession(session){
     session.phase=row.stale||row.error?'stale':'connected';
     // A repeat visit can receive the exact same verified snapshot while a
     // public widget is still mounted. It still needs its first private paint.
-    if(session.publicPreview)TREND_LOCAL_CONFIRMED=true;
-    if(changed||session.publicPreview)session.onData();
+    if(changed)session.onData();
   })().catch(error=>{
     if(!trendLocalCurrent(session,sequence))return;
     const validation=!(error instanceof TypeError||error.name==='AbortError')&&/기준|검수|무결성|형식|올바|제한|계산|이전|자산|내용/.test(String(error.message));
@@ -152,7 +150,7 @@ function bindTrendLocalConnection(root,initial,reuse=null){
     window.addEventListener('pageshow',session.restore);
     Promise.resolve().then(()=>{if(TREND_LOCAL_ENABLED&&trendLocalCurrent(session))refreshTrendLocalSession(session);});
   }
-  session.root=root;session.initial=initial;session.publicPreview=false;session.onData=()=>renderTrendlinePage(initial,null,session);
+  session.root=root;session.initial=initial;session.onData=()=>renderTrendlinePage(initial,null,session);
   paintTrendLocalStatus(session);return session;
 }
 async function parseTrendPrivateImport(raw,assetId){
@@ -2359,8 +2357,7 @@ function ownerAccess(root,asset){
   if(options)options.append(actions);else heading.after(actions);
 }
 
-function trendlineAppNavigation(origin,view,hash,asset='nasdaq'){
-  if(origin==='https://sung-jinpark.github.io'&&view==='trendlines')return 'http://127.0.0.1:8878/#future/trendlines/'+encodeURIComponent(asset);
+function trendlineAppNavigation(origin,view,hash){
   if(origin==='http://127.0.0.1:8878'&&view!=='trendlines')return 'https://sung-jinpark.github.io/Jin-s-investing-prediction/'+hash;
   return null;
 }
@@ -2374,62 +2371,37 @@ function leaveTrendlineApp(event){
 const TREND_PUBLIC_SYMBOLS = new Map([
   ['kospi',['kr','^KS11']], ['samsung',['kr','005930.KS']], ['sk-hynix',['kr','000660.KS']],
   ['nasdaq',['us','^IXIC']], ['sp500',['us','^GSPC']], ['dow',['us','^DJI']],
-  ['soxx',['us','SOXX']], ['nvidia',['us','NVDA']], ['micron',['us','MU']],
-  ['bitcoin',['Bitstamp','BTCUSD']]
+  ['soxx',['NASDAQ','SOXX']], ['nvidia',['NASDAQ','NVDA']], ['micron',['NASDAQ','MU']],
+  ['bitcoin',['BITSTAMP','BTCUSD']]
 ]);
 function publicTrendChart(id,period='1d'){
   if(!TREND_PUBLIC_SYMBOLS.has(id)||!['1d','1w','1M'].includes(period))return null;
   const [market,symbol]=TREND_PUBLIC_SYMBOLS.get(id);
-  if(id==='bitcoin'){
-    const config={symbol:'BITSTAMP:BTCUSD',interval:period.slice(1).toUpperCase(),autosize:true,
-      width:'100%',height:'100%',theme:'light',style:'1',allow_symbol_change:false,hide_side_toolbar:false,
+  if(market==='BITSTAMP'||market==='NASDAQ'){
+    const ticker=market+':'+symbol;
+    const config={symbol:ticker,interval:period.slice(1).toUpperCase(),autosize:true,
+      width:'100%',height:'100%',theme:'light',style:'1',allow_symbol_change:false,hide_side_toolbar:true,
       studies:['STD;MA%Ribbon','STD;Linear_Regression','BB@tv-basicstudies'],support_host:'https://www.tradingview.com',
       utm_source:'sung-jinpark.github.io',utm_medium:'widget',utm_campaign:'advanced-chart'};
     return {symbol,src:'https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=kr#'+encodeURIComponent(JSON.stringify(config)),
-      link:'https://www.tradingview.com/chart/?symbol=BITSTAMP%3ABTCUSD',provider:'TradingView'};
+      link:'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(ticker),provider:'TradingView'};
   }
-  const query='market='+market+'&symbol='+encodeURIComponent(symbol)+'&tf='+period+'&studies=sma:20,sma:60,sma:120,sma:200,bb:20:2';
+  // ESI supports these exact indices and KRX instruments. Draw the SMA after
+  // the long band so the center has its own color and an explicit legend.
+  const query='market='+market+'&symbol='+encodeURIComponent(symbol)+'&tf='+period+'&studies=bb:200:2,sma:200,sma:60,sma:120,bb:20:2';
   const base='https://esi-trade.vercel.app/chart';
   return {symbol,src:base+'/embed?'+query+'&theme=light&h=540',link:base+'?'+query,provider:'esi'};
 }
-// Never request network permission from a visitor just for opening Pages.
-// Once granted, use the same validated, read-only session as the local app.
-async function trendLocalPermission(){
-  for(const name of ['loopback-network','local-network-access']){
-    try{
-      const permission=await globalThis.navigator?.permissions?.query({name});
-      if(permission?.state)return permission.state;
-    }catch(_){/* Older browsers may only recognize the other permission. */}
-  }
-  return 'unsupported';
+function publicTrendLegend(chart,period){
+  const unit={'1d':'일','1w':'주','1M':'개월'}[period],tv=chart.provider==='TradingView';
+  return `<span class="trend-key-ma">200${unit} 이동평균선</span>
+    <span class="trend-key-channel">${tv?'선형회귀 채널 상·하단':'200'+unit+' 볼린저 상·하단 (±2σ)'}</span>
+    <span>${tv?'20·50·100':'20·60·120'}${unit}선 · 볼린저밴드 (20, 2)</span>`;
 }
-function bindPublicTrendPreview(root,id,autoConnect){
-  const button=root.querySelector('[data-trend-connect]');
-  if(!button||!TREND_LOCAL_ENABLED||globalThis.location?.origin!=='https://sung-jinpark.github.io')return;
-  let epoch=TREND_LOCAL_EPOCH,session=null,manual=false;
-  const connect=()=>{
-    if(!root.isConnected||epoch!==TREND_LOCAL_EPOCH)return;
-    if(session){refreshTrendLocalSession(session);return;}
-    session=bindTrendLocalConnection(root,{asset:id});epoch=TREND_LOCAL_EPOCH;
-    session.publicPreview=true;
-  };
-  button.onclick=()=>{manual=true;connect();};
-  if(autoConnect)trendLocalPermission().then(state=>{
-    if(!manual&&(state==='granted'||state==='unsupported'&&TREND_LOCAL_CONFIRMED))connect();
-  });
-  // An explicit switch to a different public interval wins over a late reply.
-  return ()=>{
-    manual=true;TREND_LOCAL_CONFIRMED=false;
-    if(session&&session===TREND_LOCAL_SESSION){
-      stopTrendLocalSession();session=null;epoch=TREND_LOCAL_EPOCH;
-      root.querySelector('[data-trend-local-message]').textContent='공개 차트를 보고 있습니다.';
-    }
-  };
-}
-function renderTrendlineEntry(assetId,target,autoConnect=true){
+function renderTrendlineEntry(assetId){
   const id=TREND_PUBLIC_SYMBOLS.has(assetId)?assetId:'nasdaq';
   const label=TREND_VISIBLE_ASSETS.find(([key])=>key===id)[1];
-  const chart=publicTrendChart(id),btc=id==='bitcoin';
+  const chart=publicTrendChart(id),tv=chart.provider==='TradingView';
   const nav=TREND_VISIBLE_ASSETS.map(([key,name])=>`<a href="#trendlines/${key}"${key===id?' aria-current="page"':''}>${esc(name)}</a>`).join('');
   const root=el(`<div class="trend-page trend-public">
     <header class="trend-heading"><p class="eyebrow">상·하방 추세선 · 03</p><h1>상·하방 추세선</h1></header>
@@ -2437,14 +2409,14 @@ function renderTrendlineEntry(assetId,target,autoConnect=true){
     <section class="trend-body">
       <div class="trend-public-head"><h2>${esc(label)} <small>${esc(chart.symbol)}</small></h2>
       <div role="group" aria-label="차트 주기"><button type="button" data-frame-period="1d" aria-pressed="true">일봉</button><button type="button" data-frame-period="1w" aria-pressed="false">주봉</button><button type="button" data-frame-period="1M" aria-pressed="false">월봉</button></div></div>
-      <div class="trend-public-note"><span>${btc?'Bitstamp · 달러 기준 · 이동평균 리본 · 선형회귀 채널 · 볼린저밴드':'이동평균 20·60·120·200봉 · 볼린저밴드 (20, 2)'} · 지연 시세</span>
-      <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${btc?'BTCUSD chart by TradingView':'esi 상세 차트'} ↗</a></div>
-      <div class="trend-public-note"><button type="button" data-trend-connect>이 PC의 자동 추세선 연결</button>
-        <span data-trend-local-message role="status">연결하면 200일선과 장기 고점·저점 연결선을 함께 표시합니다.</span></div>
+      <div class="trend-public-legend ${tv?'trend-tv':'trend-esi'}" data-chart-legend aria-live="polite">${publicTrendLegend(chart,'1d')}</div>
       <iframe title="${esc(label)} 공개 차트" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(chart.src)}"></iframe>
-      <div class="trend-public-note"><span>공개 차트 · 선택한 주기의 봉 수 기준</span><button type="button" data-chart-reload>새로고침</button></div>
+      <div class="trend-public-note">
+        <span>${id==='bitcoin'?'Bitstamp · 달러 기준':'지연 시세'} · <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${tv?esc(chart.symbol)+' chart by TradingView':'esi 상세 차트'} ↗</a></span>
+        <button type="button" data-chart-reload>차트 새로고침</button>
+      </div>
     </section>
-    <details class="trend-private-options"><summary>개인 작업공간</summary><div class="trend-local-actions"><a href="${esc(target)}" rel="noreferrer noopener" target="_blank">이 PC의 갱신기에서 열기</a></div></details>
+    <details class="trend-private-options"><summary>개인 작업공간</summary></details>
   </div>`);
   let frame=root.querySelector('[data-public-chart]');
   // TradingView puts its options in the URL fragment. A fragment navigation
@@ -2458,11 +2430,11 @@ function renderTrendlineEntry(assetId,target,autoConnect=true){
   const link=root.querySelector('[data-chart-detail]');
   const buttons=root.querySelectorAll('[data-frame-period]');
   ownerAccess(root,id);mount(root);
-  const stopPreview=bindPublicTrendPreview(root,id,autoConnect);
+  const legend=root.querySelector('[data-chart-legend]');
   for(const button of buttons)button.onclick=()=>{
     const next=publicTrendChart(id,button.dataset.framePeriod);
     if(!next)return;
-    stopPreview?.();
+    legend.innerHTML=publicTrendLegend(next,button.dataset.framePeriod);
     for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
     link.href=next.link;show(next.src);
   };
@@ -2472,8 +2444,9 @@ function renderTrendlinePage(initial={},loadState=null,localSession=null){
   if(initial?.asset==='mag7'){globalThis.history?.replaceState(null,'','#trendlines/nasdaq');initial={...initial,asset:'nasdaq'};}
   if(TREND_ZOOM&&!(TREND_ZOOM.cells||[TREND_ZOOM.ws]).some(cell=>cell&&[cell.assetId,cell.pendingAsset,cell.pageContext?.assetId].includes(initial?.asset||'nasdaq')))closeTrendZoom(false);if(TRENDLINES_RESIZE){TRENDLINES_RESIZE.disconnect();TRENDLINES_RESIZE=null;}
   const assetId=initial?.asset||'nasdaq',projection=DATA?.trendlines||{},officialAsset=projection.assets?.find(row=>row.asset_id===assetId),localDetail=TREND_PRIVATE_DETAILS.get(assetId);let detail=localDetail||projection.details?.[assetId],validationError=null;
-  const chartNavigation=!['ready','stale'].includes(officialAsset?.status)&&trendlineAppNavigation(globalThis.location?.origin,'trendlines','',assetId);
-  if(chartNavigation&&!(localDetail&&localSession?.assetId===assetId&&trendLocalCurrent(localSession))){renderTrendlineEntry(assetId,chartNavigation);return;}
+  if(globalThis.location?.origin==='https://sung-jinpark.github.io'&&!['ready','stale'].includes(officialAsset?.status)){
+    renderTrendlineEntry(assetId);return;
+  }
   const workspace=trendManualState(assetId);
   if(workspace.ready&&!TREND_REPRESENTATIVE_VIEW_OPTIONS.has(assetId)&&workspace.view)TREND_REPRESENTATIVE_VIEW_OPTIONS.set(assetId,workspace.view);
   if(detail&&['ready','stale','unverified_display'].includes(detail.status)){try{trendValidateDetail(detail);}catch(error){validationError=error;detail=null;}}
@@ -2499,19 +2472,6 @@ function renderTrendlinePage(initial={},loadState=null,localSession=null){
   const corePrefs=polling&&session?.corePrefs||{indicators:[...TREND_CORE_KEYS]};
   host._trendCorePrefs=corePrefs;
   if(session)session.corePrefs=corePrefs;
-  if(chartNavigation){
-    const button=document.createElement('button');
-    button.type='button';button.textContent='공개 차트 보기';
-    button.onclick=()=>{
-      TREND_LOCAL_CONFIRMED=false;
-      stopTrendLocalSession();TRENDLINES_RESIZE?.disconnect();TRENDLINES_RESIZE=null;
-      renderTrendlineEntry(assetId,chartNavigation,false);
-    };
-    const local=document.createElement('a');
-    local.href=chartNavigation;local.rel='noreferrer noopener';local.target='_blank';
-    local.textContent='이 PC의 갱신기에서 열기';
-    root.querySelector('.trend-local-actions').append(local,button);
-  }
   const paint=()=>{TREND_REPRESENTATIVE_VIEW_OPTIONS.set(assetId,{family,scope,scale});workspace.view={...workspace.view,family,scope,scale};const full=TREND_FULL_DETAILS.get(assetId),pinnedFull=full?.source_snapshot_id===detail.snapshot_id?full:null,source=pinnedFull||detail,analysis=trendRepresentativeAnalysis(detail,pinnedFull,scale,family),bars=trendRepresentativeViewport(source,analysis,scope);drawnWidth=host.clientWidth;
     root.setAttribute?.('data-trend-representative-snapshot',analysis.representative_body?.snapshot_id||'');root.setAttribute?.('data-trend-long-snapshot',analysis.long_body?.snapshot_id||'');root.querySelectorAll('[data-trend-family]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.trendFamily===family)));root.querySelectorAll('[data-trend-scope]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.trendScope===scope)));root.querySelectorAll('[data-trend-scale]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.trendScale===scale)));
     root.querySelector('[data-trend-representative-insights]').innerHTML=trendRepresentativeCards(analysis,asset,family)+trendLongBoundaryRows(analysis,asset);root.querySelector('[data-trend-line-legend]').innerHTML=analysis.lines.map(line=>`<span><i style="border-color:${TREND_REPRESENTATIVE_COLORS[line.slot]}"></i>${esc(trendRepresentativeName(line))}</span>`).join('');
