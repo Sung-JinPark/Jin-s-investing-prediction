@@ -80,3 +80,33 @@ def test_research_call_accumulates_search_fees_across_pause_turns() -> None:
     assert budget.spent_usd == pytest.approx(total.cost_usd)
     assert total.cost_usd == pytest.approx(
         30_000 / 1e6 * 5 + 500 / 1e6 * 25 + 5 * config.WEB_SEARCH_COST_PER_CALL)
+
+
+def test_research_call_turns_on_prompt_caching_on_every_request() -> None:
+    """리서치 요청은 첫 호출과 pause_turn 재개 모두 자동 캐싱을 켠다 (2026-12-21).
+
+    캐싱이 꺼져 있으면 서버 측 검색 루프가 반복마다 누적 맥락을 정가로 다시 읽는다.
+    재개 요청에서 빠지면 앞 요청이 쓴 캐시를 못 읽으므로 모든 요청에 붙어야 한다.
+    """
+    responses = [
+        SimpleNamespace(usage=_usage_ns(input_tokens=1_000), id="msg_1",
+                        stop_reason="pause_turn",
+                        content=[SimpleNamespace(type="web_search_tool_result",
+                                                 content=[1])]),
+        SimpleNamespace(usage=_usage_ns(input_tokens=500, cache_read_input_tokens=1_000),
+                        id="msg_2", stop_reason="end_turn",
+                        content=[SimpleNamespace(type="text", text="보고서")]),
+    ]
+    seen: list[dict] = []
+
+    def create(**kw):
+        seen.append(kw)
+        return responses.pop(0)
+
+    client = SimpleNamespace(messages=SimpleNamespace(create=create))
+    _, _, total = llm.research_call(client, "system", "user", PipelineBudget(limit_usd=10.0))
+
+    assert len(seen) == 2
+    assert all(kw.get("cache_control") == {"type": "ephemeral"} for kw in seen)
+    # 캐시 읽기는 원장 cached_input_tokens 로 남아 효과를 사후 확인할 수 있다.
+    assert total.cached_input_tokens == 1_000

@@ -220,3 +220,56 @@ def test_lockfile_blocks_double_run(repo: Path, monkeypatch) -> None:
     with pytest.raises(orch.PreflightError, match="락파일"):
         orch.run_forecast(conn, repo, "fixture-coin-ath")
     lock.unlink()
+
+
+def _orphan_client(input_tokens: int):
+    """대기 중 죽은 실행이 남긴 배치 하나(끝남, 성공 1건)를 돌려주는 가짜 클라이언트."""
+    from types import SimpleNamespace
+    usage = SimpleNamespace(input_tokens=input_tokens, output_tokens=0,
+                            cache_creation_input_tokens=0, cache_read_input_tokens=0,
+                            server_tool_use=SimpleNamespace(web_search_requests=1))
+    msg = SimpleNamespace(id="msg_orphan", usage=usage, content=[], stop_reason="end_turn")
+    batches = SimpleNamespace(
+        retrieve=lambda batch_id: SimpleNamespace(id=batch_id, processing_status="ended"),
+        results=lambda batch_id: [SimpleNamespace(
+            custom_id="r0", result=SimpleNamespace(type="succeeded", message=msg))],
+    )
+    return SimpleNamespace(messages=SimpleNamespace(batches=batches))
+
+
+def _write_orphan_journal(repo: Path) -> Path:
+    import json
+    journal = Path(config.RESEARCH_BATCH_JOURNAL)  # conftest 가 임시 경로로 돌려 둔다
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    journal.write_text(json.dumps({"event": "submitted", "batch_id": "msgbatch_dead",
+                                   "question_id": "q-old"}) + "\n", encoding="utf-8")
+    return journal
+
+
+def test_orphan_batch_costs_are_settled_into_the_ledger_before_research(
+        repo: Path, monkeypatch) -> None:
+    """배치 대기 중 프로세스가 죽어도 청구분은 다음 실행이 원장에 넣는다 (2026-12-21)."""
+    _patch_estimate(monkeypatch, _fake_result())
+    journal = _write_orphan_journal(repo)
+    monkeypatch.setattr(orch.anthropic, "Anthropic", lambda **kw: _orphan_client(100_000))
+    conn = ingest.connect(repo / "db" / "index.db")
+
+    orch.run_forecast(conn, repo, "fixture-coin-ath", dry_run=False)
+
+    ledger = (repo / "calibration" / "cost_log.csv").read_text(encoding="utf-8")
+    assert "failed:batch-orphan:1" in ledger and "q-old" in ledger
+    assert journal.read_text(encoding="utf-8").count('"settled"') == 1
+
+
+def test_orphan_settlement_rechecks_the_monthly_cap(repo: Path, monkeypatch) -> None:
+    """정산된 고아 청구분이 월 상한 여유를 먹으면 새 회차는 막힌다."""
+    _patch_estimate(monkeypatch, _fake_result())
+    _write_orphan_journal(repo)
+    # 500만 토큰 x $5 x 0.5 = $12.5 — 월 상한 $15 에서 $4 회차 여유가 남지 않는다
+    monkeypatch.setattr(orch.config, "MONTHLY_BUDGET", 15.0)
+    monkeypatch.setattr(orch.anthropic, "Anthropic", lambda **kw: _orphan_client(5_000_000))
+    conn = ingest.connect(repo / "db" / "index.db")
+
+    with pytest.raises(orch.PreflightError):
+        orch.run_forecast(conn, repo, "fixture-coin-ath", dry_run=False)
+    assert list(F.iter_forecast_files(repo / "forecasts")) == []
