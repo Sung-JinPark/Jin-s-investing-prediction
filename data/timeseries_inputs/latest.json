@@ -1,12 +1,12 @@
 {
-  "bundle_id": "ts-inputs-38c98e671cd1c6b5305350d0",
-  "capture_completed_at": "2026-12-21T02:07:15.449836+00:00",
+  "bundle_id": "ts-inputs-99528ae3ea59a2ff9895e64e",
+  "capture_completed_at": "2026-12-21T18:59:30.633534+00:00",
   "changed": true,
-  "checked_at": "2026-12-21T02:08:53.216973+00:00",
-  "content_hash": "5002926a1dc1946c8633b65115ed6ef83e12d6c275e32507b4aecfa1080ed975",
+  "checked_at": "2026-12-21T19:00:53.916262+00:00",
+  "content_hash": "439188406e60b2d972358142155d5d89d46dda278511f86344933c80186b5500",
   "contract_id": "timeseries_inputs_refresh_v1",
   "eligibility_changed": true,
-  "eligibility_hash": "ea01e203e8a4350619f7648a300058e4b39b27a8074fc450a77cd43b9842339f",
+  "eligibility_hash": "5793fca738569aaece358be22b8bfa3cbb176635a533f1de2e48ec798fce67d8",
   "eligibility_status": "hold",
   "eligible_native_latest": {
     "DGS2": {
@@ -42,25 +42,25 @@
       "vintage_start": "2026-12-19T04:59:59+00:00"
     },
     "VIXCLS": {
-      "available_at": "2026-12-18T04:59:59+00:00",
-      "observation_time": "2026-12-17",
+      "available_at": "2026-12-19T04:59:59+00:00",
+      "observation_time": "2026-12-18",
       "series_id": "VIXCLS",
-      "source_hash": "91bdcdf49e7b3770b37a2b4cca39a2e3ca94e0c745319476b1233e6c5b03f2e5",
-      "value": 20.38,
-      "vintage_start": "2026-12-18T04:59:59+00:00"
+      "source_hash": "adc2ff5201bb1ded87d37b0b17e261f91d67e960e6f64b325690feedbc22db04",
+      "value": 17.39,
+      "vintage_start": "2026-12-19T04:59:59+00:00"
     }
   },
   "expected_session": "2026-12-18",
   "native_watermarks": {
-    "DGS2": "2026-12-21T02:07:12.243528+00:00",
-    "DTWEXBGS": "2026-12-21T02:07:14.195517+00:00",
-    "NASDAQCOM": "2026-12-21T02:07:10.835467+00:00",
-    "T10Y2Y": "2026-12-21T02:07:12.893631+00:00",
-    "VIXCLS": "2026-12-21T02:07:11.698747+00:00"
+    "DGS2": "2026-12-21T18:59:27.645180+00:00",
+    "DTWEXBGS": "2026-12-21T18:59:28.908528+00:00",
+    "NASDAQCOM": "2026-12-21T18:59:25.952508+00:00",
+    "T10Y2Y": "2026-12-21T18:59:28.224537+00:00",
+    "VIXCLS": "2026-12-21T18:59:27.022987+00:00"
   },
   "publication_allowed": true,
   "schema_version": 1,
-  "semantic_changed": false,
+  "semantic_changed": true,
   "source_failures": [],
   "source_status": [
     {
