@@ -77,7 +77,7 @@ const pages=['#today','#future','#statistics','#timeseries','#records/journal'].
 const otherOrigins=['https://example.com','http://localhost:8878','http://127.0.0.1:8879','http://sung-jinpark.github.io'].map(origin=>trendlineAppNavigation(origin,'trendlines','#future/trendlines/bitcoin','bitcoin'));
 process.stdout.write(JSON.stringify({charts,pages,otherOrigins}));''')
     for row in result['charts']:
-        assert row['entry'] == 'http://127.0.0.1:8878/#future/trendlines/' + row['asset']
+        assert row['entry'] is None
         assert row['inside'] is None
     for row in result['pages']:
         assert row['target'] == 'https://sung-jinpark.github.io/Jin-s-investing-prediction/' + row['hash']
@@ -96,16 +96,20 @@ globalThis.fetch=url=>requests.push(url);
 globalThis.mount=root=>mounted.push(root);
 globalThis.el=html=>{
   const frame={count:0,cloneNode(){return {...this}},replaceWith(newFrame){root.frame=newFrame;newFrame.count++;}};
-  const link={},reload={},buttons=['1d','1w','1M'].map(framePeriod=>({dataset:{framePeriod},setAttribute(k,v){this[k]=v}}));
-  const root={html,frame,link,reload,buttons,querySelectorAll:()=>buttons,querySelector:key=>({
-    '[data-public-chart]':frame,'[data-chart-detail]':link,'[data-chart-reload]':reload
+  const link={},reload={},legend={},buttons=['1d','1w','1M'].map(framePeriod=>({dataset:{framePeriod},setAttribute(k,v){this[k]=v}}));
+  const root={html,frame,link,reload,buttons,legend,querySelectorAll:()=>buttons,querySelector:key=>({
+    '[data-public-chart]':frame,'[data-chart-detail]':link,'[data-chart-reload]':reload,'[data-chart-legend]':legend
   })[key]};return root;
 };
 for(const asset of assets)renderTrendlinePage({asset});
 const results=mounted.map(({html,frame,link,buttons,reload},n)=>{
- const initial=publicTrendChart(assets[n]);
- buttons[1].onclick();reload.onclick();
- return {initial,week:mounted[n].frame.src,replaced:mounted[n].frame.count,link:link.href,selected:buttons[1]['aria-pressed'],
+ const initial=publicTrendChart(assets[n]),steps=[];
+ for(const button of [buttons[1],buttons[2],buttons[0]]){
+   button.onclick();reload.onclick();
+   steps.push({src:mounted[n].frame.src,link:link.href,selected:button['aria-pressed'],legend:mounted[n].legend.innerHTML});
+ }
+ return {initial,steps,replaced:mounted[n].frame.count,publicOnly:!(/127\.0\.0\.1|data-trend-connect|data-trend-local-message/.test(html)),
+         daily:html.includes('200일 이동평균선')&&html.includes('상·하단'),
          visible:html.includes('src="'+initial.src+'"')&&html.includes('referrerpolicy="no-referrer"')&&html.includes('sandbox="allow-scripts')};
 });
 process.stdout.write(JSON.stringify({assets,results,requests,targets,unchanged:JSON.stringify(DATA)===before,
@@ -118,64 +122,49 @@ process.stdout.write(JSON.stringify({assets,results,requests,targets,unchanged:J
     assert out['invalid'] == [None] * 3
     assert set(out['assets']) == set(expected) and len(out['results']) == 10
     for asset, result in zip(out['assets'], out['results']):
-        assert result['visible'] and result['selected'] == 'true' and result['replaced'] == 2
+        assert result['visible'] and result['daily'] and result['publicOnly'] and result['replaced'] == 6
         assert result['initial']['symbol'] == expected[asset]
-        for url, period in [(result['initial']['src'], '1d'), (result['week'], '1w')]:
-            parsed = urlsplit(url)
+        assert result['steps'][-1]['src'] == result['initial']['src']
+        for step, period, unit in zip(result['steps'], ['1w', '1M', '1d'], ['주', '개월', '일']):
+            assert step['selected'] == 'true' and '200' + unit + ' 이동평균선' in step['legend']
+            parsed = urlsplit(step['src'])
             assert parsed.scheme == 'https'
-            if asset == 'bitcoin':
-                assert parsed.netloc == 'www.tradingview-widget.com'
+            if asset in ('bitcoin', 'nvidia', 'micron', 'soxx'):
+                assert parsed.netloc == 'www.tradingview-widget.com' and parsed.path == '/embed-widget/advanced-chart/'
+                ticker = ('BITSTAMP:' if asset == 'bitcoin' else 'NASDAQ:') + expected[asset]
+                assert parse_qs(urlsplit(step['link']).query)['symbol'] == [ticker]
+                assert '선형회귀 채널 상·하단' in step['legend']
                 config = json.loads(unquote(parsed.fragment))
-                assert config['symbol'] == 'BITSTAMP:BTCUSD' and config['interval'] == period[-1].upper()
+                assert config['symbol'] == ticker and config['interval'] == period[-1].upper()
                 assert config['studies'] == ['STD;MA%Ribbon', 'STD;Linear_Regression', 'BB@tv-basicstudies']
             else:
                 assert parsed.netloc == 'esi-trade.vercel.app' and parsed.path == '/chart/embed'
                 query = parse_qs(parsed.query)
                 assert query['symbol'] == [expected[asset]] and query['tf'] == [period]
                 assert query['market'] == ['kr' if asset in ('kospi', 'samsung', 'sk-hynix') else 'us']
-                assert query['studies'] == ['sma:20,sma:60,sma:120,sma:200,bb:20:2']
-                assert query['studies'] == parse_qs(urlsplit(result['link']).query)['studies']
+                assert query['studies'] == ['bb:200:2,sma:200,sma:60,sma:120,bb:20:2']
+                assert '볼린저 상·하단' in step['legend']
+                assert query['studies'] == parse_qs(urlsplit(step['link']).query)['studies']
 
 
-@pytest.mark.parametrize('permission', ['granted', 'prompt', 'denied', 'unsupported'])
-def test_public_preview_only_auto_connects_with_permission_and_reopens_cached_chart(
-        tmp_path, private_import_envelope, permission):
-    program = local_browser_stub() + 'const envelope=' + json.dumps(private_import_envelope) + ';const status=' + json.dumps(
-        local_status_fixture(private_import_envelope)) + ';const permission=' + json.dumps(permission) + r""";
+def test_pages_never_probe_loopback_even_with_permission_or_legacy_preferences(tmp_path):
+    program = local_browser_stub() + r'''
 globalThis.location={origin:'https://sung-jinpark.github.io'};
-Object.defineProperty(globalThis,'navigator',{value:{permissions:{query:async()=>{
-  if(permission==='unsupported')throw Error('unsupported');return {state:permission};
-}}}});
-const button=nodes['[data-trend-connect]']=node(),requests=[],renders=[];
-globalThis.fetch=async(url,options)=>{
-  requests.push([url,options.credentials,options.method]);
-  return response(JSON.stringify(url.includes('/status/')?status:envelope));
-};
-renderTrendlinePage=(initial,load,session)=>{
-  renders.push([initial.asset,session.publicPreview,trendLocalCurrent(session)]);
-  session.publicPreview=false;
-};
+const requests=[],probes=[];
+Object.defineProperty(globalThis,'navigator',{value:{permissions:{query:async p=>{probes.push(p);return {state:'granted'};}}}});
+globalThis.fetch=async url=>{requests.push(url);throw Error('no loopback');};
+globalThis.DATA={trendlines:{assets:[]}};
+globalThis.el=html=>root;globalThis.mount=()=>{};
+root.querySelectorAll=()=>[];
+nodes['[data-chart-reload]']=node();
+nodes['[data-trend-connect]']=node();
 (async()=>{
-  TREND_LOCAL_ENABLED=true;
-  const tick=()=>new Promise(resolve=>setImmediate(resolve));
-  const settle=async()=>{await tick();await TREND_LOCAL_SESSION?.inflight;};
-  bindPublicTrendPreview(root,'bitcoin',true);await settle();const automatic=requests.length;
-  if(!automatic){button.onclick();await settle();}
-  await refreshTrendLocalSession(TREND_LOCAL_SESSION);stopTrendLocalSession();
-  bindPublicTrendPreview(root,'bitcoin',false);await settle();const afterOptOut=requests.length;
-  button.onclick();await settle();
-  listeners.pagehide({persisted:true});
-  listeners.pageshow({persisted:true});await settle();
-  stopTrendLocalSession();
-  root.isConnected=false;bindPublicTrendPreview(root,'bitcoin',true);await settle();
-  process.stdout.write(JSON.stringify({automatic,afterOptOut,requests,renders}));
-})();"""
-    out = run(tmp_path, program)
-    assert out['automatic'] == (2 if permission == 'granted' else 0)
-    assert out['afterOptOut'] == 4
-    assert out['renders'] == [['bitcoin', True, True]] * 2
-    assert out['requests'] == [[f'http://127.0.0.1:8878/api/private-trendlines/{path}', 'omit', 'GET']
-                               for path in ('status/bitcoin', 'bitcoin')] * 4
+  TREND_LOCAL_ENABLED=readTrendLocalPreference();
+  for(const [asset] of TREND_VISIBLE_ASSETS)renderTrendlinePage({asset});
+  await new Promise(resolve=>setImmediate(resolve));
+  process.stdout.write(JSON.stringify({requests,probes,local:!!TREND_LOCAL_SESSION,enabled:TREND_LOCAL_ENABLED}));
+})();'''
+    assert run(tmp_path, program) == {'requests': [], 'probes': [], 'local': False, 'enabled': False}
 
 
 @pytest.mark.parametrize('origin,hash_value,redirect', [
@@ -1502,11 +1491,11 @@ process.stdout.write(JSON.stringify({ids:model.lines.map(line=>line.line_id),dow
 
 
 @pytest.mark.parametrize('origin,stored,expected', [
-    ('https://sung-jinpark.github.io', None, True), ('http://127.0.0.1:8878', None, True),
+    ('https://sung-jinpark.github.io', None, False), ('http://127.0.0.1:8878', None, True),
     ('http://127.0.0.1:8879', None, False), ('http://localhost:8878', None, False),
     ('http://127.0.0.1:8878', {'schema_version': 1, 'enabled': False}, True),
-    ('https://sung-jinpark.github.io', {'schema_version': 1, 'enabled': True}, True),
-    ('https://sung-jinpark.github.io', {'schema_version': 1, 'enabled': 'true'}, True),
+    ('https://sung-jinpark.github.io', {'schema_version': 1, 'enabled': True}, False),
+    ('https://sung-jinpark.github.io', {'schema_version': 1, 'enabled': 'true'}, False),
 ])
 def test_auto_entry_uses_only_exact_trusted_origins_and_never_reads_or_writes_preferences(tmp_path, origin, stored, expected):
     program = local_browser_stub() + 'globalThis.location={origin:' + json.dumps(origin) + '};storage.legacy=' + json.dumps(stored) + r''';
@@ -1521,7 +1510,7 @@ def test_automatic_entry_is_bounded_fixed_readonly_and_keeps_public_data(tmp_pat
     program = local_browser_stub() + 'const raw=' + json.dumps(json.dumps(envelope)) + ';const status=' + json.dumps(status) + r''';
 const requests=[],publicData={trendlines:{status:'hold'}},before=JSON.stringify(publicData);
 globalThis.DATA=publicData;globalThis.fetch=async(url,options)=>{requests.push({url,method:options.method,credentials:options.credentials,mode:options.mode,cache:options.cache,redirect:options.redirect,space:options.targetAddressSpace});return response(url.includes('/status/')?JSON.stringify(status):raw);};
-(async()=>{globalThis.location={origin:'https://sung-jinpark.github.io'};TREND_LOCAL_ENABLED=readTrendLocalPreference();const session=bindTrendLocalConnection(root,{asset:'bitcoin'});let paints=0;session.onData=()=>paints++;TREND_VIEW_OPTIONS.set('bitcoin',{period:252,scale:'log'});await Promise.resolve();await session.inflight;const data=TREND_PRIVATE_DETAILS.get('bitcoin');stopTrendLocalSession();process.stdout.write(JSON.stringify({requests,paints,status:data.status,hash:data.content_hash,storageKeys:Object.keys(storage),view:TREND_VIEW_OPTIONS.get('bitcoin'),unchanged:before===JSON.stringify(publicData)}));})();'''
+(async()=>{globalThis.location={origin:'http://127.0.0.1:8878'};TREND_LOCAL_ENABLED=readTrendLocalPreference();const session=bindTrendLocalConnection(root,{asset:'bitcoin'});let paints=0;session.onData=()=>paints++;TREND_VIEW_OPTIONS.set('bitcoin',{period:252,scale:'log'});await Promise.resolve();await session.inflight;const data=TREND_PRIVATE_DETAILS.get('bitcoin');stopTrendLocalSession();process.stdout.write(JSON.stringify({requests,paints,status:data.status,hash:data.content_hash,storageKeys:Object.keys(storage),view:TREND_VIEW_OPTIONS.get('bitcoin'),unchanged:before===JSON.stringify(publicData)}));})();'''
     out = run(tmp_path, program)
     assert out['paints'] == 1 and out['unchanged']
     assert out['status'] == 'unverified_display' and out['hash'] == envelope['payload_sha256']

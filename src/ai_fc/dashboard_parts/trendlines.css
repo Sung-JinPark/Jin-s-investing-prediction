@@ -71,6 +71,12 @@
 .trend-public-head [aria-pressed=true]{color:white;background:#215c50;border-color:#215c50}
 .trend-public-note,.trend-private-options{font:13px/1.65 var(--sans);color:#596960;margin:12px 0}
 .trend-public-note a,.trend-private-options summary{color:#215c50;font-weight:650;text-underline-offset:3px;cursor:pointer}
+.trend-public-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:12px 0 14px;color:#52625a;font:13px/1.5 var(--sans)}
+.trend-public-legend .trend-key-ma,.trend-public-legend .trend-key-channel{display:inline-flex;align-items:center;gap:7px;color:#25342e;font-weight:650}
+.trend-key-ma::before,.trend-key-channel::before{content:"";width:20px;border-top:3px solid #7c4dff}
+.trend-key-channel::before{height:5px;border-block:2px solid #f08c00}
+.trend-tv .trend-key-ma::before{border-color:#f23645}
+.trend-tv .trend-key-channel::before{border-color:#2962ff}
 .trend-public iframe{display:block;border:0;width:100%;height:540px;background:white}
 .trend-public .trend-local-actions{justify-content:flex-start;flex-wrap:wrap}
 @media(max-width:620px){.trend-public-head h2{font-size:19px}.trend-public-head button{padding:9px}.trend-public-note{font-size:12px}.trend-public .trend-assets a{padding:9px 11px}}

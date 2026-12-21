@@ -23,12 +23,12 @@ def projection():
     return runpy.run_path(str(PREVIEW))['fixture_projection']()
 
 
-def test_pages_csp_allows_only_the_fixed_opt_in_loopback_service():
+def test_pages_csp_blocks_loopback_even_when_the_browser_previously_allowed_it():
     html = dashboard.render_html({'trendlines': projection()}, mode='pages')
     csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', html).group(1)
     connect = next(part.strip() for part in csp.split(';') if part.strip().startswith('connect-src ')).split()[1:]
-    assert 'http://127.0.0.1:8878' in connect
-    assert [target for target in connect if target.startswith('http:')] == ['http://127.0.0.1:8878']
+    assert '127.0.0.1' not in csp
+    assert not any(target.startswith('http:') for target in connect)
     assert "'self'" in connect and '*' not in connect
     assert 'localhost' not in csp and '127.0.0.1:*' not in csp
 
