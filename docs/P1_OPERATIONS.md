@@ -247,6 +247,11 @@ due 계산은 순수 함수라 PC가 꺼져 있던 날이 있어도 다음 실�
 | 예비 구간 | 마지막 **20%**($12~$15)는 마감 **D-30** 이내 질문 전용 | `MONTHLY_BUDGET_RESERVE_RATIO`·`RESERVE_DEADLINE_DAYS`, `reserve_zone_block_reason` |
 | 회차당 상한 | **$4** | `DEFAULT_PIPELINE_BUDGET` (실측 상단 $2.75 대비 45% 여유) |
 | provider sub-cap | anthropic = 전역 $15 · openai $2 | `*_MONTHLY_BUDGET` |
+| Console 조직 월 지출 한도 | **$50** (2026-12-21, 사용자가 콘솔에서 설정) | 코드 밖. Anthropic 조직 전체(ai-daily-news 포함)에 걸린다 |
+
+Console 한도는 코드 상한보다 높다. 이 저장소의 예측 지출은 코드 상한 $15가 먼저 막고, Console 한도는
+조직 전체 지출의 안전망이다. 한도에 닿으면 Anthropic 이 400 `invalid_request_error`("You have reached
+your specified API usage limits")로 거부한다.
 
 실패분도 append-only 비용 원장 합계에 포함한다. 일부 호출만 소비한 뒤 월 상한에서 실패하지
 않도록 전역·provider 양쪽 모두에 $4 전체 회차 여유를 요구한다. 따라서 누적 $11.00은 시작할
