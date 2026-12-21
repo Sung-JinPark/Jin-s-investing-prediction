@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "theme_listing_watch_v1",
-  "checked_at": "2026-12-20T12:22:49+00:00",
+  "checked_at": "2026-12-21T15:28:36+00:00",
   "watch_start": "2026-10-01",
   "census_through": "2026-10-22",
   "role": "listing_watch_with_auto_review",
@@ -10,18 +10,20 @@
     "rules": "data/contracts/theme_listing_auto_review_v3.yaml",
     "reviewer": "auto_rule_v3",
     "outcomes": {
-      "no_text": 7
+      "counted": 1,
+      "no_text": 7,
+      "not_theme": 1
     },
-    "added": 0,
-    "reviewed": 0,
+    "added": 1,
+    "reviewed": 1,
     "pipeline_moved": []
   },
   "auto_rule": {
     "contract": "data/contracts/theme_listing_auto_review_v3.yaml",
     "reviewer": "auto_rule_v3",
     "rules_fixed_at": "2026-10-27T09:34:42Z",
-    "auto_counted": 18,
-    "auto_not_counted": 80,
+    "auto_counted": 19,
+    "auto_not_counted": 81,
     "holdout": {
       "n": 811,
       "recall": 0.872,
@@ -38,13 +40,13 @@
     }
   },
   "review_grace_days": 7,
-  "additions_sha256": "d92fb5ac1c7bf8393bb54c85124c97c18cfae3797509f18deb7bed0e1f68896e",
+  "additions_sha256": "76e3b363ca4878d579e647d80b4c2b137f4480804707cb63cc1b2228d9fde242",
   "venues": {
     "cn_a": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 19,
       "label": "중국 A주(상해·심천·북경)",
       "source_url": "https://data.eastmoney.com/xg/xg/"
@@ -52,26 +54,26 @@
     "hk_main": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
-      "rows": 18,
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
+      "rows": 19,
       "label": "홍콩 Main Board",
       "source_url": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board"
     },
     "kr": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
-      "rows": 32,
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
+      "rows": 33,
       "label": "한국 KOSPI·KOSDAQ",
       "source_url": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"
     },
     "jp": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 20,
       "label": "일본 JPX",
       "source_url": "https://www.jpx.co.jp/listing/stocks/new/index.html"
@@ -79,8 +81,8 @@
     "tw_twse": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 8,
       "label": "대만 TWSE",
       "source_url": "https://www.twse.com.tw/zh/listed/listed-company/newlisting.html"
@@ -88,8 +90,8 @@
     "tw_tpex": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 12,
       "label": "대만 TPEx",
       "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
@@ -97,8 +99,8 @@
     "euronext": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 17,
       "label": "Euronext(파리·밀라노·암스테르담·브뤼셀·오슬로·리스본·더블린)",
       "source_url": "https://live.euronext.com/en/ipo-showcase"
@@ -106,8 +108,8 @@
     "lse": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 12,
       "label": "런던 LSE(Main·AIM)",
       "source_url": "https://www.londonstockexchange.com/reports?tab=new-issues-and-ipos"
@@ -115,8 +117,8 @@
     "us_adr": {
       "status": "current",
       "error": null,
-      "checked_at": "2026-12-20T12:22:49+00:00",
-      "last_ok_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
+      "last_ok_at": "2026-12-21T15:28:36+00:00",
       "rows": 1,
       "label": "미국 ADS 첫 공모(SEC 424B4)",
       "source_url": "https://efts.sec.gov/LATEST/search-index"
@@ -124,7 +126,7 @@
     "us_ipo": {
       "status": "stale",
       "error": "TimeoutError: The read operation timed out",
-      "checked_at": "2026-12-20T12:22:49+00:00",
+      "checked_at": "2026-12-21T15:28:36+00:00",
       "last_ok_at": "2026-12-17T13:08:39+00:00",
       "rows": 0,
       "label": "미국 보통주(상장 대기 회사만)",
@@ -144,12 +146,12 @@
     "아부다비 ADX"
   ],
   "summary": {
-    "listings": 141,
+    "listings": 143,
     "by_status": {
       "auto_excluded": 16,
-      "counted": 22,
+      "counted": 23,
       "pending_review": 7,
-      "reviewed": 96
+      "reviewed": 97
     },
     "pending_review": 7,
     "pending_theme_hint": 0,
@@ -2708,6 +2710,33 @@
       "pipeline_match": false
     },
     {
+      "venue": "hk_main",
+      "country": "HK",
+      "exchange": "HKEX",
+      "board": "Main",
+      "code": "06800",
+      "company": "Rayson HI-TECH(SZ) Co., Ltd. - H Shares",
+      "listing_date": "2026-12-18",
+      "industry": "",
+      "business": "",
+      "offer": "218",
+      "auto_exclusion": null,
+      "source_url": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board",
+      "first_seen_at": "2026-12-21T15:28:36+00:00",
+      "status": "counted",
+      "reason": null,
+      "theme_hint": false,
+      "pipeline_match": false,
+      "auto_review": {
+        "decision": "counted",
+        "theme": "semiconductor",
+        "evidence": "산업 분류 半导体",
+        "text": "主要从事嵌入式存储产品及其他存储产品的研发、测试及销售。 该公司的嵌入式存储产品组合包括动态随机存取记忆体(DRAM)产品、NAND Flash产品以及多晶片(MCP)封装嵌入式存储产品。 该公司经营“RAYSON”和“ARTMEM”品牌。 该公司的其他产品主要包括固态硬碟(SSD)和记忆体条(DIMM)。 该公司的产品应用于多个终端领域,包括消费电子产品,例如智能手机、笔记型电脑、平板电脑、教育电子、智慧家居、可穿戴设备及智慧型机器人,同时也涵盖工业领域和智慧座舱系统。  ",
+        "industry": "半导体",
+        "text_source": "https://emweb.securities.eastmoney.com/PC_HKF10/pages/home/index.html?code=06800"
+      }
+    },
+    {
       "venue": "jp",
       "country": "JP",
       "exchange": "TSE",
@@ -2920,6 +2949,33 @@
       "reason": "not_theme",
       "theme_hint": false,
       "pipeline_match": false
+    },
+    {
+      "venue": "kr",
+      "country": "KR",
+      "exchange": "KRX",
+      "board": "KOSDAQ",
+      "code": "48020",
+      "company": "인터엑스",
+      "listing_date": "2026-12-21",
+      "industry": "소프트웨어 개발 및 공급업",
+      "business": "AX솔루션 및 AX컨설팅",
+      "offer": "8,000",
+      "auto_exclusion": null,
+      "source_url": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain",
+      "first_seen_at": "2026-12-21T15:28:36+00:00",
+      "status": "reviewed",
+      "reason": "not_theme",
+      "theme_hint": false,
+      "pipeline_match": false,
+      "auto_review": {
+        "decision": "not_theme",
+        "theme": null,
+        "evidence": "사업 설명 첫 문장에 AI·반도체 제품 없음",
+        "text": "AX솔루션 및 AX컨설팅",
+        "industry": "소프트웨어 개발 및 공급업",
+        "text_source": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"
+      }
     }
   ]
 }
