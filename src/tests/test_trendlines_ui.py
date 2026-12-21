@@ -85,7 +85,7 @@ process.stdout.write(JSON.stringify({charts,pages,otherOrigins}));''')
     assert result['otherOrigins'] == [None] * 4
 
 
-def test_public_chart_uses_fixed_embeds_without_local_probe_or_owner_data(tmp_path):
+def test_public_bands_remain_available_with_fixed_symbols_and_intervals(tmp_path):
     out = run(tmp_path, r'''
 const TREND_PRIVATE_DETAILS=new Map(),mounted=[],targets=[],requests=[];
 const assets=TREND_VISIBLE_ASSETS.map(a=>a[0]);
@@ -98,10 +98,10 @@ globalThis.el=html=>{
   const frame={count:0,cloneNode(){return {...this}},replaceWith(newFrame){root.frame=newFrame;newFrame.count++;}};
   const link={},reload={},legend={},buttons=['1d','1w','1M'].map(framePeriod=>({dataset:{framePeriod},setAttribute(k,v){this[k]=v}}));
   const root={html,frame,link,reload,buttons,legend,querySelectorAll:()=>buttons,querySelector:key=>({
-    '[data-public-chart]':frame,'[data-chart-detail]':link,'[data-chart-reload]':reload,'[data-chart-legend]':legend
+    '[data-pivot-mode]':{},'[data-band-mode]':{},'[data-public-chart]':frame,'[data-chart-detail]':link,'[data-chart-reload]':reload,'[data-chart-legend]':legend
   })[key]};return root;
 };
-for(const asset of assets)renderTrendlinePage({asset});
+for(const asset of assets)renderTrendlineEntry(asset,false);
 const results=mounted.map(({html,frame,link,buttons,reload},n)=>{
  const initial=publicTrendChart(assets[n]),steps=[];
  for(const button of [buttons[1],buttons[2],buttons[0]]){
@@ -147,6 +147,107 @@ process.stdout.write(JSON.stringify({assets,results,requests,targets,unchanged:J
                 assert query['studies'] == parse_qs(urlsplit(step['link']).query)['studies']
 
 
+def test_public_pivot_mode_is_the_default_and_controls_do_not_persist(tmp_path):
+    out = run(tmp_path, local_browser_stub() + r"""
+globalThis.location={origin:'https://sung-jinpark.github.io'};
+globalThis.DATA={trendlines:{assets:[]}};
+let view,btc=0;
+globalThis.el=html=>({...root,html,querySelectorAll:()=>[]});
+globalThis.mount=r=>{view=r};
+for(const key of ['[data-pivot-mode]','[data-band-mode]','[data-chart-reload]'])nodes[key]=node();
+bindPublicBtc=()=>btc++;
+const result={};
+for(const [asset] of TREND_VISIBLE_ASSETS){
+  renderTrendlinePage({asset});
+  const initial=view.html;
+  nodes['[data-band-mode]'].onclick();
+  const bands=view.html.includes('data-frame-period')&&view.html.includes('상·하단');
+  nodes['[data-pivot-mode]'].onclick();
+  result[asset]={initial,bands,restored:initial===view.html};
+}
+process.stdout.write(JSON.stringify({result,btc}));
+""")
+    expected = {'kospi': 'yMsj0Hjy', 'samsung': 'RSRcm1tU', 'sk-hynix': 'lxvwZAaT',
+                'nasdaq': 'hLWjOyWS', 'sp500': 'rVmFAhf9', 'dow': '1gbTNa5p',
+                'soxx': 'KaUnwcif', 'nvidia': 'WrXRzcAX', 'micron': 'yAIMQMD7'}
+    assert set(out['result']) == set(expected) | {'bitcoin'} and out['btc'] == 2
+    for asset, result in out['result'].items():
+        html = result['initial']
+        assert result['bands'] and result['restored']
+        assert all(label in html for label in ('고점 연결선', '저점 연결선', '200일 이동평균선', '좌우 10개 봉'))
+        assert '127.0.0.1' not in html and 'data-trend-connect' not in html
+        assert 'data-pivot-mode aria-pressed="true"' in html and '선형회귀' not in html
+        if asset == 'bitcoin':
+            assert 'data-btc-plot' in html and 'CoinSpectrum' in html and 'CC BY 4.0' in html
+            assert '<iframe' not in html and 'Bitstamp' not in html
+        else:
+            assert f'src="https://esi-trade.vercel.app/chart/s/{expected[asset]}#chart-workspace-tools"' in html
+            assert 'referrerpolicy="no-referrer"' in html and 'sandbox="allow-scripts' in html
+
+
+BTC_DAILY_FIXTURE = r"""
+const sample={v:1,id:'bitcoin',sym:'BTC',cols:['day','o','h','l','c','volUsd'],
+  d:Array.from({length:500},(_,i)=>[18000+i,100,({360:130,395:125,435:120,498:145})[i]||101,
+  ({365:70,415:75,463:80,498:65})[i]||99,100,1000])};
+"""
+
+
+def test_public_bitcoin_connects_actual_extremes_and_extends_both_to_last_bar(tmp_path):
+    import re
+    from xml.etree import ElementTree as ET
+    result = run(tmp_path, BTC_DAILY_FIXTURE + r"""
+const rows=publicBtcRows(sample),pivots=publicBtcLines(rows);
+const svg=[320,1024].map(width=>publicBtcSvg(rows,width));
+sample.d[436][2]=120;
+const tied=publicBtcLines(publicBtcRows(sample));
+const rejects=[p=>p.id='wrong',p=>p.v=2,p=>p.sym='ETH',p=>p.cols.reverse(),p=>p.d.splice(250,1),
+  p=>p.d[420][3]=110,p=>p.d[450][2]=null,p=>p.d.at(-1)[0]=Math.ceil(Date.now()/86400000),
+  p=>p.d=p.d.slice(-199),p=>p.d.forEach(r=>r[2]=101)].map(change=>{
+  const p=JSON.parse(JSON.stringify(sample));change(p);
+  try{publicBtcSvg(publicBtcRows(p),320);return false}catch(_){return true}
+});
+process.stdout.write(JSON.stringify({svg,pivots,tied,rejects}));""")
+    assert result['pivots'] == result['tied'] == {'high': [395, 435], 'low': [415, 463]}
+    assert all(result['rejects'])
+    for svg in result['svg']:
+        assert 'NaN' not in svg and 'Infinity' not in svg
+        root = ET.fromstring(svg)
+        ma = root.find(".//{*}path[@stroke='#7c4dff']")
+        assert ma is not None and len(set(re.findall(r'M?[0-9.]+ ([0-9.]+)', ma.get('d')))) == 1
+        for field in ('high', 'low'):
+            group = root.find(f".//{{*}}g[@data-pivot='{field}']")
+            circles = group.findall('{*}circle')
+            assert len(circles) == 2
+            x, y, end_x, end_y = map(float, re.findall(r'[0-9.]+', group.find('{*}path').get('d')))
+            assert x == float(circles[0].get('cx')) and y == float(circles[0].get('cy'))
+            bx, by = float(circles[1].get('cx')), float(circles[1].get('cy'))
+            a, b = result['pivots'][field]
+            assert x < bx < end_x and (end_x-x)/(bx-x) == pytest.approx((499-a)/(b-a))
+            assert (by-y)/(bx-x) == pytest.approx((end_y-y)/(end_x-x))
+            assert (end_y > y) == (field == 'high')
+
+
+def test_public_btc_fetch_is_anonymous_and_failed_refresh_retains_dated_chart(tmp_path):
+    out = run(tmp_path, local_browser_stub() + BTC_DAILY_FIXTURE + r"""
+const plot=nodes['[data-btc-plot]']=node(),status=nodes['[data-btc-status]']=node(),button=nodes['[data-chart-reload]']=node();
+const requests=[];
+globalThis.fetch=async(url,o)=>{
+  requests.push([url,o.credentials,o.referrerPolicy,o.redirect]);
+  return {ok:true,json:async()=>requests.length===1?sample:{}};};
+(async()=>{
+  bindPublicBtc(root);
+  await new Promise(resolve=>setImmediate(resolve));
+  const initial=plot.innerHTML,first=status.textContent;
+  await button.onclick();stopPublicBtc();
+  process.stdout.write(JSON.stringify({requests,drawn:initial.includes('data-pivot="high"'),first,
+    retained:initial===plot.innerHTML,status:status.textContent,stopped:!stopPublicBtc&&!listeners.visibilitychange}));
+})();""")
+    assert out['requests'] == [['https://coin-spectrum.com/api/v1/history/bitcoin.json', 'omit', 'no-referrer', 'error']]*2
+    assert out['drawn'] and out['retained'] and out['stopped']
+    assert 'UTC 마감' in out['first'] and '지연' in out['first']
+    assert out['first'][:10] in out['status'] and '차트 유지' in out['status']
+
+
 def test_pages_never_probe_loopback_even_with_permission_or_legacy_preferences(tmp_path):
     program = local_browser_stub() + r'''
 globalThis.location={origin:'https://sung-jinpark.github.io'};
@@ -158,6 +259,9 @@ globalThis.el=html=>root;globalThis.mount=()=>{};
 root.querySelectorAll=()=>[];
 nodes['[data-chart-reload]']=node();
 nodes['[data-trend-connect]']=node();
+nodes['[data-pivot-mode]']=node();
+nodes['[data-band-mode]']=node();
+bindPublicBtc=()=>{}; // Isolated public BTC request is checked separately below.
 (async()=>{
   TREND_LOCAL_ENABLED=readTrendLocalPreference();
   for(const [asset] of TREND_VISIBLE_ASSETS)renderTrendlinePage({asset});

@@ -27,6 +27,8 @@ def test_pages_csp_blocks_loopback_even_when_the_browser_previously_allowed_it()
     html = dashboard.render_html({'trendlines': projection()}, mode='pages')
     csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', html).group(1)
     connect = next(part.strip() for part in csp.split(';') if part.strip().startswith('connect-src ')).split()[1:]
+    assert [x for x in connect if 'coin-spectrum' in x] == ['https://coin-spectrum.com/api/v1/history/bitcoin.json']
+    assert 'https://esi-trade.vercel.app/chart/s/' in csp
     assert '127.0.0.1' not in csp
     assert not any(target.startswith('http:') for target in connect)
     assert "'self'" in connect and '*' not in connect

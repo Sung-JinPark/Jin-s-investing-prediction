@@ -2366,8 +2366,159 @@ function leaveTrendlineApp(event){
   const hash=globalThis.location.hash||'#today';if(hash==='#app'||/^#(?:future\/)?trendlines(?:\/|$)/.test(hash))return;
   const target=trendlineAppNavigation(globalThis.location.origin,'other',hash);event.stopImmediatePropagation();globalThis.TrendlineUI?.cleanup();globalThis.location.replace(target);
 }
-// Public charts run on the provider's origin. No private chart, workspace or
-// model data crosses the frame boundary. Only fixed instruments and periods.
+// Public display only. Never mix these views into the official projections,
+// the personal workspace, or the chart replay / forecast inputs.
+// Fixed esi shared layouts contain only public symbol and indicator settings.
+// Daily autotrend(n=10, rule=0), SMA 200/60/120, BB 20/2 and volume.
+const TREND_PIVOT_SHARES=new Map([
+  ['kospi','yMsj0Hjy'],['samsung','RSRcm1tU'],['sk-hynix','lxvwZAaT'],
+  ['nasdaq','hLWjOyWS'],['sp500','rVmFAhf9'],['dow','1gbTNa5p'],
+  ['soxx','KaUnwcif'],['nvidia','WrXRzcAX'],['micron','yAIMQMD7']
+]);
+const TREND_BTC_DAILY='https://coin-spectrum.com/api/v1/history/bitcoin.json';
+let stopPublicBtc=null;
+function publicBtcRows(payload){
+  if(payload?.v!==1||payload.id!=='bitcoin'||payload.sym!=='BTC'||JSON.stringify(payload.cols)!=='["day","o","h","l","c","volUsd"]'||
+     !Array.isArray(payload.d)||payload.d.length<350)
+    throw new Error('BTC 일봉의 종목, 열 또는 기간이 올바르지 않습니다');
+  const today=Math.floor(Date.now()/86400000);
+  return payload.d.slice(-500).map((bar,i,bars)=>{
+    if(!Array.isArray(bar)||bar.length!==6)throw new Error('BTC 일봉에 누락된 열이 있습니다');
+    const [day,open,high,low,close,volume]=bar;
+    if(!Number.isInteger(day)||day<0||day>=today||(i&&day!==bars[i-1][0]+1))
+      throw new Error('BTC 일봉의 날짜가 연속된 UTC 마감일이 아닙니다');
+    if(![open,high,low,close].every(v=>Number.isFinite(v)&&v>0)||low>Math.min(open,close)||
+       high<Math.max(open,close)||!Number.isFinite(volume)||volume<0)
+      throw new Error('BTC 일봉의 가격 또는 거래량이 올바르지 않습니다');
+    return {day,open,high,low,close};
+  });
+}
+function publicBtcLines(rows){
+  const high=[],low=[];
+  for(let i=10;i<rows.length-10;i++){
+    // Match the shared chart. Resolve a tie in favor of the earlier candle.
+    const left=rows.slice(i-10,i),right=rows.slice(i+1,i+11);
+    if(left.every(bar=>bar.high<rows[i].high)&&right.every(bar=>bar.high<=rows[i].high))high.push(i);
+    if(left.every(bar=>bar.low>rows[i].low)&&right.every(bar=>bar.low>=rows[i].low))low.push(i);
+  }
+  return {high:high.slice(-2),low:low.slice(-2)};
+}
+function publicBtcSvg(rows,width){
+  const {high,low}=publicBtcLines(rows),last=rows.length-1;
+  if(high.length<2||low.length<2)throw new Error('BTC 고점 또는 저점이 두 개 미만입니다');
+  const W=Number.isFinite(width)?Math.max(260,Math.round(width)):320,mobile=W<560,H=mobile?380:500;
+  const left=8,right=W-66,top=34,bottom=H-30,red='#c23748',blue='#1f64cf';
+  const first=Math.max(0,Math.min(rows.length-(mobile?105:160),high[0]-5,low[0]-5));
+  const step=(right-left)/(last-first+1),x=i=>left+step*(i-first+.5);
+  const dates=i=>new Date(rows[i].day*86400000).toISOString().slice(0,10);
+  const usd=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+  const prices=[],paths=[[],[],[],[],[],[]];
+  const add=(k,i,v)=>{paths[k].push([i,v]);prices.push(v);};
+  for(let i=first;i<=last;i++){
+    const bar=rows[i];
+    prices.push(bar.high,bar.low);
+    for(const [k,n] of [20,60,120,200].entries()){
+      if(i<n-1)continue;
+      const period=rows.slice(i-n+1,i+1),mean=period.reduce((sum,b)=>sum+b.close,0)/n;
+      add(k,i,mean);
+      if(n===20){
+        const spread=2*Math.sqrt(period.reduce((sum,b)=>sum+(b.close-mean)**2,0)/n);
+        add(4,i,mean+spread);add(5,i,mean-spread);
+      }
+    }
+  }
+  const lines=[['high',high,red,'고점'],['low',low,blue,'저점']].map(([field,[a,b],color,label])=>{
+    const v=rows[a][field],w=rows[b][field],end=w+(w-v)*(last-b)/(b-a);
+    if(!Number.isFinite(end)||end<=0)throw new Error('BTC 추세선 연장값이 유효하지 않습니다');
+    prices.push(end);
+    return {a,b,v,w,end,color,label};
+  });
+  const min=Math.min(...prices),max=Math.max(...prices),span=max-min;
+  if(!Number.isFinite(span)||span<=0)throw new Error('BTC 차트의 가격 범위가 유효하지 않습니다');
+  const y=v=>bottom-10-(v-min)/span*(bottom-top-20),close=rows[last].close;
+  const out=[`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="BTC/USD 일봉과 200일 이동평균, 고점·저점 추세선" font-size="11" fill="#53665e"><title>${dates(last)} UTC · BTC/USD $${usd(close)}</title>`];
+  const text=(x,y,s,anchor='start',color='#53665e')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}">${esc(s)}</text>`;
+  for(let j=0;j<=5;j++){
+    const price=min+j*span/5,h=y(price);
+    out.push(`<path d="M${left} ${h}H${right}" stroke="#e6ece8"/>`);
+    if(Math.abs(h-y(close))>16)out.push(text(right+6,h+4,usd(Math.round(price))));
+  }
+  const ticks=mobile?2:4;
+  for(let j=0;j<=ticks;j++){
+    const i=Math.round(first+(last-first)*j/ticks);
+    out.push(text(x(i),H-10,dates(i).slice(2),j===0?'start':j===ticks?'end':'middle'));
+  }
+  for(let i=first;i<=last;i++){
+    const {open,high,low,close}=rows[i],color=close>=open?'#d7645e':'#4982c0';
+    const title=`${dates(i)} UTC · 시 ${usd(open)} 고 ${usd(high)} 저 ${usd(low)} 종 ${usd(close)}`;
+    const body=Math.max(1,step*.68);
+    out.push(`<g fill="${color}"><title>${title}</title><path d="M${x(i)} ${y(high)}V${y(low)}" stroke="${color}"/>`,
+      `<rect x="${x(i)-body/2}" y="${y(Math.max(open,close))}" width="${body}" height="${Math.max(1,Math.abs(y(open)-y(close)))}"/></g>`);
+  }
+  const colors=['#f08c00','#0b9b83','#996832','#7c4dff','#f08c00','#f08c00'];
+  paths.forEach((points,k)=>{
+    const d=points.map(([i,v],j)=>`${j?'L':'M'}${x(i).toFixed(2)} ${y(v).toFixed(2)}`).join('');
+    out.push(`<path d="${d}" fill="none" stroke="${colors[k]}" stroke-width="${k===3?2.2:1.2}" opacity="${k===0||k>3 ? 0.75 : 1}"/>`);
+  });
+  lines.forEach(({a,b,v,w,end,color,label},k)=>{
+    const title=`${label} ${dates(a)} $${usd(v)} → ${dates(b)} $${usd(w)}`;
+    out.push(text(k?W-8:8,19,`${label} ${dates(a).slice(5)} → ${dates(b).slice(5)}`,k?'end':'start',color));
+    out.push(`<g data-pivot="${k?'low':'high'}" fill="${color}" stroke="${color}"><title>${title}</title><path d="M${x(a)} ${y(v)}L${x(last)} ${y(end)}" stroke-width="2.2"/>`);
+    for(const [i,value] of [[a,v],[b,w]])out.push(`<circle cx="${x(i)}" cy="${y(value)}" r="3.8" stroke="white" stroke-width="1.5"/>`);
+    out.push('</g>');
+  });
+  out.push(`<path d="M${left} ${y(close)}H${right}" stroke="#215c50" stroke-dasharray="3 4" opacity=".5"/>`);
+  out.push(`<rect x="${right}" y="${y(close)-10}" width="65" height="20" rx="3" fill="#215c50"/>`,text(right+32,y(close)+4,usd(Math.round(close)),'middle','white'),'</svg>');
+  return out.join('');
+}
+
+function bindPublicBtc(root){
+  const host=root.querySelector('[data-btc-plot]'),status=root.querySelector('[data-btc-status]');
+  let rows=null,request=null,width=0,active=true,checked=0;
+  const paint=next=>{
+    const nextWidth=host.clientWidth;
+    host.innerHTML=publicBtcSvg(next,nextWidth);
+    rows=next;width=nextWidth;
+  };
+  const refresh=async()=>{
+    if(!active||request||!root.isConnected||!trendLocalVisible())return;
+    const controller=request=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),18000);
+    checked=Date.now();
+    status.textContent=rows?'일봉 갱신 중…':'달러 기준 마감 일봉을 불러오는 중…';
+    try{
+      const response=await fetch(TREND_BTC_DAILY,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+        cache:'no-cache',signal:controller.signal});
+      if(!response.ok)throw new Error('일봉 서버 응답 오류 (HTTP '+response.status+')');
+      const next=publicBtcRows(await response.json());
+      if(!active||!root.isConnected)return;
+      const day=next.at(-1).day;
+      if(rows&&day<rows.at(-1).day)throw new Error('기존 차트보다 오래된 일봉입니다');
+      paint(next);
+      const lag=Math.floor(Date.now()/86400000)-day;
+      status.textContent=new Date(day*86400000).toISOString().slice(0,10)+' UTC 마감'+(lag>1?' · 최신 마감일보다 '+(lag-1)+'일 지연':'');
+    }catch(error){
+      if(!active||!root.isConnected)return;
+      const reason=error.name==='AbortError'?'일봉 요청 시간 초과':error.message;
+      const retained=rows?new Date(rows.at(-1).day*86400000).toISOString().slice(0,10)+' UTC 차트 유지':'차트 새로고침을 눌러 다시 시도하세요.';
+      status.textContent=reason+' · '+retained;
+    }finally{clearTimeout(timeout);request=null;}
+  };
+  const observer=globalThis.ResizeObserver?new ResizeObserver(()=>{
+    if(active&&root.isConnected&&rows&&host.clientWidth>0&&width!==host.clientWidth)paint(rows);
+  }):null;
+  observer?.observe(host);
+  const due=()=>{if(!checked||Date.now()-checked>=3600000)refresh();};
+  const timer=setInterval(due,3600000);
+  document.addEventListener('visibilitychange',due);
+  stopPublicBtc=()=>{
+    active=false;request?.abort();clearInterval(timer);observer?.disconnect();
+    document.removeEventListener('visibilitychange',due);stopPublicBtc=null;
+  };
+  root.querySelector('[data-chart-reload]').onclick=refresh;
+  refresh();
+}
+// The previous bands and regression channels remain a separate optional view.
 const TREND_PUBLIC_SYMBOLS = new Map([
   ['kospi',['kr','^KS11']], ['samsung',['kr','005930.KS']], ['sk-hynix',['kr','000660.KS']],
   ['nasdaq',['us','^IXIC']], ['sp500',['us','^GSPC']], ['dow',['us','^DJI']],
@@ -2398,47 +2549,62 @@ function publicTrendLegend(chart,period){
     <span class="trend-key-channel">${tv?'선형회귀 채널 상·하단':'200'+unit+' 볼린저 상·하단 (±2σ)'}</span>
     <span>${tv?'20·50·100':'20·60·120'}${unit}선 · 볼린저밴드 (20, 2)</span>`;
 }
-function renderTrendlineEntry(assetId){
+function renderTrendlineEntry(assetId,pivots=true){
+  stopPublicBtc?.();
   const id=TREND_PUBLIC_SYMBOLS.has(assetId)?assetId:'nasdaq';
   const label=TREND_VISIBLE_ASSETS.find(([key])=>key===id)[1];
-  const chart=publicTrendChart(id),tv=chart.provider==='TradingView';
+  const chart=publicTrendChart(id),tv=chart.provider==='TradingView',btc=pivots&&id==='bitcoin';
+  const share=TREND_PIVOT_SHARES.get(id);
+  // Target the provider's chart controls so its narrow layout opens at the plot.
+  const src=pivots&&share?'https://esi-trade.vercel.app/chart/s/'+share+'#chart-workspace-tools':chart.src;
   const nav=TREND_VISIBLE_ASSETS.map(([key,name])=>`<a href="#trendlines/${key}"${key===id?' aria-current="page"':''}>${esc(name)}</a>`).join('');
+  const legend=pivots?`<span class="trend-key-high">고점 연결선</span><span class="trend-key-low">저점 연결선</span>
+    <span class="trend-key-ma">200일 이동평균선</span><span>20·60·120일선 · 볼린저밴드 (20, 2)</span>`:publicTrendLegend(chart,'1d');
+  const source=btc?`종합 USD 마감 일봉 · <a href="https://coin-spectrum.com/api/" rel="noopener noreferrer" target="_blank">CoinSpectrum</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · 추세선 및 지표 자체 계산`:
+    pivots?`지연 시세 · <a href="${esc(src)}" data-chart-detail target="_blank" rel="noopener noreferrer">esi 추세선 크게 보기 ↗</a>`:
+    `${id==='bitcoin'?'Bitstamp · 달러 기준':'지연 시세'} · <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${tv?esc(chart.symbol)+' chart by TradingView':'esi 상세 차트'} ↗</a>`;
   const root=el(`<div class="trend-page trend-public">
     <header class="trend-heading"><p class="eyebrow">상·하방 추세선 · 03</p><h1>상·하방 추세선</h1></header>
     <nav class="trend-assets" aria-label="추세선 자산 선택">${nav}</nav>
     <section class="trend-body">
-      <div class="trend-public-head"><h2>${esc(label)} <small>${esc(chart.symbol)}</small></h2>
-      <div role="group" aria-label="차트 주기"><button type="button" data-frame-period="1d" aria-pressed="true">일봉</button><button type="button" data-frame-period="1w" aria-pressed="false">주봉</button><button type="button" data-frame-period="1M" aria-pressed="false">월봉</button></div></div>
-      <div class="trend-public-legend ${tv?'trend-tv':'trend-esi'}" data-chart-legend aria-live="polite">${publicTrendLegend(chart,'1d')}</div>
-      <iframe title="${esc(label)} 공개 차트" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(chart.src)}"></iframe>
-      <div class="trend-public-note">
-        <span>${id==='bitcoin'?'Bitstamp · 달러 기준':'지연 시세'} · <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${tv?esc(chart.symbol)+' chart by TradingView':'esi 상세 차트'} ↗</a></span>
-        <button type="button" data-chart-reload>차트 새로고침</button>
+      <div class="trend-public-head"><h2>${esc(label)} <small>${btc?'BTC/USD':esc(chart.symbol)}</small></h2>
+        <div role="group" aria-label="차트 종류">
+          <button type="button" data-pivot-mode aria-pressed="${pivots}">고점·저점 추세선</button>
+          <button type="button" data-band-mode aria-pressed="${!pivots}">밴드·채널</button>
+        </div>
+        ${pivots?'':'<div role="group" aria-label="차트 주기"><button type="button" data-frame-period="1d" aria-pressed="true">일봉</button><button type="button" data-frame-period="1w" aria-pressed="false">주봉</button><button type="button" data-frame-period="1M" aria-pressed="false">월봉</button></div>'}
       </div>
+      <div class="trend-public-legend ${pivots?(btc?'trend-btc':'trend-pivots'):(tv?'trend-tv':'trend-esi')}" data-chart-legend aria-live="polite">${legend}</div>
+      ${pivots?'<p class="trend-pivot-info">좌우 10개 봉과 비교한 최근 고점 두 개와 저점 두 개를 각각 잇습니다.</p>':''}
+      ${btc?'<div data-btc-status role="status"></div><div data-btc-plot></div>':
+        `<iframe title="${esc(label)} ${pivots?'고점·저점 추세선':'밴드·채널'}" class="${pivots?'trend-shared-frame':''}" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(src)}"></iframe>`}
+      <div class="trend-public-note"><span>${source}</span><button type="button" data-chart-reload>차트 새로고침</button></div>
     </section>
     <details class="trend-private-options"><summary>개인 작업공간</summary></details>
   </div>`);
+  ownerAccess(root,id);mount(root);
+  root.querySelector('[data-pivot-mode]').onclick=()=>renderTrendlineEntry(id);
+  root.querySelector('[data-band-mode]').onclick=()=>renderTrendlineEntry(id,false);
+  if(btc){bindPublicBtc(root);return;}
   let frame=root.querySelector('[data-public-chart]');
-  // TradingView puts its options in the URL fragment. A fragment navigation
-  // keeps the old chart running, so start a fresh frame for each selection.
-  const show=src=>{
+  // Replacing the frame also resets changes made inside a shared chart.
+  const show=url=>{
     const next=frame.cloneNode(false);
-    next.src=src;
+    next.src=url;
     frame.replaceWith(next);
     frame=next;
   };
-  const link=root.querySelector('[data-chart-detail]');
-  const buttons=root.querySelectorAll('[data-frame-period]');
-  ownerAccess(root,id);mount(root);
-  const legend=root.querySelector('[data-chart-legend]');
+  root.querySelector('[data-chart-reload]').onclick=()=>show(frame.src);
+  if(pivots)return;
+  const link=root.querySelector('[data-chart-detail]'),buttons=root.querySelectorAll('[data-frame-period]');
   for(const button of buttons)button.onclick=()=>{
     const next=publicTrendChart(id,button.dataset.framePeriod);
     if(!next)return;
-    legend.innerHTML=publicTrendLegend(next,button.dataset.framePeriod);
+    root.querySelector('[data-chart-legend]').innerHTML=publicTrendLegend(next,button.dataset.framePeriod);
     for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
     link.href=next.link;show(next.src);
   };
-  root.querySelector('[data-chart-reload]').onclick=()=>show(frame.src);
 }
 function renderTrendlinePage(initial={},loadState=null,localSession=null){
   if(initial?.asset==='mag7'){globalThis.history?.replaceState(null,'','#trendlines/nasdaq');initial={...initial,asset:'nasdaq'};}
@@ -2488,6 +2654,6 @@ function renderTrendlinePage(initial={},loadState=null,localSession=null){
   if(globalThis.ResizeObserver){TRENDLINES_RESIZE=new ResizeObserver(()=>{if(!root.isConnected){TRENDLINES_RESIZE?.disconnect();TRENDLINES_RESIZE=null;return;}if(Math.abs(host.clientWidth-drawnWidth)>2)paint();});TRENDLINES_RESIZE.observe(host);}
 }
 if(globalThis.window?.addEventListener)window.addEventListener('hashchange',leaveTrendlineApp,true);
-globalThis.TrendlineUI={ensure:ensureTrendlineData,render:renderTrendlinePage,validate:trendValidateDetail,cleanup(){if(!(TREND_ZOOM?.cells||[TREND_ZOOM?.ws]).some(cell=>cell?.pendingAsset))closeTrendZoom(false);stopTrendLocalSession();if(TRENDLINES_RESIZE){TRENDLINES_RESIZE.disconnect();TRENDLINES_RESIZE=null;}}};
+globalThis.TrendlineUI={ensure:ensureTrendlineData,render:renderTrendlinePage,validate:trendValidateDetail,cleanup(){stopPublicBtc?.();if(!(TREND_ZOOM?.cells||[TREND_ZOOM?.ws]).some(cell=>cell?.pendingAsset))closeTrendZoom(false);stopTrendLocalSession();if(TRENDLINES_RESIZE){TRENDLINES_RESIZE.disconnect();TRENDLINES_RESIZE=null;}}};
 
 })();
