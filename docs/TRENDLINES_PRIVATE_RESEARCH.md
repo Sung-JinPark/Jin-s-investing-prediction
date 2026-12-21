@@ -50,24 +50,36 @@ source succeeded: errors retain the last verified personal chart and are shown
 with its original acquisition date and current missing-session status.
 
 The [public chart](https://sung-jinpark.github.io/Jin-s-investing-prediction/#trendlines/nasdaq)
-opens daily candles without signing in or contacting the companion. The widget
-loads the selected instrument from its provider when the page opens. No user
-drawings, private prices or model results are sent to the provider.
+opens daily candles without signing in or contacting the companion. Each
+new visit starts on **고점·저점 추세선**. Both lines connect actual prices.
+The two most recent pivot highs define one straight line, and the two most
+recent pivot lows define the other. Both extend to the latest bar. The
+pivot window is ten bars on either side, with ties going to the earlier bar.
+The public rule can produce different anchors from the private 756-session
+boundary selection, which also tests spacing, distance and current price.
+A line can cross the market price after its second anchor.
 
-- The [esi widget](https://esi-trade.vercel.app/chart/widgets) covers KOSPI,
-  Samsung Electronics, SK Hynix, Nasdaq Composite, S&P 500 and the Dow.
-  Its 200-bar upper and lower Bollinger bands are two standard deviations
-  from the simple moving average. A separate SMA highlights the center line.
-  The chart also shows 20-, 60- and 120-bar averages and 20-bar bands.
-- SOXX, NVDA, MU and Bitstamp BTCUSD use TradingView's
-  [moving average ribbon](https://www.tradingview.com/support/solutions/43000644913-moving-average-ribbon/),
-  [linear regression channel](https://www.tradingview.com/support/solutions/43000644936-linear-regression/)
-  and 20-bar Bollinger bands. The ribbon includes the 200-bar SMA.
+- Nine equity and index views load fixed [esi shared layouts](https://esi-trade.vercel.app/chart/gallery).
+  The links hold daily chart settings, without prices, drawings, scripts or
+  account data. The provider supplies candles and calculates its automatic
+  trendlines with **최근 두 피벗**, length 10, a 200-bar SMA, SMA 60/120,
+  Bollinger bands (20, 2) and volume. The settings can be recreated using
+  a clean workspace and **레이아웃 → 짧은 주소로 공유(지표 포함)**. Keep
+  drawings and gallery publication off. Verify the ticker, both pivot lines
+  and the 200-day study in a new session before replacing a link.
+- Bitcoin uses [CoinSpectrum USD daily history](https://coin-spectrum.com/api/)
+  under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its combined
+  series may differ from individual exchange prices. The visitor's browser
+  checks the last 500 closed UTC candles, calculates the lines, averages
+  and bands and draws an SVG. It shows the actual last date and missing-day
+  count. On failure the page explains the error and keeps any previous
+  chart with its date. It refreshes hourly while open and visible.
 
-The provider calculates each study in the selected interval. A 200-day line
-needs 200 daily bars. Weekly and monthly charts require 200 weeks and 200
-months respectively. Coverage and delays vary by provider. Public channels
-follow their statistical definitions and can differ from private pivot lines.
+**밴드·채널** retains the previous interval buttons and provider charts,
+including Bitstamp BTCUSD. Its statistical bands and regression channels
+are separate from the pivot view. Availability, delay and history length
+depend on the provider. No chart payloads are committed or used to
+approve a source, update a ledger or change a forecast.
 
 The [local chart](http://127.0.0.1:8878/#trendlines/nasdaq) reads the companion
 directly. Each new personal view opens at the latest session with all eligible
