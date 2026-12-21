@@ -4,9 +4,9 @@
   "source_url": "https://feargreedmeter.com/",
   "source_label": "Stock Market Fear and Greed Index",
   "observed_date": "2026-12-21",
-  "value": 40,
-  "value_raw": 40,
-  "history_days": 351,
+  "value": 39,
+  "value_raw": 39,
+  "history_days": 352,
   "seeded_days": 250,
   "band": "fear",
   "band_label": "공포",
@@ -1084,7 +1084,7 @@
     },
     {
       "d": "2026-12-21",
-      "v": 40
+      "v": 39
     }
   ],
   "stability": {
