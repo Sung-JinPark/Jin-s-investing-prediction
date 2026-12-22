@@ -5,6 +5,6 @@
   "market_status": "Global Trading Session",
   "source": "Nasdaq quote API (COMP)",
   "source_url": "https://api.nasdaq.com/api/quote/COMP/info?assetclass=index",
-  "fetched_at": "2026-12-21T23:47:26+00:00",
+  "fetched_at": "2026-12-22T06:22:26+00:00",
   "display_only": true
 }
