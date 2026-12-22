@@ -234,7 +234,7 @@ function trendInsightFromAnalysis(detail,analysis,scale){
 }
 function trendInsightMarkup(detail,period,scale,asset,full=false,selectedAnalysis=null){
   const analysis=selectedAnalysis||(full?detail.analyses[scale]?.full:null),model=analysis?.status==='ready'?trendInsightFromAnalysis(detail,analysis,scale):full?null:trendInsightModel(detail,period,scale);if(!model)return '<section class="trend-insights"><h3>가격과 가까운 경계</h3><p class="trend-insight-note">이 기간의 추세선 자료를 준비하고 있습니다.</p></section>';
-  return `<section class="trend-insights"><div class="trend-insight-heading"><h3>가격과 가까운 경계</h3><span>${esc(model.reference.date)}${model.reference.time?' '+esc(model.reference.time):''} · ${model.reference.kind} 기준</span></div><div class="trend-insight-grid">${[['down','아래 경계'],['up','위 경계']].map(([side,title])=>{const row=model[side],distance=row?`${row.distance_percent>0?'+':''}${row.distance_percent.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}%`:null;return `<article data-trend-insight="${side}"><span>${title}</span>${row?`<strong data-trend-border="${esc(row.line_id)}">${esc(trendPrice(row.price,asset))}</strong><p data-trend-distance="${side}">${esc(distance)} <small>관측 가격 대비</small></p><small>${row.side==='support'?'지지':'저항'}선 · ${row.geometry_status==='candidate'?'후보선':`접촉 ${esc(row.touch_count)}회`}</small>`:'<strong>—</strong><p>가까운 경계 없음</p>'}</article>`;}).join('')}</div><p class="trend-insight-note">${model.research?'현재 자료로 그린 참고선이며, 추세 이탈을 확정하지 않습니다.':'기준 가격과 경계의 거리를 비교합니다.'}</p></section>`;
+  return `<section class="trend-insights"><div class="trend-insight-heading"><h3>가격과 가까운 경계</h3><span>${esc(model.reference.date)}${model.reference.time?' '+esc(model.reference.time):''} · ${model.reference.kind} 기준</span></div><div class="trend-insight-grid">${[['down','아래 경계'],['up','위 경계']].map(([side,title])=>{const row=model[side],distance=row?`${row.distance_percent>0?'+':''}${row.distance_percent.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}%`:null;return `<article data-trend-insight="${side}"><span>${title}</span>${row?`<strong data-trend-border="${esc(row.line_id)}">${esc(trendPrice(row.price,asset))}</strong><p data-trend-distance="${side}">${esc(distance)} <small>관측 가격 대비</small></p><small>${row.side==='support'?'지지':'저항'}선 · ${row.geometry_status==='candidate'?'후보선':`접촉 ${esc(row.touch_count)}회`}</small>`:'<strong>—</strong><p>가까운 경계 없음</p>'}</article>`;}).join('')}</div></section>`;
 }
 function trendValidateDetail(detail){
   if(!['ready','stale','unverified_display'].includes(detail?.status)||!Array.isArray(detail.bars)||detail.bars.length<2||!detail.analyses)throw new Error('표시할 일봉이 없습니다');
@@ -291,7 +291,7 @@ function trendDirectionalAnalysis(detail,analysis,scale,direction='all'){
   return {...analysis,lines,borders:{...trendQuoteBorders({lines},{price:reference.price,session_index:reference.index},scale),broken:analysis.borders.broken.filter(row=>lines.some(line=>line.line_id===row.line_id))}};
 }
 function trendLineDetailsMarkup(analysis,reference,scale,asset){return (analysis.lines||[]).map(line=>{const anchors=[line.first_anchor,line.second_anchor].filter(anchor=>anchor&&typeof anchor.price==='number');return `<p>${line.side==='support'?'지지':'저항'} · ${anchors.map(anchor=>`${esc(anchor.session)} ${esc(trendPrice(anchor.price,asset))}`).join(' → ')} · ${esc(trendLineReadout(line,reference.index,scale,asset))}</p>`;}).join('');}
-function trendFullEmptyMarkup(phase='checking'){const delayed=['offline','invalid','paused'].includes(phase);return `<div class="trend-empty trend-period-empty" role="status"><div class="trend-empty-content"><span class="trend-empty-icon" aria-hidden="true">${delayed?'—':'⋯'}</span><h3>${phase==='invalid'?'전체 자료 검증 보류':delayed?'전체 자료 갱신 확인 중':'전체 추세선을 확인하고 있습니다'}</h3><p>현재 구간의 차트는 아래에서 확인할 수 있습니다.</p></div></div>`;}
+function trendFullEmptyMarkup(phase='checking'){const delayed=['offline','invalid','paused'].includes(phase);return `<div class="trend-empty trend-period-empty" role="status"><div class="trend-empty-content"><span class="trend-empty-icon" aria-hidden="true">${delayed?'—':'⋯'}</span><h3>${phase==='invalid'?'전체 자료 검증 보류':delayed?'전체 자료 갱신 확인 중':'전체 추세선을 확인하고 있습니다'}</h3></div></div>`;}
 async function trendExactSha(raw){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));return [...new Uint8Array(digest)].map(value=>value.toString(16).padStart(2,'0')).join('');}
 function trendSameValue(left,right){if(left===right)return true;if(!left||!right||typeof left!=='object'||typeof right!=='object'||Array.isArray(left)!==Array.isArray(right))return false;const a=Object.keys(left).sort(),b=Object.keys(right).sort();return a.length===b.length&&a.every((key,index)=>key===b[index]&&trendSameValue(left[key],right[key]));}
 function trendIsoDate(value){const stamp=typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)?Date.parse(value+'T00:00:00Z'):NaN;return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===value;}
@@ -2280,7 +2280,7 @@ function openTrendWorkspace(context,trigger=null,options={}){
 let TRENDLINES_RESIZE=null;
 function trendCriticalInsights(detail,analysis,asset){
   const last=detail.bars.at(-1),reference=analysis.critical_reference||{price:last.close,date:last.session},lines=analysis.lines;
-  return `<section class="trend-insights"><div class="trend-insight-heading"><h3>핵심 지지·저항</h3><span>${esc(reference.date)} · 확정 종가 기준</span></div><div class="trend-insight-grid">${[['support','지지'],['resistance','저항']].map(([role,title])=>{const line=lines.find(line=>line.role===role),distance=line?(line.current_price/reference.price-1)*100:null;return `<article data-trend-insight="${role==='support'?'down':'up'}"><span>${title}</span>${line?`<strong data-trend-border="${esc(line.line_id)}">${esc(trendPrice(line.current_price,asset))}</strong><p>${distance>0?'+':''}${distance.toFixed(2)}% <small>종가 대비</small></p><small>${line.kind==='horizontal_zone'?'수평 가격대':line.direction==='rising'?'상승 빗각선':'하락 빗각선'} · 독립 접촉 ${line.contact_count}회</small>`:'<strong>—</strong><p>확인된 경계 없음</p>'}</article>`;}).join('')}</div><p class="trend-insight-note">3회 이상 독립 접촉 · 최근 63세션 접촉 · 종가와 4 ATR·20% 이내. 거리 기준은 반등 확률을 뜻하지 않습니다.</p></section>`;
+  return `<section class="trend-insights"><div class="trend-insight-heading"><h3>핵심 지지·저항</h3><span>${esc(reference.date)} · 확정 종가 기준</span></div><div class="trend-insight-grid">${[['support','지지'],['resistance','저항']].map(([role,title])=>{const line=lines.find(line=>line.role===role),distance=line?(line.current_price/reference.price-1)*100:null;return `<article data-trend-insight="${role==='support'?'down':'up'}"><span>${title}</span>${line?`<strong data-trend-border="${esc(line.line_id)}">${esc(trendPrice(line.current_price,asset))}</strong><p>${distance>0?'+':''}${distance.toFixed(2)}% <small>종가 대비</small></p><small>${line.kind==='horizontal_zone'?'수평 가격대':line.direction==='rising'?'상승 빗각선':'하락 빗각선'} · 독립 접촉 ${line.contact_count}회</small>`:'<strong>—</strong><p>확인된 경계 없음</p>'}</article>`;}).join('')}</div></section>`;
 }
 function trendCriticalDetails(analysis,asset){
   const view=analysis.critical_view,selected=analysis.lines.map(line=>`<p>${line.role==='support'?'지지':'저항'} · ${line.kind==='horizontal_zone'?'수평 가격대':'빗각선'} · ${esc(line.first_anchor.session)}부터 · ${line.contact_count}회 접촉 · ${esc(trendPrice(line.current_price,asset))}${line.kind==='horizontal_zone'?` · 범위 ${esc(trendPrice(line.zone_low,asset))}–${esc(trendPrice(line.zone_high,asset))}`:''}</p>`).join('');
@@ -2302,7 +2302,7 @@ function renderCriticalTrendlinePage(initial={},loadState=null,localSession=null
   const held=!asset||!['ready','stale','unverified_display'].includes(asset.status)||!detail||!['ready','stale','unverified_display'].includes(detail.status);
   if(loadState||held){const invalid=validationError||loadState?.error,phase=invalid?'invalid':Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId)?'checking':'idle';body.innerHTML=`<div class="trend-empty" data-trend-empty role="status">${trendEmptyMarkup(assetId,phase,invalid?'가격 기준을 확인한 뒤 표시합니다.':null)}</div>`;mount(root);if(Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId))bindTrendLocalConnection(root,initial,localSession);return;}
   const previousView=TREND_VIEW_OPTIONS.get(assetId);let period=previousView?.period||63,scale=previousView?.scale||'linear',direction=previousView?.direction||'all',fullScope=previousView?.fullScope||'anchors';
-  const reference=trendReference(detail),delayed=asset.status==='stale'||detail.quality?.stale,legend=`<div class="trend-explanation"><div class="trend-legend"><span><i class="trend-support"></i>지지</span><span><i class="trend-resistance"></i>저항</span><span><i class="trend-broken"></i>미래 연장</span></div><p>각 차트는 현재 의미가 확인된 지지·저항을 최대 하나씩 표시합니다. 선 위에서 해당 날짜의 경계 가격을 확인하세요.</p></div>`;
+  const reference=trendReference(detail),delayed=asset.status==='stale'||detail.quality?.stale,legend=`<div class="trend-explanation"><div class="trend-legend"><span><i class="trend-support"></i>지지</span><span><i class="trend-resistance"></i>저항</span><span><i class="trend-broken"></i>미래 연장</span></div></div>`;
   body.innerHTML=`<div class="trend-title"><div><h2>${esc(asset.label)}</h2><span>일봉 ${esc(detail.observation_through||asset.last_session)} 기준${delayed?' · 갱신 지연':''}</span></div><div class="trend-price"><strong>${esc(trendPrice(reference.price,asset))}</strong><span>${esc(reference.date)}${reference.time?' '+esc(reference.time):''} · ${reference.kind}${reference.quote?' · 지연 시세':''}</span></div></div><div class="trend-controls trend-axis-controls"><span>두 차트 공통 축</span><div role="group" aria-label="가격 축"><button type="button" data-trend-scale="linear" aria-pressed="true">선형</button><button type="button" data-trend-scale="log" aria-pressed="false">로그</button></div></div><section class="trend-chart-section" data-trend-version="full"><div class="trend-chart-heading"><div><h3>전체 추세선</h3><p data-trend-full-coverage>확보된 전체 일봉을 확인하고 있습니다.</p></div><div class="trend-controls" role="group" aria-label="전체 추세선 표시 범위"><div>${[['anchors','핵심 구간'],['all','전체 기간']].map(([value,label])=>`<button type="button" data-trend-full-view="${value}" aria-pressed="${value===fullScope}">${label}</button>`).join('')}</div></div></div><div class="trend-chart" data-trend-full-chart></div>${legend}<div data-trend-full-insights></div><details class="trend-line-meta"><summary>경계 선정 세부</summary><div data-trend-full-line-details></div></details></section><section class="trend-chart-section" data-trend-version="current"><div class="trend-chart-heading"><div><h3>현재 상·하방 추세선</h3><p>선택한 기간의 핵심 지지·저항</p></div><div class="trend-controls" role="group" aria-label="추세선 기간"><div>${[[63,'3개월'],[252,'1년'],[756,'3년']].map(([value,label])=>`<button type="button" data-trend-period="${value}" aria-pressed="${value===63}">${label}</button>`).join('')}</div></div></div><div class="trend-controls trend-direction-controls" data-trend-direction-controls></div><div class="trend-chart" data-trend-current-chart></div>${legend}<div data-trend-insights></div><details class="trend-line-meta"><summary>경계 선정 세부</summary><div data-trend-line-details></div></details></section>`;
   mount(root);const session=Object.hasOwn(TREND_PRIVATE_IDENTITIES,assetId)?bindTrendLocalConnection(root,initial,localSession):null;
   const host=root.querySelector('[data-trend-current-chart]'),fullHost=root.querySelector('[data-trend-full-chart]'),insights=root.querySelector('[data-trend-insights]'),lineDetails=root.querySelector('[data-trend-line-details]');let drawnWidth=0,fullDrawnWidth=0;
@@ -2549,6 +2549,26 @@ function publicTrendLegend(chart,period){
     <span class="trend-key-channel">${tv?'선형회귀 채널 상·하단':'200'+unit+' 볼린저 상·하단 (±2σ)'}</span>
     <span>${tv?'20·50·100':'20·60·120'}${unit}선 · 볼린저밴드 (20, 2)</span>`;
 }
+// The shared page's wide layout (700px and up) puts its header and banner
+// above y=205 and its notes below y=932 at every width; CSS crops to the chart
+// section between them. Narrower frames keep that layout and scale it down,
+// because the narrow layout sizes the chart for a page scrolled past its header.
+const TREND_SHARED_WIDTH=700;
+function fitSharedFrame(root){
+  const clip=root.querySelector('[data-shared-clip]'),view=clip?.firstElementChild;
+  if(!view)return;
+  const fit=()=>{
+    if(!root.isConnected){observer?.disconnect();return;}
+    const width=clip.clientWidth;
+    if(!width)return;
+    const narrow=width<TREND_SHARED_WIDTH;
+    view.style.width=narrow?TREND_SHARED_WIDTH+'px':'';
+    view.style.zoom=narrow?String(width/TREND_SHARED_WIDTH):'';
+  };
+  const observer=globalThis.ResizeObserver?new ResizeObserver(fit):null;
+  observer?.observe(clip);
+  fit();
+}
 function renderTrendlineEntry(assetId,pivots=true){
   stopPublicBtc?.();
   const id=TREND_PUBLIC_SYMBOLS.has(assetId)?assetId:'nasdaq';
@@ -2560,8 +2580,8 @@ function renderTrendlineEntry(assetId,pivots=true){
   const nav=TREND_VISIBLE_ASSETS.map(([key,name])=>`<a href="#trendlines/${key}"${key===id?' aria-current="page"':''}>${esc(name)}</a>`).join('');
   const legend=pivots?`<span class="trend-key-high">고점 연결선</span><span class="trend-key-low">저점 연결선</span>
     <span class="trend-key-ma">200일 이동평균선</span><span>20·60·120일선 · 볼린저밴드 (20, 2)</span>`:publicTrendLegend(chart,'1d');
-  const source=btc?`종합 USD 마감 일봉 · <a href="https://coin-spectrum.com/api/" rel="noopener noreferrer" target="_blank">CoinSpectrum</a>
-    (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · 추세선 및 지표 자체 계산`:
+  const source=btc?`<a href="https://coin-spectrum.com/api/" rel="noopener noreferrer" target="_blank">CoinSpectrum</a>
+    · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>`:
     pivots?`지연 시세 · <a href="${esc(src)}" data-chart-detail target="_blank" rel="noopener noreferrer">esi 추세선 크게 보기 ↗</a>`:
     `${id==='bitcoin'?'Bitstamp · 달러 기준':'지연 시세'} · <a href="${esc(chart.link)}" data-chart-detail target="_blank" rel="noopener noreferrer">${tv?esc(chart.symbol)+' chart by TradingView':'esi 상세 차트'} ↗</a>`;
   const root=el(`<div class="trend-page trend-public">
@@ -2576,9 +2596,9 @@ function renderTrendlineEntry(assetId,pivots=true){
         ${pivots?'':'<div role="group" aria-label="차트 주기"><button type="button" data-frame-period="1d" aria-pressed="true">일봉</button><button type="button" data-frame-period="1w" aria-pressed="false">주봉</button><button type="button" data-frame-period="1M" aria-pressed="false">월봉</button></div>'}
       </div>
       <div class="trend-public-legend ${pivots?(btc?'trend-btc':'trend-pivots'):(tv?'trend-tv':'trend-esi')}" data-chart-legend aria-live="polite">${legend}</div>
-      ${pivots?'<p class="trend-pivot-info">좌우 10개 봉과 비교한 최근 고점 두 개와 저점 두 개를 각각 잇습니다.</p>':''}
-      ${btc?'<div data-btc-status role="status"></div><div data-btc-plot></div>':
-        `<iframe title="${esc(label)} ${pivots?'고점·저점 추세선':'밴드·채널'}" class="${pivots?'trend-shared-frame':''}" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(src)}"></iframe>`}
+      ${btc?'<div data-btc-status role="status"></div><div data-btc-plot></div>':pivots?
+        `<div class="trend-shared-clip" data-shared-clip><div><iframe title="${esc(label)} 고점·저점 추세선" class="trend-shared-frame" data-public-chart scrolling="no" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(src)}"></iframe></div></div>`:
+        `<iframe title="${esc(label)} 밴드·채널" data-public-chart referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="${esc(src)}"></iframe>`}
       <div class="trend-public-note"><span>${source}</span><button type="button" data-chart-reload>차트 새로고침</button></div>
     </section>
     <details class="trend-private-options"><summary>개인 작업공간</summary></details>
@@ -2596,7 +2616,7 @@ function renderTrendlineEntry(assetId,pivots=true){
     frame=next;
   };
   root.querySelector('[data-chart-reload]').onclick=()=>show(frame.src);
-  if(pivots)return;
+  if(pivots){fitSharedFrame(root);return;}
   const link=root.querySelector('[data-chart-detail]'),buttons=root.querySelectorAll('[data-frame-period]');
   for(const button of buttons)button.onclick=()=>{
     const next=publicTrendChart(id,button.dataset.framePeriod);
