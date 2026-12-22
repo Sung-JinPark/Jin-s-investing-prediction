@@ -1,63 +1,60 @@
 {
   "as_of": "2026-12-11",
-  "content_hash": "ee9db12a7921f4be3d630cad76b6f116019d571ac064539fd41ceaa41003c815",
+  "content_hash": "fd7a0dfcb51e1d50bb59776867927f2f22ff413277ddf1ca694d65bdc291275f",
   "display_state": "validation_pending",
   "footnote": "*미국 시장·미국 공식 거시자료 기준 · 참고 의견",
   "gate": {
     "operational_pass": false,
     "reasons": [
       "필수 시장 입력 신선도 초과: NASDAQCOM",
-      "필수 시장 입력 신선도 초과: VIX",
-      "필수 시장 입력 신선도 초과: DGS2",
-      "필수 시장 입력 신선도 초과: DGS10",
-      "필수 시장 입력 신선도 초과: DTWEXBGS_or_DTWEXB"
+      "필수 시장 입력 신선도 초과: VIX"
     ],
     "sealed_gate_pass": true,
     "sealed_run_id": "tsv8-sealed-64345a816b4857171915d5b8"
   },
-  "knowledge_cutoff": "2026-12-21T19:15:44+00:00",
+  "knowledge_cutoff": "2026-12-22T00:04:45+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 67.26265136777778,
+        "age_hours": 72.07969141694444,
         "group": "NASDAQCOM",
         "limit_hours": 48.0,
         "observation_time": "2026-12-18",
         "status": "stale"
       },
       {
-        "age_hours": 67.26265136777778,
+        "age_hours": 72.07969141694444,
         "group": "VIX",
         "limit_hours": 48.0,
         "observation_time": "2026-12-18",
         "status": "stale"
       },
       {
-        "age_hours": 67.26265136777778,
+        "age_hours": 0.07969141694444444,
         "group": "DGS2",
         "limit_hours": 48.0,
-        "observation_time": "2026-12-18",
-        "status": "stale"
+        "observation_time": "2026-12-21",
+        "status": "fresh"
       },
       {
-        "age_hours": 67.26265136777778,
+        "age_hours": 0.07969141694444444,
         "group": "DGS10",
         "limit_hours": 48.0,
-        "observation_time": "2026-12-18",
-        "status": "stale"
+        "observation_time": "2026-12-21",
+        "status": "fresh"
       },
       {
-        "age_hours": 235.26265136777778,
+        "age_hours": 72.07969141694444,
         "group": "DTWEXBGS_or_DTWEXB",
         "limit_hours": 216.0,
-        "observation_time": "2026-12-11",
-        "status": "stale"
+        "observation_time": "2026-12-18",
+        "status": "fresh"
       }
     ],
     "monitoring": {
-      "matured_shadow_origins": 3,
+      "matured_shadow_origins": 4,
       "source": "sealed_backtest_until_shadow_origins_mature"
     }
   },
