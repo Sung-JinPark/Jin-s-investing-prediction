@@ -5,10 +5,10 @@
   "probability_space": "reference_only",
   "model_use": false,
   "official_forecast_input": false,
-  "generated_at": "2026-12-22T14:09:23+00:00",
-  "knowledge_cutoff": "2026-12-22T14:09:23+00:00",
-  "observation_through": "2026-12-21",
-  "as_of": "2026-12-21",
+  "generated_at": "2026-12-23T02:45:24+00:00",
+  "knowledge_cutoff": "2026-12-23T02:45:24+00:00",
+  "observation_through": "2026-12-22",
+  "as_of": "2026-12-22",
   "source_refresh": {
     "state": "current",
     "waiting_series": [],
@@ -695,7 +695,7 @@
       },
       "scope_note": "*미국 운영기업 IPO + 테마 기업 해외·ADR 상장(규모 무관) 기준",
       "insight": "운영기업 IPO 12개월 합계, 닷컴과 같은 경과월 비교.",
-      "conclusion": "최근 12개월 178건(2026-10 확정) — 닷컴 같은 45개월차 373건, 닷컴 최대 721건. 잠정 181건(2026-11까지). 상장 대기 7건(DeepSeek · Moonshot AI (Kimi) 등). 해외 테마 상장 판정 대기 8건(2026-12-03~) . 해외 테마 상장 자동 판정 19건 포함. 상장 감시 지연 시장 3곳.",
+      "conclusion": "최근 12개월 178건(2026-10 확정) — 닷컴 같은 45개월차 373건, 닷컴 최대 721건. 잠정 181건(2026-11까지). 상장 대기 7건(DeepSeek · Moonshot AI (Kimi) 등). 해외 테마 상장 판정 대기 8건(2026-12-03~) . 해외 테마 상장 자동 판정 19건 포함. 상장 감시 지연 시장 1곳.",
       "metric_source_ids": [
         "RITTER_IPOALL_MONTHLY"
       ],
@@ -1044,16 +1044,16 @@
       ],
       "theme_listing_watch": {
         "path": "data/statistics/ipo/theme_listing_watch.json",
-        "checked_at": "2026-12-22T14:06:25+00:00",
+        "checked_at": "2026-12-23T02:42:37+00:00",
         "watch_start": "2026-10-01",
         "census_through": "2026-10-22",
         "summary": {
-          "listings": 146,
+          "listings": 148,
           "by_status": {
             "auto_excluded": 16,
             "counted": 23,
             "pending_review": 8,
-            "reviewed": 99
+            "reviewed": 101
           },
           "pending_review": 8,
           "pending_theme_hint": 0,
@@ -1061,7 +1061,7 @@
           "pending_overdue": 3,
           "oldest_pending_listing": "2026-12-03",
           "reviewed_through": "2026-12-02",
-          "venues_ok": 7,
+          "venues_ok": 9,
           "venues_total": 10
         },
         "venues": {
@@ -1070,11 +1070,11 @@
             "label": "중국 A주(상해·심천·북경)"
           },
           "hk_main": {
-            "status": "stale",
+            "status": "current",
             "label": "홍콩 Main Board"
           },
           "kr": {
-            "status": "stale",
+            "status": "current",
             "label": "한국 KOSPI·KOSDAQ"
           },
           "jp": {
@@ -1123,7 +1123,7 @@
           "reviewer": "auto_rule_v3",
           "rules_fixed_at": "2026-10-27T09:34:42Z",
           "auto_counted": 19,
-          "auto_not_counted": 83,
+          "auto_not_counted": 85,
           "holdout": {
             "n": 811,
             "recall": 0.872,
@@ -2218,7 +2218,7 @@
             {
               "period": 40,
               "date": "2026-05-01",
-              "value": 108.08593896978591
+              "value": 108.08546863829629
             },
             {
               "period": 41,
@@ -2243,7 +2243,12 @@
             {
               "period": 45,
               "date": "2026-10-01",
-              "value": 110.68216879256501
+              "value": 110.67887647213756
+            },
+            {
+              "period": 46,
+              "date": "2026-11-01",
+              "value": 111.10828912217332
             }
           ]
         }
@@ -2258,7 +2263,7 @@
       },
       "scope_note": "*미국 통화·NASDAQ 기준",
       "insight": "주가와 통화량의 누적 속도를 같은 시작점에서 비교합니다.",
-      "conclusion": "현재 NASDAQ은 2023년 대비 116% 오르고 M2는 11% 늘었습니다. 닷컴 같은 시점에는 NASDAQ 47개월차 190%·M2 45개월차 23%였고, 닷컴 말기에는 NASDAQ이 439%까지 벌어졌습니다.",
+      "conclusion": "현재 NASDAQ은 2023년 대비 116% 오르고 M2는 11% 늘었습니다. 닷컴 같은 시점에는 NASDAQ 47개월차 190%·M2 46개월차 24%였고, 닷컴 말기에는 NASDAQ이 439%까지 벌어졌습니다.",
       "metric_source_ids": [
         "NASDAQCOM",
         "M2SL"
@@ -2803,7 +2808,7 @@
             {
               "period": 40,
               "date": "2026-05-01",
-              "value": 215.4144169816038
+              "value": 215.415354352602
             },
             {
               "period": 41,
@@ -2828,7 +2833,12 @@
             {
               "period": 45,
               "date": "2026-10-01",
-              "value": 198.3851047721465
+              "value": 198.39100605479192
+            },
+            {
+              "period": 46,
+              "date": "2026-11-01",
+              "value": 190.18303311476325
             }
           ]
         }
@@ -2843,7 +2853,7 @@
       },
       "scope_note": "*미국 통화·NASDAQ 기준",
       "insight": "M2 증가보다 NASDAQ이 얼마나 빠르게 움직였는지 보여줍니다.",
-      "conclusion": "현재 M2 대비 NASDAQ 속도지수는 198로 닷컴 같은 45개월차의 190보다 높습니다. 닷컴 말기에는 406까지 치솟았습니다.",
+      "conclusion": "현재 M2 대비 NASDAQ 속도지수는 190로 닷컴 같은 46개월차의 207보다 낮습니다. 닷컴 말기에는 406까지 치솟았습니다.",
       "metric_source_ids": [
         "NASDAQCOM",
         "M2SL"
@@ -2853,8 +2863,8 @@
         "kind": "dotcom_peak",
         "boundary_label": "닷컴 비교창 최대(1999-12까지)",
         "boundary_value": 405.62,
-        "current_value": 198.39,
-        "proximity_percent": 48.9,
+        "current_value": 190.18,
+        "proximity_percent": 46.9,
         "status": "ok",
         "status_label": "여유",
         "thresholds": {
@@ -3122,8 +3132,8 @@
           "points": [
             {
               "period": 0,
-              "date": "2026-12-18",
-              "value": 7.772526259232793
+              "date": "2026-12-21",
+              "value": 7.530324091008844
             },
             {
               "period": 1,
@@ -3132,8 +3142,8 @@
             },
             {
               "period": 2,
-              "date": "2026-12-21",
-              "value": -49.48858154109743
+              "date": "2026-12-22",
+              "value": -46.64060873970893
             },
             {
               "period": 3,
@@ -3182,12 +3192,12 @@
         "IQ12260"
       ],
       "range": {
-        "minimum": -49.48858154109743,
+        "minimum": -46.64060873970893,
         "maximum": 22.640101361069043
       },
       "scope_note": "*미국 기준 · 금은 공식 가격지수",
       "insight": "대표 주식·안전자산·현금성 자산의 규모와 최근 방향을 함께 봅니다. 항목 간 중복이 있어 합산하지 않습니다.",
-      "conclusion": "미국 MMF는 M2의 약 36% 규모이고, 최근 12개월 방향은 가계 현금 +22.6%가 가장 강합니다. 위험자산 열기와 대기자금이 함께 남아 있는 시장입니다.",
+      "conclusion": "미국 MMF는 M2의 약 35% 규모이고, 최근 12개월 방향은 가계 현금 +22.6%가 가장 강합니다. 위험자산 열기와 대기자금이 함께 남아 있는 시장입니다.",
       "metric_source_ids": [
         "BOGZ1LM893064105Q",
         "FGDSLAQ027S",
@@ -3234,8 +3244,8 @@
             },
             {
               "label": "미국 M2",
-              "value": 23.532799999999998,
-              "display_value": "$23.5T"
+              "value": 23.6234,
+              "display_value": "$23.6T"
             },
             {
               "label": "미국 MMF",
@@ -3257,8 +3267,8 @@
           "metrics": [
             {
               "label": "S&P 500",
-              "value": 7.772526259232793,
-              "display_value": "+7.8%"
+              "value": 7.530324091008844,
+              "display_value": "+7.5%"
             },
             {
               "label": "NASDAQ",
@@ -3267,8 +3277,8 @@
             },
             {
               "label": "비트코인",
-              "value": -49.48858154109743,
-              "display_value": "-49.5%"
+              "value": -46.64060873970893,
+              "display_value": "-46.6%"
             },
             {
               "label": "금 가격지수",
@@ -5437,7 +5447,7 @@
             {
               "period": 47,
               "date": "2026-12-01",
-              "value": 0.18066666666666667
+              "value": 0.18
             }
           ]
         },
@@ -5991,7 +6001,7 @@
             {
               "period": 47,
               "date": "2026-12-01",
-              "value": 0.596
+              "value": 0.594375
             }
           ]
         }
@@ -6006,7 +6016,7 @@
       },
       "scope_note": "*미국 국채 기준",
       "insight": "금리차가 음수면 역전입니다. 침체 예측 연구와 Fed 확률 모델의 표준은 10년−3개월 스프레드이고, 10년−2년은 시장 관행입니다.",
-      "conclusion": "10년−2년 금리차는 현재 +0.18%p, 침체 연구의 표준인 10년−3개월은 +0.60%p입니다. 둘 다 양수로 정상화됐지만 역전 해소 직후에는 성장 둔화가 뒤따를 수 있어 경기 경계는 아직 남아 있습니다.",
+      "conclusion": "10년−2년 금리차는 현재 +0.18%p, 침체 연구의 표준인 10년−3개월은 +0.59%p입니다. 둘 다 양수로 정상화됐지만 역전 해소 직후에는 성장 둔화가 뒤따를 수 있어 경기 경계는 아직 남아 있습니다.",
       "metric_source_ids": [
         "T10Y2Y",
         "T10Y3M"
@@ -17728,11 +17738,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
-      "latest_observation": "2026-10-01",
-      "row_count": 382,
-      "raw_sha256": "cfdc8867a88fb0753d227354b67d3c10619d6073fcc90f93ba0a248321e37a8f",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/cfdc8867a88fb0753d227354b67d3c10619d6073fcc90f93ba0a248321e37a8f.bin",
+      "available_at": "2026-12-23T02:45:24+00:00",
+      "latest_observation": "2026-11-01",
+      "row_count": 383,
+      "raw_sha256": "88b13a4499c47634c20b6afdaff06db5dd78dbf19a85fa6565bebfa72ac8265e",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/88b13a4499c47634c20b6afdaff06db5dd78dbf19a85fa6565bebfa72ac8265e.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -17749,7 +17759,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "66275f7fd0ab0e11b2263b5731fea41ba061d55a81d04f07cdfae071b0185500",
@@ -17770,7 +17780,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "3290e6be70bb604100df71261d2c599b47c0b3efa09c17a3560c29a74598d4d6",
@@ -17791,7 +17801,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "27f26a1b1985e51b61e24343d205943db18fadc4410a327b4f4ea338ae749008",
@@ -17812,7 +17822,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "64b02e65b8966aac99f2c34a9d8d5924fa484d65ee453db42c10ce91c92cec9d",
@@ -17833,7 +17843,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "edb0f507872783d672b591b6e9dfb699c59c4c7b96e1c838c2e8bbaa8412d0aa",
@@ -17854,7 +17864,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "c0858989d546e3e18ce8c4fe5297a9319e62133dc4075d2fc040aef073950011",
@@ -17875,7 +17885,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "daff10b69ebcb79505c3b62da602ba0d858d5b3353f5e2ad692fe0833ba4af93",
@@ -17896,7 +17906,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "dd035ef8851372e3a352dec24225a3a4579759ff154d6d6cde8df663ca618b72",
@@ -17917,7 +17927,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2025-01-01",
       "row_count": 31,
       "raw_sha256": "7c411c3b36faff3b7dd78003f2e027b387239724afbb64b4c33770daa25851cb",
@@ -17939,7 +17949,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-12-21",
       "row_count": 10575,
       "raw_sha256": "24881dbe078b62a5699cfecc67e50177535431a0a48fcfb677ba624d734ad91b",
@@ -17960,11 +17970,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
-      "latest_observation": "2026-12-21",
-      "row_count": 7998,
-      "raw_sha256": "5684df86a8cfaa7ab6e863c2a460654e3cf7fd816484fc67f3123e9add289705",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/5684df86a8cfaa7ab6e863c2a460654e3cf7fd816484fc67f3123e9add289705.bin",
+      "available_at": "2026-12-23T02:45:24+00:00",
+      "latest_observation": "2026-12-22",
+      "row_count": 7999,
+      "raw_sha256": "1932c252664aaed7381a3da5b43c1603d41f9344d385d637a1814018ac3afcb8",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/1932c252664aaed7381a3da5b43c1603d41f9344d385d637a1814018ac3afcb8.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -17981,11 +17991,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
-      "latest_observation": "2026-12-21",
-      "row_count": 7998,
-      "raw_sha256": "65a1d6b25ccb1c6781e6b039e85aff2caa98ff849caeab037ac9e3164e4d282b",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/65a1d6b25ccb1c6781e6b039e85aff2caa98ff849caeab037ac9e3164e4d282b.bin",
+      "available_at": "2026-12-23T02:45:24+00:00",
+      "latest_observation": "2026-12-22",
+      "row_count": 7999,
+      "raw_sha256": "9c61976548e842fde46a29d17cb6b158e007b7b399948ea4e6ddf460400c8244",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/9c61976548e842fde46a29d17cb6b158e007b7b399948ea4e6ddf460400c8244.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -18002,7 +18012,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "a4ab2cdb45a1f3b753ff10669f50f9c5c41bf194c932fc5ea7a3e326c190c7b6",
@@ -18023,7 +18033,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 382,
       "raw_sha256": "133ec8e654f04c42be9ae3a21916cc446c70d36dacbf3a95e14f89d703b6ded6",
@@ -18044,7 +18054,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 87,
       "raw_sha256": "139655e4ac57f894eec0cd1e52bbc5eb1d54d17f6f90d06b5dc27d7ccb3f47bf",
@@ -18065,7 +18075,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-04-01",
       "row_count": 126,
       "raw_sha256": "e481e4d67842944002979b9b102a58b0746d62eb4ae2a5c3d43e8649aa67cfaa",
@@ -18086,7 +18096,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 128,
       "raw_sha256": "549018e7149f33d4bd8191f68dfa19e4f71b3f6fcc7dcfe1cae3cf709d4a0c96",
@@ -18107,7 +18117,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "d45257fa80b50a7a4c83b1a54f9614fbc85379102838a5cc9517ef4a4b137326",
@@ -18128,7 +18138,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "00d4461fd9410074aa53ec75191eab1442184c906cef242ba10131908ee1ee38",
@@ -18149,7 +18159,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "8020fce47095708803717ec1edfcc70bf5ac36117ea60ba5aeeb30873b50cf91",
@@ -18170,7 +18180,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 382,
       "raw_sha256": "7c2e34086a8dbbc53268853550fb823c1f6f5749cd9f4fd06f37de64124acf2a",
@@ -18191,7 +18201,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 382,
       "raw_sha256": "b308ce3fc48d9a866a484d3c6439777945482ba775fa99ea6af6558fcbdcc90e",
@@ -18212,7 +18222,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-12-11",
       "row_count": 1667,
       "raw_sha256": "ade6458edcbe53e0ead84dba81251816be8a53c75d26dff32ae74875ef8fc08d",
@@ -18233,7 +18243,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "2b4a48af5d4779075063c7e2e6c5d16836f18fa0007de947cc7dc9349ef12d59",
@@ -18254,7 +18264,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "06a678dfc0c5d713baad795ce12f3b2db2167f5d7a26d2eecbc27bd1507d5368",
@@ -18275,7 +18285,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "9d689736fc4bd2a2c3117fa9f820f9a69bed338759c782a4d99abe4f87cb207e",
@@ -18296,7 +18306,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-12-15",
       "row_count": 8018,
       "raw_sha256": "0e65e7a71e1ed9bc641381712223161c750eda93ab4d2e3a9489adfcfe7ba2e1",
@@ -18957,7 +18967,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 382,
       "raw_sha256": "77a9819239f5394335b625163bf8dcc3689d64cdf96c4e0b25a6b43695157b93",
@@ -18978,7 +18988,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-12-01",
       "row_count": 384,
       "raw_sha256": "6c9c0d460960d94e86276551b1a60e00792159ad5b65d648ba93a5b761d49265",
@@ -19000,11 +19010,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
-      "latest_observation": "2026-12-18",
-      "row_count": 995,
-      "raw_sha256": "d45435937359aff293722262c6058363dbc4e38f4d1706999dd5e7bf624f6d5d",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/d45435937359aff293722262c6058363dbc4e38f4d1706999dd5e7bf624f6d5d.bin",
+      "available_at": "2026-12-23T02:45:24+00:00",
+      "latest_observation": "2026-12-21",
+      "row_count": 996,
+      "raw_sha256": "e33753ba1127f6045cf570e4e48cf3f4d351aa28257024896ee0692fcbf282f0",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/e33753ba1127f6045cf570e4e48cf3f4d351aa28257024896ee0692fcbf282f0.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -19022,11 +19032,11 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
-      "latest_observation": "2026-12-21",
-      "row_count": 1451,
-      "raw_sha256": "cf3a3ce03f04e12a60610575a965b0c04659a0706a2cb212e2b2716d1978b1c8",
-      "raw_path": "data/statistics/official_store/raw/fred_market_signals/cf3a3ce03f04e12a60610575a965b0c04659a0706a2cb212e2b2716d1978b1c8.bin",
+      "available_at": "2026-12-23T02:45:24+00:00",
+      "latest_observation": "2026-12-22",
+      "row_count": 1452,
+      "raw_sha256": "20008286a924051502d909809f011e53be9b867829594269e184d0ebfe8b19b0",
+      "raw_path": "data/statistics/official_store/raw/fred_market_signals/20008286a924051502d909809f011e53be9b867829594269e184d0ebfe8b19b0.bin",
       "vintage": "current_release_reconstructed",
       "refresh_status": "current_fred"
     },
@@ -19044,7 +19054,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-12-21",
       "row_count": 1752,
       "raw_sha256": "30ef596f616929867256e188f375e609b64bcb5c01f17700d5686b9d528e03a9",
@@ -19066,7 +19076,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 83,
       "raw_sha256": "65b0995c8f88f2b64d6cc1957f1a2720232d298ce48e5be8219cbcdc02074c2d",
@@ -19088,7 +19098,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 731,
       "raw_sha256": "2ae49808774f7e14d9255943eec194f70323dc717cfb0a8cfb02d9f4f5e448a8",
@@ -19110,7 +19120,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 243,
       "raw_sha256": "05a0130c57a8e94802bca124e0b115b2b3e73091a1909e39a2df646f32819031",
@@ -19131,7 +19141,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-11-01",
       "row_count": 383,
       "raw_sha256": "2934ed2db9b35e7dba1bcfc3ac02a6c56db8523bce233b656c40de4411692db0",
@@ -19152,7 +19162,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "3606fe2e1ed91d716a2121e098d3886c18368ab435bcd3334d096cf428d4bb39",
@@ -19173,7 +19183,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "ed65046915b6d054cf0e284be04eee82d528c198ba07799a14d4f94230f3260c",
@@ -19194,7 +19204,7 @@
       "policy_source_id": "fred_market_signals",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "1abeee6088677a639c68243409835c8dcd0cba6b94bace43358f8a71817c224f",
@@ -19214,7 +19224,7 @@
       "policy_source_id": "sec_edgar",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-09-01",
       "row_count": 107,
       "raw_sha256": "ec6a7d358822ac0444feec6b9688416e3cbbefaac0dc5b6761c7db9e30d4218b",
@@ -19233,7 +19243,7 @@
       "policy_source_id": "federal_reserve_board",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "4e203bd1e3140a190fd4f27ce583b5167fc2e051a021e963c9c6ad34df5f1878",
@@ -19254,7 +19264,7 @@
       "policy_source_id": "federal_reserve_board",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "4e203bd1e3140a190fd4f27ce583b5167fc2e051a021e963c9c6ad34df5f1878",
@@ -19273,7 +19283,7 @@
       "policy_source_id": "federal_reserve_board",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-07-01",
       "row_count": 127,
       "raw_sha256": "4e203bd1e3140a190fd4f27ce583b5167fc2e051a021e963c9c6ad34df5f1878",
@@ -19292,7 +19302,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19311,7 +19321,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19330,7 +19340,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19349,7 +19359,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 406,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",
@@ -19368,7 +19378,7 @@
       "policy_source_id": "census",
       "usage_role": "numeric_input",
       "numeric_input_allowed": true,
-      "available_at": "2026-12-22T14:09:23+00:00",
+      "available_at": "2026-12-23T02:45:24+00:00",
       "latest_observation": "2026-10-01",
       "row_count": 154,
       "raw_sha256": "b573aa39d70d2fe122ce11332fb247c2d57be4a87c54b66b63368a265f600511",

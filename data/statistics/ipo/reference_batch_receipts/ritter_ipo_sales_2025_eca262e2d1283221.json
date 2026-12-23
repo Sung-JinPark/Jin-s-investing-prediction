@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_id": "RITTER_IPO_SALES_2025",
+  "checked_at": "2026-12-23T02:39:15+00:00",
+  "source_url": "https://site.warrington.ufl.edu/ritter/files/IPOs-Sales.pdf",
+  "http_status": 200,
+  "observed_sha256": "eca262e2d1283221284d49a81562a4cee1e74af278c72c5827c5daa2a574927c",
+  "reviewed_sha256": "ba46b7c6e812599b9e05ec562064a0f9f9c0f5d48ae13b7d2b75dfda9ed2caf4",
+  "content_bytes": 707014,
+  "etag": "\"d4fc1b1640230a59c4c4a8e3ba1f07b6\"",
+  "last_modified": "Tue, 22 Dec 2026 19:32:18 GMT",
+  "status": "review_required",
+  "error": null,
+  "historical_rows_locked": true,
+  "allowed_update_scope": "current_era_rows_only_after_review"
+}

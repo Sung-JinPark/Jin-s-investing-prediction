@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_id": "RITTER_TECH_IPO_2025",
+  "checked_at": "2026-12-23T02:39:15+00:00",
+  "source_url": "https://site.warrington.ufl.edu/ritter/files/IPOs-Tech.pdf",
+  "http_status": 200,
+  "observed_sha256": "f1c1285a4f9cbf36857ec479054f1cdee3a2cbcf089b1d1b764017caf68c53ce",
+  "reviewed_sha256": "4b46b97a921ac46b26b1c95fca3222eb8998f0ac0b1b20196a6779b9afcab252",
+  "content_bytes": 1086859,
+  "etag": "\"2a15258e13c2fe7bb8cfa5dd0089622a\"",
+  "last_modified": "Tue, 22 Dec 2026 19:35:56 GMT",
+  "status": "review_required",
+  "error": null,
+  "historical_rows_locked": true,
+  "allowed_update_scope": "current_era_rows_only_after_review"
+}
