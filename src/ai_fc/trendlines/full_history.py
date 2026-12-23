@@ -442,7 +442,7 @@ def _source(root, asset_id, now=None):
     path = S.safe_path(root, pointer["snapshot_path"])
     archive = R._checked(path)
     if (archive["asset_id"] != asset_id or archive["snapshot_id"] != pointer["snapshot_id"]
-            or _sha(path.read_bytes()) != pointer["snapshot_sha256"]):
+            or _sha(S.read_bytes(path)) != pointer["snapshot_sha256"]):
         raise C.TrendlinesError("full_history_source_latest_binding_invalid")
     if S.aware_time(archive["capture_asof"]) > S.aware_time(now):
         raise C.TrendlinesError("full_history_source_after_read_cutoff")
@@ -467,14 +467,14 @@ def _read_snapshot(root, sid):
     snapshot = R._checked(path)
     identity = {key: value for key, value in snapshot.items() if key not in {"snapshot_id", "content_hash"}}
     if (snapshot["snapshot_id"] != sid or sid != SNAPSHOT_PREFIX + C.canonical_hash(identity)
-            or path.read_bytes() != S.encode(snapshot)
+            or S.read_bytes(path) != S.encode(snapshot)
             or snapshot.get("contract_id") != "trendlines_private_full_snapshot_v1" or snapshot.get("schema_version") != 1
             or snapshot.get("publication_scope") != "private_only" or snapshot.get("official_forecast_write") is not False):
         raise C.TrendlinesError("full_history_snapshot_identity_invalid")
     source_path = S.safe_path(root, snapshot["source_snapshot_path"])
     source = R._checked(source_path)
     if (source["snapshot_id"] != snapshot["source_snapshot_id"] or source["asset_id"] != snapshot["asset_id"]
-            or _sha(source_path.read_bytes()) != snapshot["source_archive_sha256"]
+            or _sha(S.read_bytes(source_path)) != snapshot["source_archive_sha256"]
             or source["engine_snapshot"]["content_hash"] != snapshot["source_engine_content_hash"]
             or source["engine_snapshot"]["snapshot_id"] != snapshot["source_engine_snapshot_id"]):
         raise C.TrendlinesError("full_history_source_archive_binding_invalid")
@@ -494,10 +494,10 @@ def _source_evidence(root, source):
         raise C.TrendlinesError("full_history_source_identity_invalid")
     receipt_path = S.safe_path(root, source["receipt_path"])
     receipt = R._checked(receipt_path)
-    raw = S.safe_path(root, receipt["raw_path"]).read_bytes()
+    raw = S.read_bytes(S.safe_path(root, receipt["raw_path"]))
     if (source["receipt_path"] != (R.ROOT / "receipts" / (source["receipt_id"] + ".json")).as_posix()
             or receipt["raw_path"] != (R.ROOT / "raw" / (source["raw_sha256"] + ".bin")).as_posix()
-            or source["receipt_sha256"] != _sha(receipt_path.read_bytes())
+            or source["receipt_sha256"] != _sha(S.read_bytes(receipt_path))
             or receipt["receipt_id"] != source["receipt_id"] or receipt["raw_sha256"] != source["raw_sha256"]
             or _sha(raw) != source["raw_sha256"]
             or receipt != R._receipt(raw, {"url": receipt["url"], "retrieved_at": receipt["fetched_at"],
@@ -576,21 +576,21 @@ def verify(root: Path, *, asset_id: str | None = None, replay: bool = True, now=
     try:
         pointer = _latest(root)
         snapshots = {}
-        for path, data, digest in R._audit_reads(sorted(_path(root, ROOT / "snapshots").glob("*.json"))):
+        for path, data, digest in R._audit_reads(S.glob(_path(root, ROOT / "snapshots"), "*.json")):
             evidence_key = ("full_history_evidence", resolved, path.name, digest,
                             tuple(id(f) for f in evidence_functions))
             bound = R._evidence_recall(root, evidence_key, evidence_functions) if cache is not None else None
             snapshot = source = None
             if bound is None:
                 snapshot, source = _read_snapshot(root, path.stem)
-                if S.encode(snapshot) != data:
+                if S.encode(snapshot) != R._audit_data(path, data, digest):
                     raise C.TrendlinesError("full_history_snapshot_identity_invalid")
                 manifest, chunks = _exports(snapshot)
                 export_root = ROOT / "exports" / snapshot["snapshot_id"]
-                if _path(root, export_root / "manifest.json").read_bytes() != S.encode(manifest):
+                if S.read_bytes(_path(root, export_root / "manifest.json")) != S.encode(manifest):
                     raise C.TrendlinesError("full_history_manifest_binding_invalid")
                 for i, chunk in enumerate(chunks):
-                    if _path(root, export_root / f"bars-{i:04d}.json").read_bytes() != S.encode(chunk):
+                    if S.read_bytes(_path(root, export_root / f"bars-{i:04d}.json")) != S.encode(chunk):
                         raise C.TrendlinesError("full_history_chunk_binding_invalid")
                 bound = _evidence(root, snapshot, source, manifest, chunks)
                 if cache is not None:
@@ -600,7 +600,7 @@ def verify(root: Path, *, asset_id: str | None = None, replay: bool = True, now=
             if replay and R._replay_includes(bound["asset_id"]) and (cache is None or not cache._contains(key, functions)):
                 if source is None:
                     snapshot, source = _read_snapshot(root, path.stem)
-                    if S.encode(snapshot) != data:
+                    if S.encode(snapshot) != R._audit_data(path, data, digest):
                         raise C.TrendlinesError("full_history_snapshot_identity_invalid")
                 expected = _calculate(source)
                 if any(snapshot.get(field) != value for field, value in expected.items()):
@@ -636,7 +636,7 @@ def refresh(root: Path, asset_id: str, now=None) -> dict[str, Any]:
         archive, source_pointer = _source(root, asset_id, now)
         if archive is None:
             return {"changed": False, "asset_id": asset_id, "status": "hold", "reason_codes": ["missing_research_ohlc"]}
-        source_before = _sha(S.safe_path(root, source_pointer["snapshot_path"]).read_bytes())
+        source_before = _sha(S.read_bytes(S.safe_path(root, source_pointer["snapshot_path"])))
         pointer = _latest(root)
         prior = pointer["assets"].get(asset_id)
         if prior:
@@ -657,7 +657,7 @@ def refresh(root: Path, asset_id: str, now=None) -> dict[str, Any]:
         body["snapshot_id"] = SNAPSHOT_PREFIX + C.canonical_hash(body)
         snapshot = _hash(body)
         manifest, chunks = _exports(snapshot)
-        if source_before != _sha(S.safe_path(root, source_pointer["snapshot_path"]).read_bytes()):
+        if source_before != _sha(S.read_bytes(S.safe_path(root, source_pointer["snapshot_path"]))):
             raise C.TrendlinesError("full_history_source_changed_during_shadow")
         snapshot_path = ROOT / "snapshots" / (snapshot["snapshot_id"] + ".json")
         exports = ROOT / "exports" / snapshot["snapshot_id"]
@@ -695,7 +695,7 @@ def load_manifest(root: Path, asset_id: str, now=None) -> dict[str, Any] | None:
     path = S.safe_path(root, row["manifest_path"])
     envelope = S.read_json(path)
     body = decode_envelope(envelope, MANIFEST_CONTRACT)
-    if (_sha(path.read_bytes()) != row["manifest_sha256"] or envelope != _exports(snapshot)[0]
+    if (_sha(S.read_bytes(path)) != row["manifest_sha256"] or envelope != _exports(snapshot)[0]
             or body["asset_id"] != asset_id):
         raise C.TrendlinesError("full_history_manifest_binding_invalid")
     return envelope
@@ -715,6 +715,6 @@ def load_chunk(root: Path, asset_id: str, snapshot_id: str, chunk_index: int, no
     path = _path(root, ROOT / "exports" / snapshot_id / f"bars-{chunk_index:04d}.json")
     envelope = S.read_json(path)
     decode_envelope(envelope, CHUNK_CONTRACT)
-    if path.read_bytes() != S.encode(expected[chunk_index]):
+    if S.read_bytes(path) != S.encode(expected[chunk_index]):
         raise C.TrendlinesError("full_history_chunk_binding_invalid")
     return envelope

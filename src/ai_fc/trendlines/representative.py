@@ -717,7 +717,7 @@ def _bind_full(root, full_id, now=None, *, reparse=False):
         raise C.TrendlinesError("representative_full_calendar_coordinate_binding_invalid")
     manifest_path = _path(root, F.ROOT / "exports" / full_id / "manifest.json")
     manifest = S.read_json(manifest_path)
-    if manifest_path.read_bytes() != S.encode(manifest) or manifest != F._exports(full)[0]:
+    if S.read_bytes(manifest_path) != S.encode(manifest) or manifest != F._exports(full)[0]:
         raise C.TrendlinesError("representative_full_manifest_binding_invalid")
     if reparse:
         calendar = C.session_schedule(source["asset"]["calendar_id"], rows[0]["session_date"], rows[-1]["session_date"])
@@ -727,7 +727,7 @@ def _bind_full(root, full_id, now=None, *, reparse=False):
         # F._read_snapshot and _source_evidence just hashed this archive, its
         # receipt and raw original; reuse only this worker's proof for those bytes.
         if not R._source_replayed(root, source, full["source_archive_sha256"]):
-            raw = S.safe_path(root, receipt["raw_path"]).read_bytes()
+            raw = S.read_bytes(S.safe_path(root, receipt["raw_path"]))
             bars, metadata, gaps = R._prepare(raw, receipt, source["asset"], source["capture_asof"], config=source["config"],
                                               allow_rejected_rows=source["row_validation_policy"]["allow_rejected_rows"])
             if bars != source["bars"] or metadata != source["metadata"] or gaps != source["gaps"]:
@@ -748,8 +748,8 @@ def _sources(root, asset_id, now=None, *, reparse=False):
     full_path = F.ROOT / "snapshots" / (full["snapshot_id"] + ".json")
     manifest_path = F.ROOT / "exports" / full["snapshot_id"] / "manifest.json"
     if (full_pointer["snapshot_path"] != full_path.as_posix() or full_pointer["manifest_path"] != manifest_path.as_posix()
-            or full_pointer["snapshot_sha256"] != _sha(_path(root, full_path).read_bytes())
-            or full_pointer["manifest_sha256"] != _sha(_path(root, manifest_path).read_bytes())):
+            or full_pointer["snapshot_sha256"] != _sha(S.read_bytes(_path(root, full_path)))
+            or full_pointer["manifest_sha256"] != _sha(S.read_bytes(_path(root, manifest_path)))):
         raise C.TrendlinesError("representative_full_latest_binding_invalid")
     return source, source_pointer, full, manifest
 
@@ -768,7 +768,7 @@ def _strict_shadow(root, asset_id, source):
                 "strict_selected_ids": {}, "existing_events_unchanged": True}
     snapshot_path = S.safe_path(root, row["snapshot_path"])
     snapshot = R._checked(snapshot_path)
-    if _sha(snapshot_path.read_bytes()) != row["snapshot_sha256"] or snapshot["asset_id"] != asset_id:
+    if _sha(S.read_bytes(snapshot_path)) != row["snapshot_sha256"] or snapshot["asset_id"] != asset_id:
         raise C.TrendlinesError("representative_strict_shadow_binding_invalid")
     return {"classification": "additive_descriptive_not_critical_promotion", "strict_available": True,
             "strict_snapshot_id": snapshot["snapshot_id"], "strict_snapshot_sha256": row["snapshot_sha256"],
@@ -792,7 +792,7 @@ def _verify_shadow(root, shadow, asset_id):
     selected = {axis: {window: [b["line_id"] for b in view["boundaries"]] for window, view in views.items()}
                 for axis, views in snapshot["analyses"].items()}
     if (snapshot["snapshot_id"] != sid or snapshot["asset_id"] != asset_id
-            or _sha(path.read_bytes()) != shadow["strict_snapshot_sha256"]
+            or _sha(S.read_bytes(path)) != shadow["strict_snapshot_sha256"]
             or selected != shadow["strict_selected_ids"] or snapshot["source_snapshot_id"] != shadow["strict_source_snapshot_id"]):
         raise C.TrendlinesError("representative_shadow_strict_selection_changed")
 
@@ -836,7 +836,7 @@ def _read_snapshot(root, sid, now=None, *, reparse=False):
     value = R._checked(path)
     identity = {k: v for k, v in value.items() if k not in {"snapshot_id", "content_hash"}}
     if (value.get("snapshot_id") != sid or sid != SNAPSHOT_PREFIX + C.canonical_hash(identity)
-            or path.read_bytes() != S.encode(value) or value.get("contract_id") != "trendlines_private_representative_snapshot_v1"
+            or S.read_bytes(path) != S.encode(value) or value.get("contract_id") != "trendlines_private_representative_snapshot_v1"
             or value.get("policy") != POLICY or value.get("verified_boundary") is not False
             or value.get("verified_source") is not False or value.get("historical_signals_available") is not False
             or value.get("official_forecast_write") is not False or value.get("events") != []):
@@ -989,13 +989,14 @@ def verify(root, *, asset_id=None, replay=True, now=None):
     pending, decoded = {}, {}
     try:
         policy, pointer, snapshots = load_policy(root), _latest(root), {}
-        for path, data, digest in R._audit_reads(sorted(_path(root, ROOT / "snapshots").glob("*.json"))):
+        for path, data, digest in R._audit_reads(S.glob(_path(root, ROOT / "snapshots"), "*.json")):
             evidence_key = ("representative_evidence", resolved, path.name, digest,
                             tuple(id(f) for f in evidence_functions))
             recalled = cache._recall(evidence_key, evidence_functions) if cache is not None else None
             # Another asset's snapshot is skipped whatever its dependencies hold,
             # so it is identified before they are reread.
-            if asset_id is not None and (recalled or R._checked_bytes(data, path.name)).get("asset_id") != asset_id:
+            if asset_id is not None and (recalled or R._checked_bytes(R._audit_data(path, data, digest),
+                                                                     path.name)).get("asset_id") != asset_id:
                 continue
             bound = R._evidence_current(root, recalled)
             if bound is not None and S.aware_time(bound["capture_asof"]) > S.aware_time(now):
@@ -1003,10 +1004,10 @@ def verify(root, *, asset_id=None, replay=True, now=None):
             snapshot = source = full = None
             if bound is None:
                 snapshot, source, full = _read_snapshot(root, path.stem, now, reparse=replay)
-                if S.encode(snapshot) != data:
+                if S.encode(snapshot) != R._audit_data(path, data, digest):
                     raise C.TrendlinesError("representative_snapshot_identity_or_policy_invalid")
                 export_path = _path(root, ROOT / "exports" / snapshot["snapshot_id"] / "detail.json")
-                if export_path.read_bytes() != S.encode(_export(snapshot)):
+                if S.read_bytes(export_path) != S.encode(_export(snapshot)):
                     raise C.TrendlinesError("representative_export_binding_invalid")
                 decode_envelope(S.read_json(export_path))
                 bound = _evidence(root, snapshot, source, full)
@@ -1018,7 +1019,7 @@ def verify(root, *, asset_id=None, replay=True, now=None):
             if replay and (cache is None or not cache._contains(key, functions)):
                 if source is None:
                     snapshot, source, full = _read_snapshot(root, path.stem, now, reparse=replay)
-                    if S.encode(snapshot) != data:
+                    if S.encode(snapshot) != R._audit_data(path, data, digest):
                         raise C.TrendlinesError("representative_snapshot_identity_or_policy_invalid")
                 actual = _calculate(source, full, policy)
                 if any(snapshot.get(k) != value for k, value in actual.items()):
@@ -1125,7 +1126,7 @@ def load_detail(root, asset_id, now=None, *, source_snapshot_id=None):
     path = S.safe_path(root, pointer["detail_path"])
     envelope = S.read_json(path)
     if (pointer["snapshot_path"] != sp.as_posix() or pointer["detail_path"] != ep.as_posix()
-            or pointer["snapshot_sha256"] != _sha(_path(root, sp).read_bytes()) or pointer["detail_sha256"] != _sha(path.read_bytes())
+            or pointer["snapshot_sha256"] != _sha(S.read_bytes(_path(root, sp))) or pointer["detail_sha256"] != _sha(S.read_bytes(path))
             or envelope != _export(snapshot)):
         raise C.TrendlinesError("representative_export_latest_binding_invalid")
     decode_envelope(envelope)
