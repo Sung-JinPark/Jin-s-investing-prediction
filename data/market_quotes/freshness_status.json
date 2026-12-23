@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-22T23:27:03+00:00",
+  "checked_at": "2026-12-23T22:57:06+00:00",
   "rule": "morning_freshness_v1",
   "deadline_kst": "08:00",
-  "expected_session": "2026-12-22",
+  "expected_session": "2026-12-23",
   "items": {
     "fng": {
-      "session": "2026-12-22",
+      "session": "2026-12-23",
       "ok": true
     },
     "vix": {
-      "session": "2026-12-21",
+      "session": "2026-12-22",
       "ok": false
     },
     "nasdaq": {
-      "session": "2026-12-22",
+      "session": "2026-12-23",
       "ok": true
     }
   },
