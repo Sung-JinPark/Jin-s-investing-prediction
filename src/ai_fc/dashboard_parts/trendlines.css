@@ -81,9 +81,11 @@
 .trend-pivots .trend-key-ma::before{border-color:#159d76}
 .trend-key-high::before{border-color:#d33f46}
 .trend-key-low::before{border-color:#246acd}
-.trend-pivot-info,[data-btc-status]{margin:0 0 12px;color:#52625a;font:13px/1.55 var(--sans);word-break:keep-all}
-.trend-public iframe.trend-shared-frame{height:940px}
-@media(max-width:480px){.trend-public iframe.trend-shared-frame{height:980px;zoom:.78}}
+[data-btc-status]{margin:0 0 12px;color:#52625a;font:13px/1.55 var(--sans);word-break:keep-all}
+/* Shows y 205–932 of a 940px shared page: its chart section, without the header, banner or notes. */
+.trend-shared-clip{overflow:hidden;background:white}
+.trend-shared-clip>div{height:727px;overflow:hidden}
+.trend-public iframe.trend-shared-frame{height:940px;margin-top:-205px}
 .trend-public [data-btc-plot] svg{display:block;width:100%;height:auto;font-family:var(--mono)}
 .trend-public .trend-local-actions{justify-content:flex-start;flex-wrap:wrap}
 @media(max-width:620px){.trend-public-head h2{font-size:19px}.trend-public-head button{padding:9px}.trend-public-note{font-size:12px}.trend-public .trend-assets a{padding:9px 11px}}

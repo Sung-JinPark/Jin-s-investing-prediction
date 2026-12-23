@@ -67,6 +67,12 @@ A line can cross the market price after its second anchor.
   a clean workspace and **레이아웃 → 짧은 주소로 공유(지표 포함)**. Keep
   drawings and gallery publication off. Verify the ticker, both pivot lines
   and the 200-day study in a new session before replacing a link.
+  The page shows only the provider's chart section. The frame is 940px tall,
+  cannot scroll and is cropped to y 205–932. That hides the header, the
+  shared-layout banner and the notes below the chart. The provider's wide
+  layout keeps those offsets for all nine links at widths of 700px and up.
+  Narrower frames render that layout at 700px and scale it down.
+  If the provider changes its layout, measure again before changing the crop.
 - Bitcoin uses [CoinSpectrum USD daily history](https://coin-spectrum.com/api/)
   under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its combined
   series may differ from individual exchange prices. The visitor's browser

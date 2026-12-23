@@ -174,7 +174,8 @@ process.stdout.write(JSON.stringify({result,btc}));
     for asset, result in out['result'].items():
         html = result['initial']
         assert result['bands'] and result['restored']
-        assert all(label in html for label in ('고점 연결선', '저점 연결선', '200일 이동평균선', '좌우 10개 봉'))
+        assert all(label in html for label in ('고점 연결선', '저점 연결선', '200일 이동평균선'))
+        assert 'trend-pivot-info' not in html and '좌우 10개 봉' not in html and '자체 계산' not in html
         assert '127.0.0.1' not in html and 'data-trend-connect' not in html
         assert 'data-pivot-mode aria-pressed="true"' in html and '선형회귀' not in html
         if asset == 'bitcoin':
@@ -183,6 +184,8 @@ process.stdout.write(JSON.stringify({result,btc}));
         else:
             assert f'src="https://esi-trade.vercel.app/chart/s/{expected[asset]}#chart-workspace-tools"' in html
             assert 'referrerpolicy="no-referrer"' in html and 'sandbox="allow-scripts' in html
+            # The provider page's notes sit below its chart; the frame must not scroll to them.
+            assert 'data-shared-clip><div><iframe' in html and 'scrolling="no"' in html
 
 
 BTC_DAILY_FIXTURE = r"""
@@ -929,8 +932,8 @@ def test_clean_insights_use_latest_reference_and_independent_nearest_distances(t
         up = (borders['up'][0]['price'], borders['up'][0]['line_id']) if borders['up'] else None
     out = run(tmp_path, 'const d=' + json.dumps(detail) + ';const axis=' + json.dumps(axis) + r''';
 const before=JSON.stringify(d),m=trendInsightModel(d,63,axis),markup=trendInsightMarkup(d,63,axis,{currency:'KRW'});
-process.stdout.write(JSON.stringify({m,unchanged:before===JSON.stringify(d),bounded:(markup.match(/data-trend-insight=/g)||[]).length,notConfirmed:markup.includes('추세 이탈을 확정하지 않습니다')}));''')
-    assert out['unchanged'] and out['bounded'] == 2 and out['notConfirmed']
+process.stdout.write(JSON.stringify({m,unchanged:before===JSON.stringify(d),bounded:(markup.match(/data-trend-insight=/g)||[]).length,note:markup.includes('trend-insight-note')}));''')
+    assert out['unchanged'] and out['bounded'] == 2 and not out['note']
     assert out['m']['reference']['price'] == reference and out['m']['reference']['quote'] == (quote_offset > 0)
     for side, expected in [('down', down), ('up', up)]:
         row = out['m'][side]
