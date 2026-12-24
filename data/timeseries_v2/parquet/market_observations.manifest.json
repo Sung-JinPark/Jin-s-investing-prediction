@@ -1,7 +1,7 @@
 {
   "canonical_ledger": "data/timeseries_v2/ledgers/market_observations.jsonl",
   "path": "data/timeseries_v2/parquet/market_observations.parquet",
-  "rows": 48122,
+  "rows": 48123,
   "schema_version": 2,
-  "sha256": "d0c625851bdea9110401adbe7507f736d84b826634302bbc33fd882d722617a5"
+  "sha256": "a64857cef53a0d64a66445ae142451f0aea522cf3292bfcd1d542672f876a16b"
 }
