@@ -1,13 +1,13 @@
 {
-  "bundle_id": "ts-inputs-66773a7fe5d359b7a45f9b01",
-  "capture_completed_at": "2026-12-23T21:20:55.557330+00:00",
+  "bundle_id": "ts-inputs-ab1ad74a833ca7e0c1320f79",
+  "capture_completed_at": "2026-12-24T01:57:30.635292+00:00",
   "changed": true,
-  "checked_at": "2026-12-23T21:22:20.154547+00:00",
-  "content_hash": "9c9a89ee10ff7d527cf511a8f89ed854b7d45e095ce8cd483d4210d08db56b14",
+  "checked_at": "2026-12-24T01:59:55.048945+00:00",
+  "content_hash": "4f56f3c3772553e8baaba45542509ad9c019589ca6805e672d1a03424a056ec8",
   "contract_id": "timeseries_inputs_refresh_v1",
   "eligibility_changed": true,
-  "eligibility_hash": "6f7819772be1826ba53e94d539adfa981dfe7bbc67079c5d020f71db4af2a317",
-  "eligibility_status": "ready",
+  "eligibility_hash": "a056961ffa966ab25cf365a25d4e4e1eb6e8755f411adb99284b0cc7f3ec7396",
+  "eligibility_status": "hold",
   "eligible_native_latest": {
     "DGS2": {
       "available_at": "2026-12-23T04:59:59+00:00",
@@ -52,11 +52,11 @@
   },
   "expected_session": "2026-12-23",
   "native_watermarks": {
-    "DGS2": "2026-12-23T21:20:52.988441+00:00",
-    "DTWEXBGS": "2026-12-23T21:20:54.117591+00:00",
-    "NASDAQCOM": "2026-12-23T21:20:50.996885+00:00",
-    "T10Y2Y": "2026-12-23T21:20:53.547215+00:00",
-    "VIXCLS": "2026-12-23T21:20:51.886572+00:00"
+    "DGS2": "2026-12-24T01:57:27.091896+00:00",
+    "DTWEXBGS": "2026-12-24T01:57:29.190038+00:00",
+    "NASDAQCOM": "2026-12-24T01:57:24.995936+00:00",
+    "T10Y2Y": "2026-12-24T01:57:28.398620+00:00",
+    "VIXCLS": "2026-12-24T01:57:26.379895+00:00"
   },
   "publication_allowed": true,
   "schema_version": 1,
@@ -73,7 +73,7 @@
     },
     {
       "series_id": "DGS2",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "series_id": "T10Y2Y",
