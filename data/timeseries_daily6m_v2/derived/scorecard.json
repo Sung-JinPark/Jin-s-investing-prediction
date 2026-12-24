@@ -1,47 +1,47 @@
 {
-  "as_of": "2026-12-23T11:01:40.047874+00:00",
+  "as_of": "2026-12-24T11:00:01.920988+00:00",
   "descriptive": {
     "inputs_differ_sensitivity": {
       "main": {
-        "n_rows": 62,
-        "qs5_mean_delta": -0.0002472752536591443
+        "n_rows": 66,
+        "qs5_mean_delta": -0.00020745183847322097
       },
       "term_structure": {
-        "n_rows": 62,
-        "qs5_mean_delta": -0.0003951762856046664
+        "n_rows": 66,
+        "qs5_mean_delta": -0.0003584073817656775
       },
       "zero_drift": {
-        "n_rows": 62,
-        "qs5_mean_delta": 0.0015114306956690803
+        "n_rows": 66,
+        "qs5_mean_delta": 0.0015785151668860319
       }
     },
     "lead_buckets": {
       "1-21": {
         "main": {
-          "mean_delta": 1.2059565703241207e-05,
-          "n_rows": 260
+          "mean_delta": 5.516319479075382e-06,
+          "n_rows": 272
         },
         "term_structure": {
-          "mean_delta": -0.00013707638512291967,
-          "n_rows": 260
+          "mean_delta": -0.00014937594261947213,
+          "n_rows": 272
         },
         "zero_drift": {
-          "mean_delta": -0.00021314771116877628,
-          "n_rows": 260
+          "mean_delta": -0.00012703584431147073,
+          "n_rows": 272
         }
       },
       "22-63": {
         "main": {
-          "mean_delta": 0.0005776101902274444,
-          "n_rows": 28
+          "mean_delta": 0.0006467886140863393,
+          "n_rows": 35
         },
         "term_structure": {
-          "mean_delta": 7.730259307822562e-05,
-          "n_rows": 28
+          "mean_delta": 8.567999373471824e-05,
+          "n_rows": 35
         },
         "zero_drift": {
-          "mean_delta": 0.00035053888297174613,
-          "n_rows": 28
+          "mean_delta": 0.000884985324933985,
+          "n_rows": 35
         }
       },
       "64-126": {
@@ -61,56 +61,56 @@
     },
     "note": "dependence underestimated (overlapping windows) — not a label basis; r1 rule false-rejection 0.29-0.46",
     "post_verdict_v1_revisions": 0,
-    "representative_runs": 23,
+    "representative_runs": 24,
     "target_date_equal": {
       "main": {
         "block_bootstrap_ci90": [
-          -0.00014958555748392565,
-          0.00012404821629864564
+          -0.00014003932993888224,
+          0.0001323244985930118
         ],
-        "max_single_date_share": 0.12542476572869488,
-        "mean_delta": -1.4085779998311652e-05,
-        "n_dates": 28
+        "max_single_date_share": 0.12169359804516557,
+        "mean_delta": -4.835148778552844e-06,
+        "n_dates": 29
       },
       "term_structure": {
         "block_bootstrap_ci90": [
-          -0.00023176875967642263,
-          -4.383731060944616e-05
+          -0.0002316317168693597,
+          -4.939349964024862e-05
         ],
-        "max_single_date_share": 0.1399292895319858,
-        "mean_delta": -0.00013880834341376946,
-        "n_dates": 28
+        "max_single_date_share": 0.13536231901089688,
+        "mean_delta": -0.00014156462392402502,
+        "n_dates": 29
       },
       "zero_drift": {
         "block_bootstrap_ci90": [
-          -0.0007309923923839843,
-          4.081592882283731e-05
+          -0.000664709481053758,
+          0.00014980921413067417
         ],
-        "max_single_date_share": 0.10287294423469855,
-        "mean_delta": -0.0003521678373629566,
-        "n_dates": 28
+        "max_single_date_share": 0.09661106926549345,
+        "mean_delta": -0.0002637554202839391,
+        "n_dates": 29
       }
     },
     "twin_contrasts": {
       "term_structure_minus_main": {
-        "mean": -0.00018327763866312483,
-        "n_rows": 288
+        "mean": -0.000201203573300038,
+        "n_rows": 307
       },
       "zero_drift_minus_main": {
-        "mean": -0.00022538850204820867,
-        "n_rows": 288
+        "mean": -9.028437677967727e-05,
+        "n_rows": 307
       }
     }
   },
   "footnote": "연구 섀도 · 비공개 · 라벨은 verdicts 에서만 · 참고 의견, 매매 신호 아님",
   "n_pairs_missing": 7,
-  "n_runs": 23,
+  "n_runs": 24,
   "pair_eligibility": {
     "rule": "r3",
     "runs": {
       "excluded": 4,
       "identical_inputs": 9,
-      "tolerance_equivalent": 10
+      "tolerance_equivalent": 11
     }
   },
   "phase_origin": "2026-11-10",
@@ -119,108 +119,108 @@
   "schema_version": 1,
   "thinned": {
     "h1": {
-      "blocking_origin": "2026-12-22",
+      "blocking_origin": "2026-12-23",
       "blocking_sessions_behind": 0,
       "by_arm": {
         "main": {
           "ci90": [
-            -0.00018397055856534723,
-            8.1515516089493e-05
+            -0.00017735983220935555,
+            7.360930518836402e-05
           ],
-          "mean": -4.38319860812226e-05,
-          "n": 18,
+          "mean": -4.484654784339501e-05,
+          "n": 19,
           "p_better": null,
           "secondary": {
             "brier": {
               "ci90": [
-                -0.003655347513888878,
-                0.0016906445277777818
+                -0.0034625187894736474,
+                0.001574919973684237
               ],
-              "estimate": -0.0009043098611110926
+              "estimate": -0.0008413394736841936
             },
             "coverage80_abs_error": {
-              "arm_coverage80": 0.8333333333333334,
+              "arm_coverage80": 0.8421052631578947,
               "ci90": [
-                -0.11111111111111105,
-                0.11111111111111105
+                -0.10526315789473684,
+                0.10526315789473684
               ],
               "estimate": 0.0,
-              "v1_coverage80": 0.8333333333333334
+              "v1_coverage80": 0.8421052631578947
             },
             "qs5": {
               "ci90": [
-                -0.00030233641175297514,
-                0.00014732450884144777
+                -0.00029146002490784066,
+                0.00013245418524156796
               ],
-              "estimate": -6.528319953879727e-05
+              "estimate": -6.615613449624758e-05
             }
           }
         },
         "term_structure": {
           "ci90": [
-            -0.00018500666178604855,
-            7.980886467308456e-05
+            -0.00017735104566482253,
+            7.224732957621486e-05
           ],
-          "mean": -4.38319860812226e-05,
-          "n": 18,
+          "mean": -4.484654784339501e-05,
+          "n": 19,
           "p_better": null,
           "secondary": {
             "brier": {
               "ci90": [
-                -0.003703049055555504,
-                0.00170639472222224
+                -0.0034770766315789163,
+                0.0015897475000000195
               ],
-              "estimate": -0.0009043098611110926
+              "estimate": -0.0008413394736841936
             },
             "coverage80_abs_error": {
-              "arm_coverage80": 0.8333333333333334,
+              "arm_coverage80": 0.8421052631578947,
               "ci90": [
-                -0.11111111111111105,
-                0.11111111111111105
+                -0.10526315789473684,
+                0.10526315789473684
               ],
               "estimate": 0.0,
-              "v1_coverage80": 0.8333333333333334
+              "v1_coverage80": 0.8421052631578947
             },
             "qs5": {
               "ci90": [
-                -0.000303987593073853,
-                0.00014206795062446793
+                -0.0002919736810156565,
+                0.00013413868103026079
               ],
-              "estimate": -6.528319953879727e-05
+              "estimate": -6.615613449624758e-05
             }
           }
         },
         "zero_drift": {
           "ci90": [
-            -0.0011297688045971835,
-            -7.322929824678229e-05
+            -0.001058674828785842,
+            -1.5185786295778551e-05
           ],
-          "mean": -0.0005824945273316001,
-          "n": 18,
+          "mean": -0.0005117970309195925,
+          "n": 19,
           "p_better": null,
           "secondary": {
             "brier": {
               "ci90": [
-                -0.040988151194444454,
-                -0.0031488099444444448
+                -0.037999430368421044,
+                -0.00023580024999997554
               ],
-              "estimate": -0.021706662083333328
+              "estimate": -0.018413444078947364
             },
             "coverage80_abs_error": {
-              "arm_coverage80": 0.8333333333333334,
+              "arm_coverage80": 0.8421052631578947,
               "ci90": [
-                -0.11111111111111105,
-                0.11111111111111105
+                -0.10526315789473684,
+                0.10526315789473684
               ],
               "estimate": 0.0,
-              "v1_coverage80": 0.8333333333333334
+              "v1_coverage80": 0.8421052631578947
             },
             "qs5": {
               "ci90": [
-                -0.0011334011977202402,
-                -1.5372059553747348e-05
+                -0.0010695758132678093,
+                1.4191713857511135e-05
               ],
-              "estimate": -0.0005462806927403681
+              "estimate": -0.0005001392997640693
             }
           }
         }
@@ -229,9 +229,9 @@
       "n_missing": 7,
       "n_no_target": 0,
       "n_pending_blocking": 1,
-      "n_scored": 18,
+      "n_scored": 19,
       "n_target": 50,
-      "n_tolerance_equivalent": 9
+      "n_tolerance_equivalent": 10
     },
     "h126": {
       "blocking_origin": null,
@@ -302,8 +302,8 @@
       "n_tolerance_equivalent": 0
     },
     "h5": {
-      "blocking_origin": null,
-      "blocking_sessions_behind": null,
+      "blocking_origin": "2026-12-23",
+      "blocking_sessions_behind": 0,
       "by_arm": {
         "main": {
           "ci90": [
@@ -411,7 +411,7 @@
       "n_excluded": 2,
       "n_missing": 2,
       "n_no_target": 0,
-      "n_pending_blocking": 0,
+      "n_pending_blocking": 1,
       "n_scored": 2,
       "n_target": 50,
       "n_tolerance_equivalent": 0
