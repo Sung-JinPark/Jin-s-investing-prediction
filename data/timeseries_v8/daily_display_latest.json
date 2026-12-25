@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-24",
-  "content_hash": "02f536817ae82beba3e2496990060d40105df3f1349228e7d4ef33a9fcc6a112",
+  "content_hash": "d62a524d5c3d8b77db30bc7b5e37f43b93596829ab1956710179a243d0a96bc0",
   "daily": {
     "anchor": {
       "provisional": false,
@@ -81,41 +81,41 @@
       "probability_up": 0.69
     }
   },
-  "knowledge_cutoff": "2026-12-25T09:16:24+00:00",
+  "knowledge_cutoff": "2026-12-25T15:10:40+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 9.273737,
-        "expected_observation": "2026-12-23",
+        "age_hours": 15.178246,
+        "expected_observation": "2026-12-24",
         "group": "NASDAQCOM",
-        "next_publication_deadline": "2026-12-25T12:00:00+00:00",
+        "next_publication_deadline": "2026-12-29T15:00:00+00:00",
         "observation_time": "2026-12-24",
         "policy_id": "forecast-source-freshness-v1",
         "policy_sha256": "fa15e7be79bc7da593b310f6e04b92e6aab6d350b8129cda36f5c39eab32fb56",
         "provisional": false,
-        "publication_deadline": "2026-12-24T15:00:00+00:00",
+        "publication_deadline": "2026-12-25T12:00:00+00:00",
         "rule": "xnas_completed_session_publication",
         "series_id": "NASDAQCOM",
         "status": "fresh"
       },
       {
-        "age_hours": 9.273737,
-        "expected_observation": "2026-12-23",
+        "age_hours": 15.178246,
+        "expected_observation": "2026-12-24",
         "group": "VIX",
-        "next_publication_deadline": "2026-12-25T12:00:00+00:00",
+        "next_publication_deadline": "2026-12-29T15:00:00+00:00",
         "observation_time": "2026-12-24",
         "policy_id": "forecast-source-freshness-v1",
         "policy_sha256": "fa15e7be79bc7da593b310f6e04b92e6aab6d350b8129cda36f5c39eab32fb56",
         "provisional": false,
-        "publication_deadline": "2026-12-24T15:00:00+00:00",
+        "publication_deadline": "2026-12-25T12:00:00+00:00",
         "rule": "xnas_completed_session_publication",
         "series_id": "VIX",
         "status": "fresh"
       },
       {
-        "age_hours": 9.273737,
+        "age_hours": 15.178246,
         "expected_observation": "2026-12-23",
         "group": "DGS2",
         "next_publication_deadline": "2026-12-28T23:15:00+00:00",
@@ -129,7 +129,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 9.273737,
+        "age_hours": 15.178246,
         "expected_observation": "2026-12-23",
         "group": "DGS10",
         "next_publication_deadline": "2026-12-28T23:15:00+00:00",
@@ -143,7 +143,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 153.273737,
+        "age_hours": 159.178246,
         "expected_observation": "2026-12-18",
         "group": "DTWEXBGS_or_DTWEXB",
         "next_publication_deadline": "2026-12-28T23:15:00+00:00",
