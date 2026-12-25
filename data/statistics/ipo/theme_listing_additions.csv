@@ -421,3 +421,4 @@ month,era,theme,subtheme,company,ticker,exchange,board,market_country,instrument
 2026-12,ai,semiconductor,auto,"GREEN SOLUTION TECHNOLOGY CO., LTD. (登豐)",7872,TPEx,main,TW,ordinary,foreign_primary,,https://mops.twse.com.tw/mops/#/web/t05st03?companyId=7872,auto_rule_v3: 산업 분류 半導體業; listed 2026-12-18
 2026-12,ai,semiconductor,auto,"Rayson HI-TECH (SZ) Co., Ltd. (Rayson HI-TECH(SZ) Co., Ltd. - H Shares)",06800.HK,HKEX,Main,HK,ordinary,foreign_primary,,https://emweb.securities.eastmoney.com/PC_HKF10/pages/home/index.html?code=06800,auto_rule_v3: 산업 분류 半导体; listed 2026-12-18
 2026-12,ai,ai,auto,제논,0158J0,KRX,KOSDAQ,KR,ordinary,foreign_primary,,https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain,auto_rule_v3: 사업 설명 AI; listed 2026-12-24
+2026-12,ai,semiconductor,auto,N羲禾,688815,SSE,STAR,CN,ordinary,foreign_primary,,https://data.eastmoney.com/xg/xg/detail/688815.html,auto_rule_v3: 산업 분류 软件和信息技术服务业 电子设备-半导体-集成电路; listed 2026-12-25
