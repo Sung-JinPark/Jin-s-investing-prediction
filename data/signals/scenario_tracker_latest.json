@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-18",
-  "generated_at": "2026-12-18T23:02:00+00:00",
+  "asof": "2026-12-25",
+  "generated_at": "2026-12-25T23:01:06+00:00",
   "probability_space": "reference_only",
   "rules_version": "2026-08-04.v2",
   "status": "partial",
@@ -9,10 +9,10 @@
     "available": 7,
     "total": 9,
     "counts": {
-      "deleveraging_support": 2,
-      "easing_rotation_support": 2,
+      "deleveraging_support": 1,
+      "easing_rotation_support": 4,
       "rates_stay_high_support": 0,
-      "neutral": 3
+      "neutral": 2
     },
     "text": "방향 일치 신호 개수이며 가중 점수·확률이 아닙니다."
   },
@@ -20,16 +20,16 @@
     {
       "id": "S1",
       "name": "HY 스프레드 방향",
-      "state": "neutral",
+      "state": "easing_rotation_support",
       "status": "available",
       "metrics": {
-        "four_week_change_bp": -5.0,
-        "drawdown_from_13w_peak_bp": -9.0
+        "four_week_change_bp": -13.0,
+        "drawdown_from_13w_peak_bp": -25.0
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:01:44+00:00",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:03+00:00",
       "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&file_type=json&observation_start=2025-01-01",
-      "source_fingerprint": "2520e3b3ac817202301f509e5c01eb727bb141500712a07085ef5c93bc04eb1c",
+      "source_fingerprint": "1b7cd0fcedb6a16ac613b8ad01db775903d2998eef8fe6bcae83d3ba93d0447a",
       "revision_vintage": "captured_current"
     },
     {
@@ -41,10 +41,10 @@
         "weekly_increases_last_4": 3,
         "drawdown_from_13w_peak_bp": -6.0
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:01:50+00:00",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:04+00:00",
       "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DFII10&file_type=json&observation_start=2025-01-01",
-      "source_fingerprint": "2b9eb1f0d3c0b2a9d6e27d6c513c920bb6ed3cfafa9222ae3b2a417a362841b4",
+      "source_fingerprint": "4c490f917653615342d3f41026bf8dfc72125ead2cd95ea211e8bf220432b988",
       "revision_vintage": "captured_current"
     },
     {
@@ -53,12 +53,12 @@
       "state": "neutral",
       "status": "available",
       "metrics": {
-        "four_week_change_pct": 1.26
+        "four_week_change_pct": 1.53
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:01:53+00:00",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:04+00:00",
       "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DTWEXBGS&file_type=json&observation_start=2025-01-01",
-      "source_fingerprint": "656c396ec76adaed336d84184e3f5d95e55e3bbfe00311243a9c215881cf79fc",
+      "source_fingerprint": "7f3257aa34868243b765cd26977ca7003b9c359f8cb491aaf32d20ff4d20d12f",
       "revision_vintage": "captured_current"
     },
     {
@@ -67,13 +67,13 @@
       "state": "easing_rotation_support",
       "status": "available",
       "metrics": {
-        "weekly_decreases_last_4": 1,
-        "four_week_change_pct": 1.29
+        "weekly_decreases_last_4": 2,
+        "four_week_change_pct": 1.19
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:01:54+00:00",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:04+00:00",
       "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=WALCL&file_type=json&observation_start=2025-01-01 + https://api.stlouisfed.org/fred/series/observations?series_id=WTREGEN&file_type=json&observation_start=2025-01-01 + https://api.stlouisfed.org/fred/series/observations?series_id=RRPONTSYD&file_type=json&observation_start=2025-01-01",
-      "source_fingerprint": "18566b841ab513db14ae76887d9a7fd540734a70d3287e213f9b701db8a95977",
+      "source_fingerprint": "4d05e0954355491a1cabab36dc226997da04cb999592600e0060bb8152428e9b",
       "revision_vintage": "captured_current"
     },
     {
@@ -95,16 +95,16 @@
     {
       "id": "S7",
       "name": "NASDAQ 대비 BTC 상대강도",
-      "state": "deleveraging_support",
+      "state": "easing_rotation_support",
       "status": "available",
       "metrics": {
-        "relative_return_60d_pct": -39.7,
-        "relative_return_20d_pct": -26.25
+        "relative_return_60d_pct": -33.44,
+        "relative_return_20d_pct": 8.69
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:02:00+00:00",
-      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1735689600&period2=1797638400&events=div%2Csplits + https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?interval=1d&period1=1735689600&period2=1797638400&events=div%2Csplits",
-      "source_fingerprint": "bf5267b1dd136b1730e598eba19de301de2a3bac970ba22b7e0e9aa9f67fe876",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:06+00:00",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1735689600&period2=1798243200&events=div%2Csplits + https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?interval=1d&period1=1735689600&period2=1798243200&events=div%2Csplits",
+      "source_fingerprint": "e435c29d9945866b4c5136b3a161b7632378107a09af34f321b5843b08e27a6c",
       "revision_vintage": "captured_current"
     },
     {
@@ -113,12 +113,12 @@
       "state": "neutral",
       "status": "available",
       "metrics": {
-        "four_week_change_bp": 7.0
+        "four_week_change_bp": 8.0
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:01:55+00:00",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:05+00:00",
       "source_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json&observation_start=2025-01-01",
-      "source_fingerprint": "c13368c82a520631b1464db001b7b23ac8fbfc93e8746470a29c98397c742387",
+      "source_fingerprint": "e6fa6c5b85881d4a34f956b6fd7843d8731d65f9a60de22fb3997c11529b81b6",
       "revision_vintage": "captured_current"
     },
     {
@@ -131,10 +131,10 @@
         "cuts_last_12_events": 0,
         "latest_amount": 0.274
       },
-      "observation_period": "2026-12-18",
-      "available_at": "2026-12-18T23:02:00+00:00",
-      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=1734480000&period2=1797638400&events=div",
-      "source_fingerprint": "f054774dd9303f8c8973926b256d3225148ad090dfdce960f87cd388a30a0e80",
+      "observation_period": "2026-12-25",
+      "available_at": "2026-12-25T23:01:06+00:00",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=1735084800&period2=1798243200&events=div",
+      "source_fingerprint": "de9fac589f217a03287e92d783e3ba9e32bf5ab542c7b129dd9730373f5edd97",
       "revision_vintage": "captured_current"
     }
   ],
@@ -147,12 +147,12 @@
         "id": "C1",
         "signal": "S1",
         "met": true,
-        "signal_state": "neutral",
+        "signal_state": "easing_rotation_support",
         "status": "available",
         "metrics": {
-          "four_week_change_bp": -5.0
+          "four_week_change_bp": -13.0
         },
-        "as_of": "2026-12-18"
+        "as_of": "2026-12-25"
       },
       {
         "id": "C2",
@@ -161,9 +161,9 @@
         "signal_state": "neutral",
         "status": "available",
         "metrics": {
-          "four_week_change_bp": 7.0
+          "four_week_change_bp": 8.0
         },
-        "as_of": "2026-12-18"
+        "as_of": "2026-12-25"
       },
       {
         "id": "C3",
@@ -174,7 +174,7 @@
         "metrics": {
           "weekly_increases_last_4": 3
         },
-        "as_of": "2026-12-18"
+        "as_of": "2026-12-25"
       },
       {
         "id": "C4",
@@ -185,7 +185,7 @@
         "metrics": {
           "c4_met": 1
         },
-        "as_of": "2026-12-18"
+        "as_of": "2026-12-25"
       }
     ],
     "text": "조건 충족 개수이며 O 상승 확률이 아닙니다."
@@ -194,14 +194,14 @@
     "bitcoin": {
       "halving_anchor": "2024-04-20",
       "months_since_halving": 32,
-      "price_vs_200dma_pct": -33.9
+      "price_vs_200dma_pct": -27.0
     },
     "realty_income": {
-      "ttm_dividend_yield_pct": 5.6,
-      "dgs10_pct": 4.99,
-      "dividend_yield_spread_pp": 0.61,
-      "dgs10_four_week_change_bp": 7.0,
-      "rate_change_o_return_corr_52w": -0.377,
+      "ttm_dividend_yield_pct": 5.43,
+      "dgs10_pct": 5.02,
+      "dividend_yield_spread_pp": 0.41,
+      "dgs10_four_week_change_bp": 8.0,
+      "rate_change_o_return_corr_52w": -0.366,
       "return_basis": "O adjusted-close weekly return vs DGS10 weekly change"
     }
   },
@@ -209,82 +209,82 @@
     {
       "source": "fred_market_signals",
       "series_id": "BAMLH0A0HYM2",
-      "response_sha256": "131c6975c9638107298ae4eabd1d63526c83b6f15dd70ee541967c6ddae1de1e",
-      "fetched_at": "2026-12-18T23:01:44+00:00",
+      "response_sha256": "5be047cb6fb5e02a04a4792f22481de7aa5eb942da0f6ad90197918945bb650e",
+      "fetched_at": "2026-12-25T23:01:03+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "DFII10",
-      "response_sha256": "d04dba3f1a9f7421aa5a7a4ad1af0ef62eacf3ab1e6b96e2ea9d997bfc00b6cb",
-      "fetched_at": "2026-12-18T23:01:50+00:00",
+      "response_sha256": "1a0f398280739fe90bcb338ca28d73444006cbe87533a8fc007947cf29a30617",
+      "fetched_at": "2026-12-25T23:01:04+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "DTWEXBGS",
-      "response_sha256": "6606567922003995a1664aee92a5ac43aee702d16748b405c55fa580fca16c3f",
-      "fetched_at": "2026-12-18T23:01:53+00:00",
+      "response_sha256": "d67bd228a476c71d620d8f4841696c2ff2a9d7ef7f3e858a5d77159e92cbad07",
+      "fetched_at": "2026-12-25T23:01:04+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "WALCL",
       "response_sha256": "6ca1bee0ec3a8448812ef94855ba0ca074d7680526946e83cf733de1df7b3653",
-      "fetched_at": "2026-12-18T23:01:53+00:00",
+      "fetched_at": "2026-12-25T23:01:04+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "WTREGEN",
       "response_sha256": "c413f0c958c81e6efb8e55cfa42145f939e264a96529841016e7410b78b85140",
-      "fetched_at": "2026-12-18T23:01:54+00:00",
+      "fetched_at": "2026-12-25T23:01:04+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "RRPONTSYD",
-      "response_sha256": "38d26df69bd58eb531bd59cafe4da3895539ae577b500985b0f6a145363aa3c5",
-      "fetched_at": "2026-12-18T23:01:54+00:00",
+      "response_sha256": "97f81ddf8d6d41380df5479da1cbc5e9a3af71f4c4f14e8888839164f0adf41b",
+      "fetched_at": "2026-12-25T23:01:04+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "DGS10",
-      "response_sha256": "1427434a43a43aeba20130cade026d8dbcdae2c3d9f8a9ffc831da1ec3542111",
-      "fetched_at": "2026-12-18T23:01:55+00:00",
+      "response_sha256": "9d2e27174e246656805f7364d79abe60b88725f4b864ef8772db49e65b35bbe7",
+      "fetched_at": "2026-12-25T23:01:05+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "yahoo-chart",
       "symbol": "^IXIC",
       "interval": "1d",
-      "response_sha256": "eb6ea07b034c8c892aef6735caa87719de6f61b4825850ffedd334e38e3f5537",
-      "fetched_at": "2026-12-18T23:02:00+00:00"
+      "response_sha256": "b9b8282566b2adbf3dc78a76e49759ab07b4eeeea2e30283e32d7ee93bf642cd",
+      "fetched_at": "2026-12-25T23:01:05+00:00"
     },
     {
       "source": "yahoo-chart",
       "symbol": "BTC-USD",
       "interval": "1d",
-      "response_sha256": "4bc1076d7407c5af5bc4994aeddc6d7fb1102ef6e1a6adbede91e51977285be6",
-      "fetched_at": "2026-12-18T23:02:00+00:00"
+      "response_sha256": "b5947380f6a47a742c85617e3f0693b7a414b387a803abb2067a98ced9621b28",
+      "fetched_at": "2026-12-25T23:01:06+00:00"
     },
     {
       "source": "yahoo-chart",
       "symbol": "O",
       "interval": "1d",
-      "response_sha256": "388a215c863233cf2657a4bf9b729e37a5d454eb7ecbb08ad0d3173f15ce779f",
-      "fetched_at": "2026-12-18T23:02:00+00:00"
+      "response_sha256": "be126156b8aa48fd150eefe8da24756e235f91324237aeb109e3334dda3cfcd1",
+      "fetched_at": "2026-12-25T23:01:06+00:00"
     },
     {
       "source": "yahoo-chart",
       "symbol": "O",
       "interval": "dividend_events",
-      "response_sha256": "353c6cf283310de3567d94891d6d35d80e33c1723ebc0cbac25a260c45ed2b9a",
-      "fetched_at": "2026-12-18T23:02:00+00:00"
+      "response_sha256": "f065f173fe18aa7e2ffccfbab92ce63c85d06aa30e25c04ac05fdae802693a22",
+      "fetched_at": "2026-12-25T23:01:06+00:00"
     }
   ],
   "warning": "이 체크리스트는 사전 등록된 방향 규칙이며 확률이 아닙니다.",
-  "snapshot_id": "scenario-tracker:2026-12-18:r1",
+  "snapshot_id": "scenario-tracker:2026-12-25:r1",
   "revision": 1
 }

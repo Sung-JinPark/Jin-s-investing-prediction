@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-18",
-  "generated_at": "2026-12-18T23:02:07+00:00",
+  "asof": "2026-12-25",
+  "generated_at": "2026-12-25T23:01:14+00:00",
   "status": "display_history",
   "probability_space": "reference_only",
   "display_start": "2019-01-04",
@@ -424,7 +424,8 @@
       "2026-11-27",
       "2026-12-04",
       "2026-12-11",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-25"
     ],
     "fed_net_liquidity_z_52w": [
       -1.8,
@@ -842,7 +843,8 @@
       0.29,
       -0.45,
       0.83,
-      1.11
+      1.11,
+      1.07
     ],
     "nasdaq_return_26w_pct": [
       -12.3,
@@ -1260,7 +1262,8 @@
       -10.5,
       -5.9,
       -8.9,
-      -6.2
+      -6.2,
+      -0.4
     ],
     "bitcoin_return_26w_pct": [
       -42.2,
@@ -1678,7 +1681,8 @@
       -18.4,
       -25.6,
       -26.1,
-      -28.2
+      -28.1,
+      -16.8
     ],
     "liquidity_zone": [
       "contraction",
@@ -2096,6 +2100,7 @@
       "expansion",
       "neutral",
       "expansion",
+      "expansion",
       "expansion"
     ]
   },
@@ -2104,36 +2109,36 @@
       "source": "fred_market_signals",
       "series_id": "WALCL",
       "response_sha256": "baf2ca11bff15e3b6d6d428be2a0a8a1adfcd6e7dec2f551182e481c981d8277",
-      "fetched_at": "2026-12-18T23:02:00+00:00",
+      "fetched_at": "2026-12-25T23:01:06+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "WTREGEN",
       "response_sha256": "da84e74d9352ac0edd7d41e7b66237d9c245b1501c142be8e609f54720df2b5b",
-      "fetched_at": "2026-12-18T23:02:01+00:00",
+      "fetched_at": "2026-12-25T23:01:06+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "RRPONTSYD",
-      "response_sha256": "65365a35912b566d780a40b3ff4b0fdde65f10657540b49a1cc0a444d3b08272",
-      "fetched_at": "2026-12-18T23:02:02+00:00",
+      "response_sha256": "4b624dad1ba85fc253217d971a00ec9961f950eb57978956d5125889b0ca2858",
+      "fetched_at": "2026-12-25T23:01:07+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "yahoo-chart",
       "symbol": "^IXIC",
       "interval": "1d",
-      "response_sha256": "1383e80869d0e84967536643e51b6d714383c09e2f70cd4d8a1ba7606deee389",
-      "fetched_at": "2026-12-18T23:02:07+00:00"
+      "response_sha256": "9c35fc952f043c97a74a448859eac88e504a939c4d4cb78d3d1a121788b4d435",
+      "fetched_at": "2026-12-25T23:01:13+00:00"
     },
     {
       "source": "yahoo-chart",
       "symbol": "BTC-USD",
       "interval": "1d",
-      "response_sha256": "c4d9d147c366b15ef1f9bb49c22b5a5b1324b2c841e6cb2091fcde5f25787953",
-      "fetched_at": "2026-12-18T23:02:07+00:00"
+      "response_sha256": "2ca3d184828db89a3216ea6fddbbe1da9733ce364d6d108c65363d233ee4b1e4",
+      "fetched_at": "2026-12-25T23:01:13+00:00"
     }
   ],
   "semantics": "display-only weekly history reconstructed from the current FRED/Yahoo vintage; not a point-in-time record, not valid for backtests or the lead/lag gate"

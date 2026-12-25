@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-25T15:15:05+00:00`
+- Generated: `2026-12-25T23:02:01+00:00`
 - Latest completed NYSE day: `2026-12-24`
 - Result: accumulating 91 · frozen 2 · stalled 2 · inactive 12 · violation 0 · planned 10
 
@@ -20,21 +20,21 @@
 | `cross_asset_archive` | trading_daily | 91 | 2026-12-24 | **stalled** | missing trading days: 2026-08-04, 2026-08-25, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-06, 2026-10-16, 2026-10-30, 2026-11-20, 2026-11-23, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-22; writer settles within 18h of the close; expects 2026-12-24 |
 | `cross_asset_latest` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-24 |
 | `cross_asset_path_tracking` | trading_daily | 1 / 3 | — | **frozen** | — |
-| `timeseries_daily6m_research_forecasts` | weekly | 1 | 2026-12-24 | **accumulating** | — |
-| `timeseries_daily6m_research_resolutions` | trading_daily | 1 | 2026-12-24 | **accumulating** | — |
-| `timeseries_daily6m_research_runs` | weekly | 45 | 2026-12-24 | **accumulating** | — |
-| `timeseries_daily6m_v2_forecasts` | weekly | 1 | 2026-12-24 | **accumulating** | — |
-| `timeseries_daily6m_v2_resolutions` | weekly | 1 | 2026-12-24 | **accumulating** | — |
+| `timeseries_daily6m_research_forecasts` | weekly | 1 | 2026-12-25 | **accumulating** | — |
+| `timeseries_daily6m_research_resolutions` | trading_daily | 1 | 2026-12-25 | **accumulating** | — |
+| `timeseries_daily6m_research_runs` | weekly | 46 | 2026-12-25 | **accumulating** | — |
+| `timeseries_daily6m_v2_forecasts` | weekly | 1 | 2026-12-25 | **accumulating** | — |
+| `timeseries_daily6m_v2_resolutions` | weekly | 1 | 2026-12-25 | **accumulating** | — |
 | `timeseries_daily6m_v2_verdicts` | event | 0 | — | **planned** | — |
-| `timeseries_daily6m_v2_runs` | weekly | 24 | 2026-12-24 | **accumulating** | — |
+| `timeseries_daily6m_v2_runs` | weekly | 25 | 2026-12-25 | **accumulating** | — |
 | `timeseries_daily6m_v2_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_daily6m_v2_prereg` | event | 2 | — | **accumulating** | — |
 | `timeseries_daily6m_v2_scorecard` | weekly | 1 | — | **accumulating** | — |
 | `cross_asset_path_tracking_v2` | trading_daily | 1 / 252 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-24 |
 | `scenario_band_calibration` | trading_daily | 1 / 3916 | 2026-12-24 | **accumulating** | — |
 | `market_event_calendar` | event | 1 / 169 | 2026-12-22 | **accumulating** | — |
-| `signal_archive` | weekly | 23 | 2026-12-18 | **accumulating** | — |
-| `liquidity_archive` | weekly | 21 | 2026-12-18 | **accumulating** | — |
+| `signal_archive` | weekly | 24 | 2026-12-25 | **accumulating** | — |
+| `liquidity_archive` | weekly | 22 | 2026-12-25 | **accumulating** | — |
 | `rate_event_archive` | monthly | 86 | 2026-12-24 | **accumulating** | — |
 | `realty_rate_sensitivity_archive` | monthly | 86 | 2026-12-24 | **accumulating** | — |
 | `realty_dividends` | monthly | 1 / 347 | 2026-12-01 | **accumulating** | — |
@@ -109,8 +109,8 @@
 | `timeseries_v14_ladder_results` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_v15_vol_arming` | event | 1 | 2026-11-11 | **accumulating** | — |
-| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 24h of the close; expects 2026-12-23 |
-| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-12-23 | **accumulating** | writer settles within 24h of the close; expects 2026-12-23 |
+| `timeseries_v15_vol_shadow` | trading_daily | 1 | 2026-12-25 | **accumulating** | writer settles within 24h of the close; expects 2026-12-24 |
+| `timeseries_v15_vol_shadow_resolutions` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 24h of the close; expects 2026-12-24 |
 | `timeseries_v15_vol_constants` | event | 1 | — | **accumulating** | — |
 | `timeseries_v15_vol_prereg` | event | 1 | — | **accumulating** | — |
 | `mts_research_events` | event | 0 | — | **planned** | — |
