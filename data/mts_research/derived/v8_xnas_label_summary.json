@@ -140,12 +140,12 @@
     "policy": "아카이브 날짜를 달력으로 쓰지 않는다 — 비세션 행은 무시하고 목록으로만 보고",
     "window": [
       "1995-01-03",
-      "2026-12-23"
+      "2026-12-24"
     ],
     "xnas_sessions_missing_nasdaqcom": [],
     "xnas_sessions_missing_nasdaqcom_since_first_origin": []
   },
-  "as_of_session": "2026-12-23",
+  "as_of_session": "2026-12-24",
   "bootstrap": {
     "caveats": [
       "serial overlap ignored — 주간 원점의 h21 창은 약 16/21 세션이 겹친다. 원점 i.i.d. 복원추출이라 CI 가 좁게 나올 수 있다(설계 §1.1 은 h21 에 블록 부트스트랩)",
@@ -279,6 +279,21 @@
       "xnas_target_session": "2026-10-26",
       "y_ledger": -0.01766726601724322,
       "y_xnas": -0.03378879267921683
+    },
+    {
+      "dropped_sessions_confirmed": [
+        "2026-10-12",
+        "2026-11-11"
+      ],
+      "grid_target_session": "2026-12-29",
+      "h": 63,
+      "origin": "2026-09-25",
+      "pit": 0.11,
+      "pit_ledger": null,
+      "stage": "provisional",
+      "xnas_target_session": "2026-12-24",
+      "y_ledger": null,
+      "y_xnas": -0.07204487386239006
     },
     {
       "dropped_sessions_confirmed": [
@@ -672,26 +687,26 @@
       "status": "checked",
       "window": [
         "2025-01-01",
-        "2028-02-16"
+        "2028-02-17"
       ]
     },
     "daily6m": {
       "mismatches": [],
-      "n_dates": 49,
-      "n_forecasts": 44,
-      "n_rows": 1060,
+      "n_dates": 50,
+      "n_forecasts": 45,
+      "n_rows": 1105,
       "status": "checked"
     },
     "diagnostics_chain": {
       "error": null,
       "ok": true,
-      "rows": 74
+      "rows": 75
     },
     "failed_checks": [],
     "status": "PASS",
     "v13": {
       "mismatches": [],
-      "n": 411,
+      "n": 420,
       "status": "checked"
     },
     "v8": {
@@ -828,14 +843,14 @@
   "ledger": {
     "fresh_rows_covered": true,
     "path": "data/mts_research/ledgers/v8_xnas_label_diagnostics.jsonl",
-    "rows": 74,
+    "rows": 75,
     "rows_by_stage": {
-      "provisional": 23,
+      "provisional": 24,
       "reconciled": 51
     }
   },
-  "n": 54,
-  "n_dates": 43,
+  "n": 55,
+  "n_dates": 44,
   "n_origins": 18,
   "network_fetch_enabled": false,
   "notice": "참고 의견, 매매 신호 아님",
@@ -843,7 +858,7 @@
     "pending_archive": [],
     "resolved": 51,
     "rows_by_stage": {
-      "provisional": 3,
+      "provisional": 4,
       "reconciled": 51
     },
     "total": 72,
@@ -875,7 +890,7 @@
         "ledger_resolution_eta": "2027-01-05T03:10:00+00:00",
         "official_resolution_status": "pending_grid",
         "origin": "2026-09-25",
-        "state": "target_open",
+        "state": "provisional",
         "xnas_target_session": "2026-12-24"
       },
       {
