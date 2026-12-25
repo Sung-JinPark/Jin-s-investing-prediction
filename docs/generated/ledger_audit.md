@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-25T07:02:14+00:00`
+- Generated: `2026-12-25T08:04:44+00:00`
 - Latest completed NYSE day: `2026-12-24`
 - Result: accumulating 91 · frozen 2 · stalled 2 · inactive 12 · violation 0 · planned 10
 
@@ -78,7 +78,7 @@
 | `timeseries_v13_vol_experiments` | event | 1 | 2026-10-21 | **accumulating** | — |
 | `timeseries_v13_holdout_scorings` | event | 1 | — | **accumulating** | — |
 | `timeseries_v13_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
-| `timeseries_v13_vol_live` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
+| `timeseries_v13_vol_live` | trading_daily | 1 | 2026-12-25 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
 | `timeseries_v13_exog_vxn_observations` | event | 1 | 2014-12-31 | **accumulating** | — |
 | `timeseries_v13_exog_raw_receipts` | event | 1 | 2026-10-21 | **accumulating** | — |
 | `ml_reference_scores` | event | 1 | 2026-10-26 | **accumulating** | — |
@@ -87,7 +87,7 @@
 | `timeseries_v13_exog_cftc_tff` | event | 1 | — | **accumulating** | — |
 | `timeseries_v13_exog_raw_blobs` | event | 15 | 2014-04-17 | **accumulating** | — |
 | `timeseries_v13_prereg_diagnostics` | event | 9 | — | **accumulating** | — |
-| `timeseries_v13_vol_live_resolutions` | trading_daily | 1 | 2026-12-23 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
+| `timeseries_v13_vol_live_resolutions` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
 | `timeseries_v13_live_verdict_applications` | event | 0 | — | **planned** | — |
 | `timeseries_v13_vol_ladder_results` | event | 8 | — | **accumulating** | — |
 | `timeseries_v13_vol_coefficients` | event | 1 | — | **frozen** | — |
