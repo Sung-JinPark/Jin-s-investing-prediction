@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-23",
-  "generated_at": "2026-12-24T06:47:07+00:00",
+  "asof": "2026-12-24",
+  "generated_at": "2026-12-25T07:00:52+00:00",
   "probability_space": "reference_only",
   "status": "ok",
   "registry_version": "2026-08-04.v1",
@@ -160,10 +160,10 @@
   "hy_history_receipt": {
     "source": "fred_historical_event_study",
     "series_id": "BAMLH0A0HYM2",
-    "fetched_at": "2026-12-24T06:47:06+00:00",
+    "fetched_at": "2026-12-25T07:00:46+00:00",
     "revision_vintage": "captured_current",
     "primary_request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&file_type=json&observation_start=1996-01-01",
-    "primary_response_sha256": "03a889e956527c0c1b220ec8b5522a177da5cc173061d6208cb4d96292e69d34",
+    "primary_response_sha256": "0c0ffcdeb9225cfe9bb961487949701b3bb4dbfe99bc2b5febdaa00716b822e9",
     "primary_coverage_start": "2023-12-26",
     "redistribution_policy": "derived_event_diagnostics_only",
     "history_status": "legacy_public_fred_capture_plus_current",

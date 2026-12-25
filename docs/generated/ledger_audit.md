@@ -1,6 +1,6 @@
 # Ledger accumulation audit
 
-- Generated: `2026-12-24T23:13:15+00:00`
+- Generated: `2026-12-25T07:02:14+00:00`
 - Latest completed NYSE day: `2026-12-24`
 - Result: accumulating 91 · frozen 2 · stalled 2 · inactive 12 · violation 0 · planned 10
 
@@ -17,8 +17,8 @@
 | `provider_shadow_ledger` | event | 1 / 0 | — | **accumulating** | — |
 | `scenario_archive` | trading_daily | 99 | 2026-12-24 | **stalled** | missing trading days: 2026-08-04, 2026-08-05, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-05, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-22 |
 | `scenario_latest` | trading_daily | 1 | 2026-12-24 | **accumulating** | — |
-| `cross_asset_archive` | trading_daily | 90 | 2026-12-23 | **stalled** | missing trading days: 2026-08-04, 2026-08-25, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-06, 2026-10-16, 2026-10-30, 2026-11-20, 2026-11-23, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-22; writer settles within 18h of the close; expects 2026-12-23 |
-| `cross_asset_latest` | trading_daily | 1 | 2026-12-23 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
+| `cross_asset_archive` | trading_daily | 91 | 2026-12-24 | **stalled** | missing trading days: 2026-08-04, 2026-08-25, 2026-09-03, 2026-09-16, 2026-09-17, 2026-09-21, 2026-09-22, 2026-10-02, 2026-10-06, 2026-10-16, 2026-10-30, 2026-11-20, 2026-11-23, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-22; writer settles within 18h of the close; expects 2026-12-23 |
+| `cross_asset_latest` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
 | `cross_asset_path_tracking` | trading_daily | 1 / 3 | — | **frozen** | — |
 | `timeseries_daily6m_research_forecasts` | weekly | 1 | 2026-12-24 | **accumulating** | — |
 | `timeseries_daily6m_research_resolutions` | trading_daily | 1 | 2026-12-24 | **accumulating** | — |
@@ -30,13 +30,13 @@
 | `timeseries_daily6m_v2_approvals` | event | 1 | 2026-11-11 | **accumulating** | — |
 | `timeseries_daily6m_v2_prereg` | event | 2 | — | **accumulating** | — |
 | `timeseries_daily6m_v2_scorecard` | weekly | 1 | — | **accumulating** | — |
-| `cross_asset_path_tracking_v2` | trading_daily | 1 / 249 | 2026-12-23 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
+| `cross_asset_path_tracking_v2` | trading_daily | 1 / 252 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
 | `scenario_band_calibration` | trading_daily | 1 / 3916 | 2026-12-24 | **accumulating** | — |
 | `market_event_calendar` | event | 1 / 169 | 2026-12-22 | **accumulating** | — |
 | `signal_archive` | weekly | 23 | 2026-12-18 | **accumulating** | — |
 | `liquidity_archive` | weekly | 21 | 2026-12-18 | **accumulating** | — |
-| `rate_event_archive` | monthly | 85 | 2026-12-23 | **accumulating** | — |
-| `realty_rate_sensitivity_archive` | monthly | 85 | 2026-12-23 | **accumulating** | — |
+| `rate_event_archive` | monthly | 86 | 2026-12-24 | **accumulating** | — |
+| `realty_rate_sensitivity_archive` | monthly | 86 | 2026-12-24 | **accumulating** | — |
 | `realty_dividends` | monthly | 1 / 347 | 2026-12-01 | **accumulating** | — |
 | `realty_o_entry_cohort_archive` | monthly | 6 | 2026-12-01 | **accumulating** | — |
 | `ai_capital_archives` | monthly | 12 | 2026-12-03 | **accumulating** | — |
@@ -44,7 +44,7 @@
 | `source_monitoring` | trading_daily | 136 | 2026-12-24 | **accumulating** | missing trading days: 2026-08-25, 2026-08-27, 2026-08-28, 2026-10-23, 2026-11-04, 2026-12-02; writer settles within 18h of the close; expects 2026-12-23 |
 | `source_monitoring_status` | trading_daily | 1 | 2026-12-24 | **accumulating** | writer settles within 18h of the close; expects 2026-12-23 |
 | `ipo_reference_batch_receipts` | event | 17 | 2026-12-23 | **accumulating** | — |
-| `ipo_reference_batch_status` | weekly | 1 | 2026-12-24 | **accumulating** | — |
+| `ipo_reference_batch_status` | weekly | 1 | 2026-12-25 | **accumulating** | — |
 | `ipo_edgar_candidates` | weekly | 1 | 2026-12-19 | **accumulating** | — |
 | `ipo_ai_classification_decisions` | biweekly | 1 | 2026-12-19 | **accumulating** | — |
 | `statistics_alert_notify_state` | event | 1 | 2026-12-09 | **accumulating** | — |
@@ -60,7 +60,7 @@
 | `raw_receipts` | event | 0 | — | **planned** | — |
 | `quarantine` | event | 0 | — | **planned** | — |
 | `bitemporal_facts` | event | 0 | — | **planned** | — |
-| `forecast_timestamp_proof` | weekly | 1 | 2026-12-24 | **accumulating** | — |
+| `forecast_timestamp_proof` | weekly | 1 | 2026-12-25 | **accumulating** | — |
 | `research_pack` | monthly | 6 | — | **accumulating** | — |
 | `scenario_v5_2_distinctness_shadow` | trading_daily | 1 | — | **accumulating** | — |
 | `scenario_v5_2_sensitivity_grid` | event | 1 | — | **accumulating** | — |
