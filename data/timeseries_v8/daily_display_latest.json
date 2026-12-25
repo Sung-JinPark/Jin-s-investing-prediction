@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-23",
-  "content_hash": "9f1589a5ff1ffd77ee9d76f903dfebee5d1aedd847c5889653a6c2d38485dd7a",
+  "as_of": "2026-12-24",
+  "content_hash": "e2a60e083c629d23db2d8ebd1d2e08c43e0ca3ae99539dc634c5d9e8d4b1e389",
   "daily": {
     "anchor": {
       "provisional": false,
       "series_id": "NASDAQCOM",
       "source": "fred_api_nasdaqcom_archive",
-      "value": 25028.96
+      "value": 25187.15
     },
     "cadence": "daily",
     "carried_forward": [
@@ -24,14 +24,19 @@
         "carried_from": "2026-12-18",
         "observation_time": "2026-12-23",
         "series_id": "DTWEXBGS"
+      },
+      {
+        "carried_from": "2026-12-18",
+        "observation_time": "2026-12-24",
+        "series_id": "DTWEXBGS"
       }
     ],
-    "display_id": "tsv8-daily-af4ba969e777e05573690f6e",
+    "display_id": "tsv8-daily-c03ca61f9061a94c458545d9",
     "display_only": true,
     "input_state": "confirmed",
     "provisional_inputs": [],
     "provisional_series": [],
-    "row_knowledge_cutoff": "2026-12-24T08:59:59+00:00",
+    "row_knowledge_cutoff": "2026-12-25T07:11:16+00:00",
     "scoring_excluded": true
   },
   "display_state": "research_reference",
@@ -44,49 +49,49 @@
   },
   "horizons": {
     "1": {
-      "p10": -0.026959526535601484,
-      "p25": -0.010584222575041763,
-      "p50": 0.0011981091588387687,
-      "p75": 0.013495236869665443,
-      "p90": 0.025035963991175313,
-      "probability_up": 0.525
+      "p10": -0.023358058537985813,
+      "p25": -0.008427079725438958,
+      "p50": 0.0019820781981984216,
+      "p75": 0.012821957927104905,
+      "p90": 0.02336187381528919,
+      "probability_up": 0.545
     },
     "21": {
-      "p10": -0.0951176488627225,
-      "p25": -0.03125125594826022,
-      "p50": 0.025134767555890863,
-      "p75": 0.06606036843536948,
-      "p90": 0.10090982137143459,
+      "p10": -0.08839720968049491,
+      "p25": -0.0291399070300679,
+      "p50": 0.024236029871575582,
+      "p75": 0.06117945800456018,
+      "p90": 0.09334060462660738,
       "probability_up": 0.635
     },
     "5": {
-      "p10": -0.058615203406137996,
-      "p25": -0.02537672041509131,
-      "p50": 0.006931706720794694,
-      "p75": 0.03425255103768185,
-      "p90": 0.05717080407426077,
-      "probability_up": 0.565
+      "p10": -0.05299340310191957,
+      "p25": -0.021770458911119308,
+      "p50": 0.007325892269389499,
+      "p75": 0.03206637673910606,
+      "p90": 0.05319412252358394,
+      "probability_up": 0.57
     },
     "63": {
-      "p10": -0.1575486693908097,
-      "p25": -0.03210223432850381,
-      "p50": 0.053824596670689395,
-      "p75": 0.12366112374995412,
-      "p90": 0.1802768241127929,
-      "probability_up": 0.685
+      "p10": -0.14378850856896772,
+      "p25": -0.029047391749552176,
+      "p50": 0.052773731819302325,
+      "p75": 0.11582864461213715,
+      "p90": 0.16664371610939196,
+      "probability_up": 0.69
     }
   },
-  "knowledge_cutoff": "2026-12-25T07:06:54+00:00",
+  "knowledge_cutoff": "2026-12-25T08:12:17+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 31.1155,
+        "age_hours": 8.205078,
         "expected_observation": "2026-12-23",
         "group": "NASDAQCOM",
         "next_publication_deadline": "2026-12-25T12:00:00+00:00",
-        "observation_time": "2026-12-23",
+        "observation_time": "2026-12-24",
         "policy_id": "forecast-source-freshness-v1",
         "policy_sha256": "fa15e7be79bc7da593b310f6e04b92e6aab6d350b8129cda36f5c39eab32fb56",
         "provisional": false,
@@ -96,11 +101,11 @@
         "status": "fresh"
       },
       {
-        "age_hours": 31.1155,
+        "age_hours": 8.205078,
         "expected_observation": "2026-12-23",
         "group": "VIX",
         "next_publication_deadline": "2026-12-25T12:00:00+00:00",
-        "observation_time": "2026-12-23",
+        "observation_time": "2026-12-24",
         "policy_id": "forecast-source-freshness-v1",
         "policy_sha256": "fa15e7be79bc7da593b310f6e04b92e6aab6d350b8129cda36f5c39eab32fb56",
         "provisional": false,
@@ -110,7 +115,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 7.1155,
+        "age_hours": 8.205078,
         "expected_observation": "2026-12-23",
         "group": "DGS2",
         "next_publication_deadline": "2026-12-28T23:15:00+00:00",
@@ -124,7 +129,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 7.1155,
+        "age_hours": 8.205078,
         "expected_observation": "2026-12-23",
         "group": "DGS10",
         "next_publication_deadline": "2026-12-28T23:15:00+00:00",
@@ -138,7 +143,7 @@
         "status": "fresh"
       },
       {
-        "age_hours": 151.1155,
+        "age_hours": 152.205078,
         "expected_observation": "2026-12-18",
         "group": "DTWEXBGS_or_DTWEXB",
         "next_publication_deadline": "2026-12-28T23:15:00+00:00",
