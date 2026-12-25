@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "ipo_reference_current_era_batch_v1",
-  "checked_at": "2026-12-25T07:49:29+00:00",
+  "checked_at": "2026-12-25T13:49:08+00:00",
   "status": "review_required",
   "cadence": "weekly",
   "historical_rows_locked": true,
@@ -11,7 +11,7 @@
     {
       "schema_version": 1,
       "source_id": "RITTER_TECH_IPO_2025",
-      "checked_at": "2026-12-25T07:49:29+00:00",
+      "checked_at": "2026-12-25T13:49:08+00:00",
       "source_url": "https://site.warrington.ufl.edu/ritter/files/IPOs-Tech.pdf",
       "http_status": 200,
       "observed_sha256": "f1c1285a4f9cbf36857ec479054f1cdee3a2cbcf089b1d1b764017caf68c53ce",
@@ -28,7 +28,7 @@
     {
       "schema_version": 1,
       "source_id": "RITTER_INTERNET_IPO_2025",
-      "checked_at": "2026-12-25T07:49:29+00:00",
+      "checked_at": "2026-12-25T13:49:08+00:00",
       "source_url": "https://site.warrington.ufl.edu/ritter/files/IPO-age.xlsx",
       "http_status": 200,
       "observed_sha256": "f9d2878071afb35ecf0adb3a499ef0e498b19b913325da1d15ced3b6779e107f",
@@ -45,7 +45,7 @@
     {
       "schema_version": 1,
       "source_id": "RITTER_IPO_SALES_2025",
-      "checked_at": "2026-12-25T07:49:29+00:00",
+      "checked_at": "2026-12-25T13:49:08+00:00",
       "source_url": "https://site.warrington.ufl.edu/ritter/files/IPOs-Sales.pdf",
       "http_status": 200,
       "observed_sha256": "eca262e2d1283221284d49a81562a4cee1e74af278c72c5827c5daa2a574927c",
@@ -62,7 +62,7 @@
     {
       "schema_version": 1,
       "source_id": "RITTER_IPO_UNDERPRICING_2025",
-      "checked_at": "2026-12-25T07:49:29+00:00",
+      "checked_at": "2026-12-25T13:49:08+00:00",
       "source_url": "https://site.warrington.ufl.edu/ritter/files/IPOs-Underpricing.pdf",
       "http_status": 200,
       "observed_sha256": "5cf2c46cf5918a0cb645a371bee8beb5787fcb7369c1ace246e671ed66221a37",
