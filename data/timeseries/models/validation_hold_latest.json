@@ -1,7 +1,7 @@
 {
-  "content_hash": "ea35d97dff93835a607a7cc90a499c85433cdbb4f28850df09fe29ef63bd059f",
+  "content_hash": "eada0a903fe62d96621dc6d554cca112b233196739c8fd5fa1205faf8a02839f",
   "derived_pointer": true,
-  "model_path": "data/timeseries/models/ts-fit-hold-7f007e1b2d0d1ce290e2dbe9.json",
-  "run_id": "ts-fit-hold-7f007e1b2d0d1ce290e2dbe9",
+  "model_path": "data/timeseries/models/ts-fit-hold-6728fc37045a51eb3200eda7.json",
+  "run_id": "ts-fit-hold-6728fc37045a51eb3200eda7",
   "schema_version": 1
 }

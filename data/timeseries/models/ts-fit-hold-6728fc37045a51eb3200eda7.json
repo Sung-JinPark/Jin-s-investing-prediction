@@ -1,0 +1,136 @@
+{
+  "as_of": "2026-12-18",
+  "content_hash": "eada0a903fe62d96621dc6d554cca112b233196739c8fd5fa1205faf8a02839f",
+  "contract_hash": "0ca655293c7b91812a3e6e68393a66667281864f81936a014e7382c4d68b776d",
+  "factor_parameter_pit": {
+    "mode": "single_training_cutoff_filtered_history",
+    "origin_specific": false
+  },
+  "knowledge_cutoff": "2026-12-26T09:06:53+00:00",
+  "model_id": "shadow.mf_dfm_ridge_varx_v1",
+  "model_version": 1,
+  "reasons": [
+    "PIT common sample does not reach the preregistered expanding-start year"
+  ],
+  "run_id": "ts-fit-hold-6728fc37045a51eb3200eda7",
+  "schema_version": 1,
+  "source_hash": "d79afb81770a89797e071bdc60b5ee8bc19c76db47d661d80fca007741cfc284",
+  "source_snapshot": {
+    "recorded_at": "2026-12-26T09:07:47+00:00",
+    "row_count": 1534000,
+    "schema_version": 1,
+    "series": {
+      "BAMLH0A0HYM2": {
+        "count": 876,
+        "merkle_root": "a3aacd48dae9c60298be8d2ba1adcb6f047dd850a74acbb82042831afcd86423"
+      },
+      "CPIAUCSL": {
+        "count": 1926,
+        "merkle_root": "54e64575dcdf374738ad035135cf3d26d9350152c3bc773ee82bb7d26ffc5ff5"
+      },
+      "CPILFESL": {
+        "count": 1783,
+        "merkle_root": "89da3fcb5f3f8de75d68dff731209a5f1795dd980c5164bc5d0dbc892989276d"
+      },
+      "DFF": {
+        "count": 9514,
+        "merkle_root": "93848a74ba26a616eda7ed17ab81944e5b839457329f62e761c4e5c19743d5a2"
+      },
+      "DGS2": {
+        "count": 5381,
+        "merkle_root": "7dc1aa2c2c5849af1cfe82fb320cf33036bed578a046352804b9f0f2f51b9782"
+      },
+      "DTWEXB": {
+        "count": 28690,
+        "merkle_root": "3347deef974d238cc2e9bf480468effe1bffac9b45ca259b1f0f30754954e417"
+      },
+      "DTWEXBGS": {
+        "count": 18516,
+        "merkle_root": "a5fdfee47b42afcef4d894a60af2d85227591b300160e683b1bd5d5dbabc3f3e"
+      },
+      "GDPC1": {
+        "count": 3856,
+        "merkle_root": "09e7ea121d796616c6574483ff874a5b2111207be1c485fd0ab61d58e4126521"
+      },
+      "HOUST": {
+        "count": 2176,
+        "merkle_root": "c5e6aa60739a9b004d05716ab2450dea1420c788889dea8f694efa817d7e1ac0"
+      },
+      "INDPRO": {
+        "count": 32736,
+        "merkle_root": "1cf3bbf223a6a07d7496d67b8140ca2d3bff095e0bf8f46602509f3d948b869b"
+      },
+      "M2SL": {
+        "count": 23055,
+        "merkle_root": "10ad6eb6cf019fe240b51e44755a6138b30513c00b22abce4b582d2e056523d8"
+      },
+      "NASDAQCOM": {
+        "count": 4843,
+        "merkle_root": "9d75e73b0ec3386008f9eb59f154e63eb659058241edbbe462ee4ce475bd7beb"
+      },
+      "NFCI": {
+        "count": 942041,
+        "merkle_root": "d94ac7709fadf5971ecf591d52891603c2bd18b6d96cf61fbd08358c8560b61d"
+      },
+      "PAYEMS": {
+        "count": 7627,
+        "merkle_root": "121783b7cf4d0e2e11ac4d92d99220df40cf74dcbb412218c8a319073b0b9cd4"
+      },
+      "PCEPI": {
+        "count": 7678,
+        "merkle_root": "43a286c21fc5380b9e946f5b70be41c05b85b550632ffe9a7725b60bcdac996f"
+      },
+      "PCEPILFE": {
+        "count": 7717,
+        "merkle_root": "b133aac30556746428142240a372fc27a4ac1a0642dd332d817d35052ca9fa6c"
+      },
+      "RRPONTSYD": {
+        "count": 3833,
+        "merkle_root": "cc0c1a51a266eac8c128e50810a3f29229d7c457dfe56b784464c5fe6af614f6"
+      },
+      "RSAFS": {
+        "count": 5463,
+        "merkle_root": "7a9812f70563d38094b41709d091a8e7ef78c5fa5f9856ca082433256d999e04"
+      },
+      "T10Y2Y": {
+        "count": 3233,
+        "merkle_root": "f3e1a4f78ba1b1e4876a323848e6376c7157cbc6a9d17395481c064bb5dcaab2"
+      },
+      "TOTCI": {
+        "count": 167082,
+        "merkle_root": "27e67512bb1c2c1db47e12e3a82abca93e100d1758358e4790e051070857150b"
+      },
+      "TOTLL": {
+        "count": 191876,
+        "merkle_root": "a3936bdcc52707e0717e04377432c438345b4006da51f3375ac9db60591992c1"
+      },
+      "UNRATE": {
+        "count": 756,
+        "merkle_root": "8a62ec5ee8cc43107b25782842e665fdc50601ef56e0e01b4b32226aa36a641b"
+      },
+      "VIXCLS": {
+        "count": 4104,
+        "merkle_root": "adb87e91b3bf7a68fef992e8a7ce66eec89d514467b5cfac7b83b96ee7e0550d"
+      },
+      "WALCL": {
+        "count": 1345,
+        "merkle_root": "561b082b550e55e560bf52ca8a72fc054e5c33367df296ed5eafa61da1918b21"
+      },
+      "WRMFNS": {
+        "count": 55696,
+        "merkle_root": "df3f42af78104c602fb3b53d370bfa70c1ad6111f277970095833d8cf328945d"
+      },
+      "WTREGEN": {
+        "count": 2197,
+        "merkle_root": "77010d17886412cd1448489a6106df9ddf5de55710963b7fb6b12e93524f94ca"
+      }
+    }
+  },
+  "status": "validation_hold",
+  "training": {
+    "end": "2026-12-18",
+    "missing_features": [],
+    "sessions": 826,
+    "start": "2023-08-24"
+  }
+}
