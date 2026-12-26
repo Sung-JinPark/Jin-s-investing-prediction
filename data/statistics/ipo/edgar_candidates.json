@@ -2,10 +2,10 @@
   "schema_version": 2,
   "dataset_id": "ipo_edgar_424b4_auto_classification_v1",
   "cadence": "weekly",
-  "checked_at": "2026-12-19T02:37:21+00:00",
-  "reviewed_through": "2026-11-14",
-  "window_start": "2026-11-15",
-  "window_end": "2026-12-19",
+  "checked_at": "2026-12-26T03:20:24+00:00",
+  "reviewed_through": "2026-12-19",
+  "window_start": "2026-12-20",
+  "window_end": "2026-12-26",
   "status": "current",
   "form": "424B4",
   "source": "sec_edgar_full_text_search",
@@ -24,12 +24,12 @@
   "allowed_update_scope": "current_era_rows_only_after_automatic_sec_prospectus_classification",
   "counts": {
     "candidates": 56,
-    "already_in_cohort": 22,
+    "already_in_cohort": 27,
     "pending_review": 0,
-    "new_decisions": 19,
-    "auto_included": 5,
-    "auto_excluded": 14,
-    "new_cohort_rows": 5
+    "new_decisions": 0,
+    "auto_included": 0,
+    "auto_excluded": 0,
+    "new_cohort_rows": 0
   },
   "errors": [],
   "candidates": [
@@ -809,7 +809,7 @@
         "generative AI",
         "machine learning"
       ],
-      "already_in_cohort": false,
+      "already_in_cohort": true,
       "review_status": "auto_include_core",
       "decision_id": "7aef4104450a085edc1e8736cc0d4b9eef1a3d1439eb4383e728354af449d3cf",
       "reason_codes": [
@@ -829,7 +829,7 @@
       "matched_keywords": [
         "artificial intelligence"
       ],
-      "already_in_cohort": false,
+      "already_in_cohort": true,
       "review_status": "auto_include_core",
       "decision_id": "63006a7be28758639c3a9873b87060e00af1075e9d67abd2bb07ed4ce52cad66",
       "reason_codes": [
@@ -890,7 +890,7 @@
         "deep learning",
         "machine learning"
       ],
-      "already_in_cohort": false,
+      "already_in_cohort": true,
       "review_status": "auto_include_core",
       "decision_id": "80b340f07ae89afe46e3f91c6891189590d9a40b522801d59bd5fd5508514d15",
       "reason_codes": [
@@ -946,7 +946,7 @@
       "matched_keywords": [
         "artificial intelligence"
       ],
-      "already_in_cohort": false,
+      "already_in_cohort": true,
       "review_status": "auto_include_core",
       "decision_id": "e700710e015e5b7f70dcfa3b2af2adcced38e84200a5eee7a3a33af6175b4091",
       "reason_codes": [
@@ -1148,7 +1148,7 @@
       "matched_keywords": [
         "artificial intelligence"
       ],
-      "already_in_cohort": false,
+      "already_in_cohort": true,
       "review_status": "auto_include_core",
       "decision_id": "6a258863a598d2805928132eca1a8d6b4bfd30b114442ede86c8cd03fc8154b0",
       "reason_codes": [
