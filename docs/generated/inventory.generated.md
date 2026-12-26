@@ -3,10 +3,10 @@
 > 이 문서는 정적 수기 현황표가 아닙니다. `ai-fc inventory`가 원천 파일과 재구축된
 > 읽기 인덱스에서 결정론적으로 생성합니다. 숫자를 직접 수정하지 마세요.
 
-- Source fingerprint: `5f26753f526c19d48288d000ae298922c54b86ebd938997ab7cbb6709d473408`
+- Source fingerprint: `a9cd4e1bec99941a491caeb162f8335386f312e233caa712b4c498cc14f1a496`
 - Registered questions: 80
-- Forecast bodies: 91
-- Evidence files: 55
+- Forecast bodies: 92
+- Evidence files: 56
 - Resolution rows / unique events: 51 / 29
 - Benchmark rows: 51
 - Pending/approved correction rows: 23
@@ -18,12 +18,12 @@
 | Table | Rows |
 |---|---:|
 | `questions` | 80 |
-| `forecasts` | 91 |
+| `forecasts` | 92 |
 | `resolutions` | 51 |
 | `benchmark_scores` | 51 |
 | `resolution_event` | 29 |
 | `score_observation` | 51 |
-| `probability_record` | 490 |
+| `probability_record` | 491 |
 | `source_registry` | 19 |
 | `model_registry` | 14 |
 
