@@ -6,7 +6,7 @@
       "a5_deadline_missed": 1,
       "a5_origin_unavailable": 3
     },
-    "issuance_forecasts": 2,
+    "issuance_forecasts": 3,
     "shadow_forecasts": 30,
     "shadow_resolutions": 69,
     "verdicts": 0
