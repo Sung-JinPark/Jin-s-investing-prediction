@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-18",
-  "content_hash": "1013f74d88bf3b2788ac2035cc75faf2118f52f2e75580bbccda96f2ddb9a37d",
+  "content_hash": "a6f29d94ef5bb24814c5c6b518a1c38f41dd348b42cd30b7b01f443006f54bf4",
   "display_state": "validation_pending",
   "footnote": "*미국 시장·미국 공식 거시자료 기준 · 참고 의견",
   "gate": {
@@ -9,50 +9,51 @@
       "필수 시장 입력 신선도 초과: NASDAQCOM",
       "필수 시장 입력 신선도 초과: VIX",
       "필수 시장 입력 신선도 초과: DGS2",
-      "필수 시장 입력 신선도 초과: DGS10"
+      "필수 시장 입력 신선도 초과: DGS10",
+      "필수 시장 입력 신선도 초과: DTWEXBGS_or_DTWEXB"
     ],
     "sealed_gate_pass": true,
     "sealed_run_id": "tsv8-sealed-64345a816b4857171915d5b8"
   },
-  "knowledge_cutoff": "2026-12-27T02:48:17+00:00",
+  "knowledge_cutoff": "2026-12-28T01:22:29+00:00",
   "model_id": "shadow.mf_dfm_varx_calibrated_v8",
   "model_version": 8,
   "operational": {
     "freshness": [
       {
-        "age_hours": 50.805153835000006,
+        "age_hours": 73.37516340277777,
         "group": "NASDAQCOM",
         "limit_hours": 48.0,
         "observation_time": "2026-12-24",
         "status": "stale"
       },
       {
-        "age_hours": 50.805153835000006,
+        "age_hours": 73.37516340277777,
         "group": "VIX",
         "limit_hours": 48.0,
         "observation_time": "2026-12-24",
         "status": "stale"
       },
       {
-        "age_hours": 50.805153835000006,
+        "age_hours": 73.37516340277777,
         "group": "DGS2",
         "limit_hours": 48.0,
         "observation_time": "2026-12-24",
         "status": "stale"
       },
       {
-        "age_hours": 50.805153835000006,
+        "age_hours": 73.37516340277777,
         "group": "DGS10",
         "limit_hours": 48.0,
         "observation_time": "2026-12-24",
         "status": "stale"
       },
       {
-        "age_hours": 194.805153835,
+        "age_hours": 217.3751634027778,
         "group": "DTWEXBGS_or_DTWEXB",
         "limit_hours": 216.0,
         "observation_time": "2026-12-18",
-        "status": "fresh"
+        "status": "stale"
       }
     ],
     "monitoring": {
