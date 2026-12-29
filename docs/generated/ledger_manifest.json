@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_at": "2026-12-29T23:02:33+00:00",
+  "baseline_at": "2026-12-29T23:55:49+00:00",
   "files": {
     "calibration/benchmark_ledger.csv": "6a23056eeca872c5a9a07b985d953c32bf768b5eed390719588e5d0385aef7fb",
     "calibration/corrections.csv": "cf777217ef95d01838e8b636fc35dcea4373ed49c155dab59ea87368bccd6bb3",
@@ -618,8 +618,8 @@
     "data/statistics/ipo/reference_batch_receipts/ritter_tech_ipo_2025_f1c1285a4f9cbf36.json": "67bcb8bef1a9efddf41f331cf6617dd7c9333d2eb4b852f89cc5e6af557d737d",
     "data/statistics/ipo/reference_batch_status.json": "baeae2092ce779aaeb1392d1748bf99b2f4ec2614f811c55527a70ea25a2f0b8",
     "data/timeseries/ledgers/forecasts.jsonl": "513ad36eee53da7b798689f2bfacf24fa6c32e0fdaea22fd569025bd36890c65",
-    "data/timeseries/ledgers/observation_chunks.jsonl": "daabe38e0cacc7a40998d6398f6a70393513cbaa27051752672a59c1f85b65bf",
-    "data/timeseries/ledgers/raw_receipts.jsonl": "c862a1da1a31dade77578e8ab6afb6b2e40a29fc64963b469e8513dfc340832f",
+    "data/timeseries/ledgers/observation_chunks.jsonl": "25058408a5d0d00a3256a17325a32ac4898623a07036023c15cb94dc88c967e6",
+    "data/timeseries/ledgers/raw_receipts.jsonl": "58f12f54d9605526f6193d83372c53b7b5f79af62032b0ffdb65267e89f8505b",
     "data/timeseries/models/ts-fit-hold-01dead0338262acc3f7e184a.json": "a64c19de045ecb07627d87a297ebe4c9b7f960a28df810a7b661c8276354418b",
     "data/timeseries/models/ts-fit-hold-44ab18b49d779cf14b09efb0.json": "0288b42ef2d61e229a414d0c792ba9759ea59392c76c08efb534878f4b7c4b7e",
     "data/timeseries/models/ts-fit-hold-44fb8706a963cc9edc235b97.json": "2768f88daf853c77614cfba6036b29482ed610146b36f6a141b0d7369aad74c8",
