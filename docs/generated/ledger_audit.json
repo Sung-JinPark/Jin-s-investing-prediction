@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T07:43:37+00:00",
+  "generated_at": "2026-12-29T08:51:47+00:00",
   "market_cutoff": "2026-12-28",
   "summary": {
     "accumulating": 89,
@@ -1820,7 +1820,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-29",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -1830,7 +1830,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "count": 1
         }
       ]
