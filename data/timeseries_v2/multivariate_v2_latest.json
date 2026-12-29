@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-24",
-  "content_hash": "bc4b9bce557da38f7c219fb8c89907243479d8c0c0669d5af0e5434eb78ecb1e",
+  "content_hash": "d6f95163de970bfd7b4e8a22ec90351ede1b5b7e9574b1f25b32e3b6fb8e5421",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 94.61361111111111,
+          "age_hours": 98.7461111111111,
           "available_at": "2026-12-25T07:06:14+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-24",
@@ -29,7 +29,7 @@
           "status": "stale"
         },
         {
-          "age_hours": 94.61361111111111,
+          "age_hours": 98.7461111111111,
           "available_at": "2026-12-25T07:06:09+00:00",
           "group": "VIX",
           "observation_time": "2026-12-24",
@@ -37,7 +37,7 @@
           "status": "stale"
         },
         {
-          "age_hours": 0.09861111111111111,
+          "age_hours": 4.231111111111111,
           "available_at": "2026-12-28T22:30:53+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-28",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 0.09861111111111111,
+          "age_hours": 4.231111111111111,
           "available_at": "2026-12-28T22:30:53+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-28",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 94.61361111111111,
+          "age_hours": 98.7461111111111,
           "available_at": "2026-12-28T22:30:57+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-24",
@@ -90,7 +90,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-28T22:36:48+00:00",
+  "knowledge_cutoff": "2026-12-29T02:44:45+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
