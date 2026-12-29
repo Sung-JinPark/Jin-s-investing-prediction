@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24",
+ "as_of": "2026-12-28",
  "backfill": {
   "effective_from": "2026-10-22",
   "unfillable": []
@@ -7,155 +7,155 @@
  "cells": {
   "rv_h21": {
    "band80": [
-    0.982537,
-    0.99448
+    0.982013,
+    0.99425
    ],
    "clim_base_rate": 0.670848,
    "derived_layer": "raw",
    "episode_sample": "ok",
    "h": 21,
    "model": "persistence_pb",
-   "p": 0.988509,
-   "p_raw": 0.988509,
+   "p": 0.988131,
+   "p_raw": 0.988131,
    "reliability": "good",
-   "se_raw": 0.004659,
+   "se_raw": 0.004774,
    "target": "rv_exceedance",
    "theta": 0.1694
   },
   "rv_h5": {
    "band80": [
-    0.99836,
-    0.999173
+    0.998261,
+    0.999119
    ],
    "clim_base_rate": 0.552434,
    "derived_layer": "raw",
    "episode_sample": "ok",
    "h": 5,
    "model": "persistence_pb",
-   "p": 0.998766,
-   "p_raw": 0.998766,
+   "p": 0.99869,
+   "p_raw": 0.99869,
    "reliability": "good",
-   "se_raw": 0.000317,
+   "se_raw": 0.000335,
    "target": "rv_exceedance",
    "theta": 0.1694
   },
   "rv_h63": {
    "band80": [
-    0.974268,
-    0.991861
+    0.973866,
+    0.99166
    ],
    "clim_base_rate": 0.876474,
    "derived_layer": "raw",
    "episode_sample": "thin",
    "h": 63,
    "model": "persistence_pb",
-   "p": 0.983064,
-   "p_raw": 0.983064,
+   "p": 0.982763,
+   "p_raw": 0.982763,
    "reliability": "weak",
-   "se_raw": 0.006864,
+   "se_raw": 0.006942,
    "target": "rv_exceedance",
    "theta": 0.1694
   },
   "vix25_h21": {
    "K": 25,
    "band80": [
-    0.041101,
-    0.095508
+    0.053844,
+    0.117021
    ],
    "clim_base_rate": 0.419468,
    "derived_layer": "raw",
    "episode_sample": "thin",
    "h": 21,
    "model": "persistence_pb",
-   "p": 0.068305,
-   "p_raw": 0.068305,
+   "p": 0.085432,
+   "p_raw": 0.085432,
    "reliability": "good",
-   "se_raw": 0.021227,
+   "se_raw": 0.024648,
    "target": "vix_touch"
   },
   "vix25_h5": {
    "K": 25,
    "band80": [
-    0.00365,
-    0.00763
+    0.005331,
+    0.010713
    ],
    "clim_base_rate": 0.307616,
    "derived_layer": "raw",
    "episode_sample": "ok",
    "h": 5,
    "model": "persistence_pb",
-   "p": 0.00564,
-   "p_raw": 0.00564,
+   "p": 0.008022,
+   "p_raw": 0.008022,
    "reliability": "good",
-   "se_raw": 0.001553,
+   "se_raw": 0.0021,
    "target": "vix_touch"
   },
   "vix25_h63": {
    "K": 25,
    "band80": [
-    0.222861,
-    0.382048
+    0.262425,
+    0.423749
    ],
    "clim_base_rate": 0.607893,
    "derived_layer": "raw",
    "episode_sample": "thin",
    "h": 63,
    "model": "persistence_pb",
-   "p": 0.302454,
-   "p_raw": 0.302454,
+   "p": 0.343087,
+   "p_raw": 0.343087,
    "reliability": "weak",
-   "se_raw": 0.062107,
+   "se_raw": 0.062941,
    "target": "vix_touch"
   },
   "vix30_h21": {
    "K": 30,
    "band80": [
-    0.013082,
-    0.042873
+    0.016341,
+    0.050229
    ],
    "clim_base_rate": 0.251882,
    "derived_layer": "raw",
    "episode_sample": "thin",
    "h": 21,
    "model": "persistence_pb",
-   "p": 0.027978,
-   "p_raw": 0.027978,
+   "p": 0.033285,
+   "p_raw": 0.033285,
    "reliability": "good",
-   "se_raw": 0.011623,
+   "se_raw": 0.013221,
    "target": "vix_touch"
   },
   "vix30_h5": {
    "K": 30,
    "band80": [
-    0.001109,
-    0.00268
+    0.001496,
+    0.003484
    ],
    "clim_base_rate": 0.178198,
    "derived_layer": "raw",
    "episode_sample": "thin",
    "h": 5,
    "model": "persistence_pb",
-   "p": 0.001895,
-   "p_raw": 0.001895,
+   "p": 0.00249,
+   "p_raw": 0.00249,
    "reliability": "good",
-   "se_raw": 0.000613,
+   "se_raw": 0.000776,
    "target": "vix_touch"
   },
   "vix30_h63": {
    "K": 30,
    "band80": [
-    0.069864,
-    0.170639
+    0.083765,
+    0.192155
    ],
    "clim_base_rate": 0.406971,
    "derived_layer": "raw",
    "episode_sample": "thin",
    "h": 63,
    "model": "persistence_pb",
-   "p": 0.120252,
-   "p_raw": 0.120252,
+   "p": 0.13796,
+   "p_raw": 0.13796,
    "reliability": "weak",
-   "se_raw": 0.039317,
+   "se_raw": 0.042288,
    "target": "vix_touch"
   }
  },
@@ -165,14 +165,14 @@
   "path": "data/timeseries_v13/vol/champion_coefficients.json",
   "sha256": "1a85785056738775f732531dc442616908e20ca0f356187eb5fd1adb614b3ac1"
  },
- "content_hash": "dbcd02130d2b840ef9a417dfb41f9ef0f5ba8498d22dcd5db751a97dd8e71cd1",
+ "content_hash": "ed07858f2972f5daad4501a6956ef7972c3e64045c4bb2f37b5a77bab3f893c2",
  "footnote": "설계창(2007-2014) 스킬 · 홀드아웃 미검증 · 참고 의견 — 매매 신호 아님. 80% 대역은 계수 불확실성(델타법)이며 보정 대역이 아니다.",
  "freshness": {
-  "as_of": "2026-12-24",
-  "evaluated_at": "2026-12-28T22:33:14+00:00",
+  "as_of": "2026-12-28",
+  "evaluated_at": "2026-12-29T10:16:33+00:00",
   "last_completed_session": "2026-12-28",
   "max_missing_sessions": 1,
-  "missing_sessions": 1,
+  "missing_sessions": 0,
   "rule": "nyse_trading_calendar",
   "status": "fresh"
  },
@@ -185,12 +185,12 @@
   "reasons": []
  },
  "inputs": {
-  "rv21_ann": 0.2630292966080569,
-  "rv21_ann_ewma21": 0.3527343656863139,
-  "vix_close": 14.82,
-  "vix_close_ewma21": 20.363530323715093
+  "rv21_ann": 0.26211414682452444,
+  "rv21_ann_ewma21": 0.34449616397160576,
+  "vix_close": 15.43,
+  "vix_close_ewma21": 19.91502756701372
  },
- "knowledge_cutoff": "2026-12-28T22:33:14+00:00",
+ "knowledge_cutoff": "2026-12-29T10:16:33+00:00",
  "model_id": "event_probability.volatility_v13",
  "model_version": 13,
  "probability_space": "research_volatility_v13_base_rate",
