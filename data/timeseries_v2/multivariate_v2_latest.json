@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-24",
-  "content_hash": "176b8205fe410a3df4983056babed4b1957c5308a78b86878646c19e4d45ea93",
+  "content_hash": "df5457134e2bb402a053f7034d776492c59b64af58d959ec699617cba89d0618",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 11.648888888888889,
+          "age_hours": 16.342777777777776,
           "available_at": "2026-12-30T11:20:12.663226+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-29",
@@ -29,7 +29,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 11.648888888888889,
+          "age_hours": 16.342777777777776,
           "available_at": "2026-12-30T03:45:30.960602+00:00",
           "group": "VIX",
           "observation_time": "2026-12-29",
@@ -37,7 +37,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 13.965555555555556,
+          "age_hours": 18.659444444444443,
           "available_at": "2026-12-29T21:40:59+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-29",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 13.965555555555556,
+          "age_hours": 18.659444444444443,
           "available_at": "2026-12-29T21:40:59+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-29",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 131.64888888888888,
+          "age_hours": 136.34277777777777,
           "available_at": "2026-12-28T22:30:57+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-24",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-30T11:38:55+00:00",
+  "knowledge_cutoff": "2026-12-30T16:20:33+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
