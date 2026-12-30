@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T23:55:49+00:00",
+  "generated_at": "2026-12-30T07:21:08+00:00",
   "market_cutoff": "2026-12-29",
   "summary": {
     "accumulating": 90,
@@ -354,9 +354,9 @@
       "cadence": "trading_daily",
       "criticality": "high",
       "status": "stalled",
-      "file_count": 92,
+      "file_count": 93,
       "row_count": null,
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-29",
       "expected_date": "2026-12-28",
       "settle_hours": 18,
       "missing_trading_days": [
@@ -443,6 +443,10 @@
         {
           "date": "2026-12-28",
           "count": 86
+        },
+        {
+          "date": "2026-12-29",
+          "count": 87
         }
       ]
     },
@@ -455,7 +459,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-29",
       "expected_date": "2026-12-28",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -465,7 +469,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "count": 1
         }
       ]
@@ -1101,8 +1105,8 @@
       "criticality": "high",
       "status": "accumulating",
       "file_count": 1,
-      "row_count": 255,
-      "latest_date": "2026-12-28",
+      "row_count": 258,
+      "latest_date": "2026-12-29",
       "expected_date": "2026-12-28",
       "settle_hours": 18,
       "missing_trading_days": [],
@@ -1170,6 +1174,10 @@
         {
           "date": "2026-12-28",
           "count": 85
+        },
+        {
+          "date": "2026-12-29",
+          "count": 86
         }
       ]
     },
@@ -1280,10 +1288,6 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-11-29",
-          "count": 9
-        },
-        {
           "date": "2026-11-30",
           "count": 10
         },
@@ -1384,9 +1388,9 @@
       "cadence": "monthly",
       "criticality": "medium",
       "status": "accumulating",
-      "file_count": 87,
+      "file_count": 88,
       "row_count": null,
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-29",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -1454,6 +1458,10 @@
         {
           "date": "2026-12-28",
           "count": 86
+        },
+        {
+          "date": "2026-12-29",
+          "count": 87
         }
       ]
     },
@@ -1464,9 +1472,9 @@
       "cadence": "monthly",
       "criticality": "medium",
       "status": "accumulating",
-      "file_count": 87,
+      "file_count": 88,
       "row_count": null,
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-29",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -1534,6 +1542,10 @@
         {
           "date": "2026-12-28",
           "count": 86
+        },
+        {
+          "date": "2026-12-29",
+          "count": 87
         }
       ]
     },
@@ -1653,10 +1665,6 @@
       "duplicate_rows": 0,
       "reversed_timestamps": 0,
       "growth_last_30d": [
-        {
-          "date": "2026-11-29",
-          "count": 112
-        },
         {
           "date": "2026-11-30",
           "count": 113
@@ -1856,7 +1864,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-29",
+      "latest_date": "2026-12-30",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -1866,7 +1874,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "count": 1
         }
       ]
@@ -2249,7 +2257,7 @@
       "status": "accumulating",
       "file_count": 1,
       "row_count": null,
-      "latest_date": "2026-12-29",
+      "latest_date": "2026-12-30",
       "expected_date": null,
       "settle_hours": null,
       "missing_trading_days": [],
@@ -2259,7 +2267,7 @@
       "reversed_timestamps": 0,
       "growth_last_30d": [
         {
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "count": 1
         }
       ]

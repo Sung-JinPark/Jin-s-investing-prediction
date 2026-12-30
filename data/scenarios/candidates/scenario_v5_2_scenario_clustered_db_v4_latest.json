@@ -39880,12 +39880,12 @@
     "archive": "not_opened_for_write"
   },
   "model_content_sha256": "4229de77b179171c145c0585c0fcba1d5a4147767e264aaceb41011fd5631ec8",
-  "generated_at": "2026-12-29T23:55:09+00:00",
+  "generated_at": "2026-12-30T07:20:28+00:00",
   "build_receipt": {
     "artifact_type": "scenario_v5_2_research_candidate",
     "candidate_id": "scenario_v5_2_scenario_clustered_db_v4",
     "model_content_sha256": "4229de77b179171c145c0585c0fcba1d5a4147767e264aaceb41011fd5631ec8",
-    "generated_at": "2026-12-29T23:55:09+00:00",
+    "generated_at": "2026-12-30T07:20:28+00:00",
     "source_hashes": {
       "data/raw/macro/bls_empsit_2026_07_20260807_browser_capture.txt": "9277c5da5507eda6689f9ae5a7d41063a105c3f5f03e84a33e31fc6b55b5dc79",
       "data/normalized/macro/bls_empsit_2026_07_20260807.json": "a86bd117ccb90081ae95cb59f1be7c51c59fa9061ef5023d8a11fdb0d3d0b035",
@@ -40341,9 +40341,10 @@
         "data/cross_asset/archive/2026-12-23.json": "5b1d02256ffe48e25953228c320ebe7684d6908ff2aec75ffdb8e9f7e5c8ad83",
         "data/cross_asset/archive/2026-12-24.json": "40e6ad462221f35fb5e4c8f37ef14f94b5795132e8cc55b4e485ecbba9c06836",
         "data/cross_asset/archive/2026-12-28.json": "965a067d69b4673dcfe1653acacc2f0df2929dc03ab81802e2e0c20e3c680b4a",
-        "data/cross_asset/cross_asset_latest.json": "965a067d69b4673dcfe1653acacc2f0df2929dc03ab81802e2e0c20e3c680b4a",
+        "data/cross_asset/archive/2026-12-29.json": "6b042072919af2fd8c9d97632d6fb747bd13e9f4ed39536b27f01f15572c64bd",
+        "data/cross_asset/cross_asset_latest.json": "6b042072919af2fd8c9d97632d6fb747bd13e9f4ed39536b27f01f15572c64bd",
         "data/cross_asset/path_tracking.csv": "1c39695f8dfbc89f0f9b25d8754aca3e103d5f883137f274df01a59e585c5453",
-        "data/cross_asset/path_tracking_v2.csv": "9cca87e930a615c5dcca3c8bf8a02f043ee662b3a37507cb11becf4c7b005d51",
+        "data/cross_asset/path_tracking_v2.csv": "7afef2cc60cc566af235b62ead81496a420d9dc710a51e5414e3c8f84baefddd",
         "data/cross_asset/receipts/2026-07-31_0f40b3636e5e.json": "b5dc815b2eac1b0a46dcbe10c7a8f21350f9e34ec37eb4abbb09f88023b4595c",
         "data/cross_asset/receipts/2026-07-31_ab2ab50e4cca.json": "c9d22350ab144bf7371618a6a63f205cf619df5b79a1aca7cf6d8394d14f8e64",
         "data/cross_asset/receipts/2026-07-31_b1e7c681fd2b.json": "c1d0e76d97e657c1fb31fd29df95c7251dcc6d9bf73ec1c4710f8353e043a5c7",
@@ -40436,6 +40437,7 @@
         "data/cross_asset/receipts/2026-12-23_0a816ac216e5.json": "260c59f01eec14ed21f4d58022e1af3313c7a86903d2be4faeb4185e5e2032af",
         "data/cross_asset/receipts/2026-12-24_c138f8789032.json": "7fcf095f97c650cc19308952d1069fcdc084cb6d478a42c419cab9df32bb6e73",
         "data/cross_asset/receipts/2026-12-28_a5bfc62ccb54.json": "6b342c32b98017a4dc209fc392ec1c8c12e904020112f3889261a587b659879a",
+        "data/cross_asset/receipts/2026-12-29_edb8d54afbca.json": "ff016c70d4c8b2d1fe3fec1bdd9538eac1616896c521391f1b082d5d91dc1f8f",
         "data/ai_capital_cycle/ai_regime_latest.json": "7614bf197a7944a9695f09ee8d0cbc637f25b8fd4ef02de85e2cf12155a63a60",
         "data/ai_capital_cycle/canonical_segment_map.yaml": "e21be70a85473fd2d7c185b6a8c276f7266d5111142bc1a46a4928609b1d356c",
         "data/ai_capital_cycle/circular_finance_candidates.csv": "5801a917659c430654829d4d60a50944933d289958c0b1f606c2548a23d42b65",
@@ -40459,15 +40461,15 @@
         "data/ai_capital_cycle/segment_filing_accessions_latest.json": "f03243db385a2a6697026e7120eadd5327c009c717764ae5e56ac3b50a5745d8"
       },
       "missing_roots": [],
-      "manifest_sha256": "a113245616217d246fa1a4905f5cbea3aa278845d62e2360f8e4b5efc1ed6942"
+      "manifest_sha256": "435f3100cc1161b6cb1f6b326a8dd0d8fd98b93d7f59b63505b549f86e992def"
     },
     "build_context": {
-      "head": "10ac844b0beaabe91c5b7bd829c4e150d3f044d3",
+      "head": "1ff1a58586d0c79f722ed4b830e193a46dcbb7f6",
       "branch": "main",
-      "dirty": false,
-      "status_entry_count": 0,
+      "dirty": true,
+      "status_entry_count": 8,
       "python": "3.12.16"
     }
   },
-  "build_receipt_sha256": "9c98929d7a86e271db50fa70e6f7665a38124ccdf6e2948e56650c0f1e5f24af"
+  "build_receipt_sha256": "cc27213ef6b0d56fe761fd8a368e35938d45727ab35182bd1a4fae1ad90e28be"
 }
