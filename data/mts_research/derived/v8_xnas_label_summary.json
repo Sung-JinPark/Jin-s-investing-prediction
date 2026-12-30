@@ -140,12 +140,12 @@
     "policy": "아카이브 날짜를 달력으로 쓰지 않는다 — 비세션 행은 무시하고 목록으로만 보고",
     "window": [
       "1995-01-03",
-      "2026-12-28"
+      "2026-12-29"
     ],
     "xnas_sessions_missing_nasdaqcom": [],
     "xnas_sessions_missing_nasdaqcom_since_first_origin": []
   },
-  "as_of_session": "2026-12-28",
+  "as_of_session": "2026-12-29",
   "bootstrap": {
     "caveats": [
       "serial overlap ignored — 주간 원점의 h21 창은 약 16/21 세션이 겹친다. 원점 i.i.d. 복원추출이라 CI 가 좁게 나올 수 있다(설계 §1.1 은 h21 에 블록 부트스트랩)",
@@ -700,26 +700,26 @@
       "status": "checked",
       "window": [
         "2025-01-01",
-        "2028-02-21"
+        "2028-02-22"
       ]
     },
     "daily6m": {
       "mismatches": [],
-      "n_dates": 51,
-      "n_forecasts": 46,
-      "n_rows": 1151,
+      "n_dates": 52,
+      "n_forecasts": 47,
+      "n_rows": 1198,
       "status": "checked"
     },
     "diagnostics_chain": {
       "error": null,
       "ok": true,
-      "rows": 80
+      "rows": 81
     },
     "failed_checks": [],
     "status": "PASS",
     "v13": {
       "mismatches": [],
-      "n": 429,
+      "n": 438,
       "status": "checked"
     },
     "v8": {
@@ -862,14 +862,14 @@
   "ledger": {
     "fresh_rows_covered": true,
     "path": "data/mts_research/ledgers/v8_xnas_label_diagnostics.jsonl",
-    "rows": 80,
+    "rows": 81,
     "rows_by_stage": {
-      "provisional": 26,
+      "provisional": 27,
       "reconciled": 54
     }
   },
-  "n": 57,
-  "n_dates": 45,
+  "n": 58,
+  "n_dates": 46,
   "n_origins": 19,
   "network_fetch_enabled": false,
   "notice": "참고 의견, 매매 신호 아님",
@@ -877,7 +877,7 @@
     "pending_archive": [],
     "resolved": 54,
     "rows_by_stage": {
-      "provisional": 3,
+      "provisional": 4,
       "reconciled": 54
     },
     "total": 76,
@@ -893,7 +893,7 @@
         "grid_target_session": "2026-12-29",
         "h": 63,
         "ledger_resolution_eta": "2027-01-05T03:10:00+00:00",
-        "official_resolution_status": "pending_grid",
+        "official_resolution_status": "pending_h10",
         "origin": "2026-09-25",
         "state": "provisional",
         "xnas_target_session": "2026-12-24"
@@ -1006,9 +1006,9 @@
         "grid_target_session": "2026-12-29",
         "h": 21,
         "ledger_resolution_eta": "2027-01-05T03:10:00+00:00",
-        "official_resolution_status": "pending_grid",
+        "official_resolution_status": "pending_h10",
         "origin": "2026-11-27",
-        "state": "target_open",
+        "state": "provisional",
         "xnas_target_session": "2026-12-29"
       },
       {
@@ -1247,16 +1247,16 @@
         "h21": {
           "bootstrap_valid_draws": 5000,
           "ci90": [
-            -0.06554884064187495,
-            0.002054185694877516
+            -0.07747094943239644,
+            -0.007858622162064672
           ],
-          "cov80": 0.7142857142857143,
-          "n": 14,
-          "n_origins": 14,
-          "pit_mean": 0.28928571428571426,
-          "skill": -0.03733236600386203,
+          "cov80": 0.7333333333333333,
+          "n": 15,
+          "n_origins": 15,
+          "pit_mean": 0.30533333333333335,
+          "skill": -0.0460381301198578,
           "sufficiency": "ok",
-          "up_brier_mean": 0.3382035714285715,
+          "up_brier_mean": 0.32478333333333337,
           "wins": 5
         },
         "h5": {
@@ -1278,19 +1278,19 @@
         "mean_h1_h5_h21": {
           "bootstrap_valid_draws": 5000,
           "ci90": [
-            -0.07356517463059181,
-            -0.008760995577368567
+            -0.08020343330111675,
+            -0.00975959650930048
           ],
           "insufficient_horizons": [],
-          "n": 51,
+          "n": 52,
           "n_by_h": {
             "h1": 19,
-            "h21": 14,
+            "h21": 15,
             "h5": 18
           },
           "n_origins": 19,
           "note": "같은 basis 안의 지평 단순 평균 — basis 간 평균은 금지",
-          "skill": -0.03747809505339683,
+          "skill": -0.040380016425395425,
           "sufficiency": "ok"
         }
       },
