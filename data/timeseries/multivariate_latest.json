@@ -1,7 +1,7 @@
 {
-  "artifact_path": "data/timeseries/runs/ts-159f84d01b2403076178.json",
-  "content_hash": "024d53663c4073e7a00f2ae607bf9cf98bc2cc8c0fe7d8b25137e1fc773f7735",
+  "artifact_path": "data/timeseries/runs/ts-7299b329459d94916b46.json",
+  "content_hash": "e58b353d3cf4e1d94c5dbd587d6838ef856ee124316b8bcf07a0c460497c3f77",
   "derived_pointer": true,
-  "forecast_id": "ts-159f84d01b2403076178",
+  "forecast_id": "ts-7299b329459d94916b46",
   "schema_version": 1
 }
