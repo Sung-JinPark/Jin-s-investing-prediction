@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-24",
-  "content_hash": "a9cb0821971b0a510a7e6be4f9085fc7c0a5575b5a55c05ec4d10a5177ab0920",
+  "content_hash": "703ecfabf94309fe12712b288b7e2c3fc551baa368444b2c229fb5f7b23aa7b7",
   "data_summary": {
     "candidate": "C1",
     "data_grades": [
@@ -21,7 +21,7 @@
     "required_market_freshness": {
       "groups": [
         {
-          "age_hours": 24.4325,
+          "age_hours": 27.233333333333334,
           "available_at": "2026-12-30T11:20:12.663226+00:00",
           "group": "NASDAQCOM",
           "observation_time": "2026-12-29",
@@ -29,15 +29,15 @@
           "status": "fresh"
         },
         {
-          "age_hours": 24.4325,
-          "available_at": "2026-12-30T03:45:30.960602+00:00",
+          "age_hours": 3.2333333333333334,
+          "available_at": "2026-12-31T03:06:30+00:00",
           "group": "VIX",
-          "observation_time": "2026-12-29",
+          "observation_time": "2026-12-30",
           "selected_series": "VIX",
           "status": "fresh"
         },
         {
-          "age_hours": 1.845,
+          "age_hours": 4.645833333333333,
           "available_at": "2026-12-30T22:35:14+00:00",
           "group": "DGS2",
           "observation_time": "2026-12-30",
@@ -45,7 +45,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 1.845,
+          "age_hours": 4.645833333333333,
           "available_at": "2026-12-30T22:35:14+00:00",
           "group": "DGS10",
           "observation_time": "2026-12-30",
@@ -53,7 +53,7 @@
           "status": "fresh"
         },
         {
-          "age_hours": 144.4325,
+          "age_hours": 147.23333333333332,
           "available_at": "2026-12-28T22:30:57+00:00",
           "group": "DTWEXBGS_or_DTWEXB",
           "observation_time": "2026-12-24",
@@ -86,7 +86,7 @@
       "필수 시장 입력 48시간 SLA 초과: DTWEXBGS_or_DTWEXB"
     ]
   },
-  "knowledge_cutoff": "2026-12-31T00:25:56+00:00",
+  "knowledge_cutoff": "2026-12-31T03:13:59+00:00",
   "model_id": "shadow.mf_dfm_ridge_varx_v2",
   "model_version": 2,
   "probability_space": "research_timeseries_v2_conditional",
