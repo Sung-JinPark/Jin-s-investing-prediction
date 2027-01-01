@@ -362,3 +362,4 @@
 {"observed_date": "2026-12-30", "fetched_at": "2026-12-29T22:59:55+00:00", "value": 49, "band": "neutral", "band_label": "중립", "source_label": "Stock Market Fear and Greed Index", "source_url": "https://feargreedmeter.com/", "http_status": 200}
 {"observed_date": "2026-12-31", "fetched_at": "2026-12-30T22:55:17+00:00", "value": 44, "band": "fear", "band_label": "공포", "source_label": "Stock Market Fear and Greed Index", "source_url": "https://feargreedmeter.com/", "http_status": 200}
 {"observed_date": "2027-01-01", "fetched_at": "2026-12-31T22:59:27+00:00", "value": 41, "band": "fear", "band_label": "공포", "source_label": "Stock Market Fear and Greed Index", "source_url": "https://feargreedmeter.com/", "http_status": 200}
+{"observed_date": "2027-01-02", "fetched_at": "2027-01-01T22:57:41+00:00", "value": 41, "band": "fear", "band_label": "공포", "source_label": "Stock Market Fear and Greed Index", "source_url": "https://feargreedmeter.com/", "http_status": 200}

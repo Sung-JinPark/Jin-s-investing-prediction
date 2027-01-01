@@ -2,9 +2,9 @@
   "session_date": "2026-12-31",
   "close": 24493.17,
   "previous_close": 24729.82,
-  "market_status": "Global Trading Session",
+  "market_status": "Closed",
   "source": "Nasdaq quote API (COMP)",
   "source_url": "https://api.nasdaq.com/api/quote/COMP/info?assetclass=index",
-  "fetched_at": "2026-12-31T23:49:23+00:00",
+  "fetched_at": "2027-01-01T22:57:40+00:00",
   "display_only": true
 }
