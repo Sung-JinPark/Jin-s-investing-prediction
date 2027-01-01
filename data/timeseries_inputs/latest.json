@@ -1,13 +1,13 @@
 {
-  "bundle_id": "ts-inputs-474fd4306b191caef033a1ad",
-  "capture_completed_at": "2026-12-31T21:25:25.454397+00:00",
+  "bundle_id": "ts-inputs-5e40ffc92343a61a62894e90",
+  "capture_completed_at": "2027-01-01T02:11:21.906610+00:00",
   "changed": true,
-  "checked_at": "2026-12-31T21:27:10.687021+00:00",
-  "content_hash": "99bbc8cf42754e9b2a93892b7c0c127a939fcb120523aaf9392038c5b4cae75c",
+  "checked_at": "2027-01-01T02:13:05.707627+00:00",
+  "content_hash": "a0b00d3fad844b18a6fd38de418c98e137d1243b26a7f3325a4bd3326107a6a1",
   "contract_id": "timeseries_inputs_refresh_v1",
   "eligibility_changed": true,
-  "eligibility_hash": "c5655e81acb26e29f4023e5855e3b2b21a52384ce33291b33486236f2002f444",
-  "eligibility_status": "ready",
+  "eligibility_hash": "52bbe41928a7dbd5574d5403097c9db924cde2bb15619ef6c46655e88f7fa3aa",
+  "eligibility_status": "hold",
   "eligible_native_latest": {
     "DGS2": {
       "available_at": "2026-12-31T04:59:59+00:00",
@@ -52,16 +52,24 @@
   },
   "expected_session": "2026-12-31",
   "native_watermarks": {
-    "DGS2": "2026-12-31T21:25:22.514454+00:00",
-    "DTWEXBGS": "2026-12-31T21:25:23.888512+00:00",
-    "NASDAQCOM": "2026-12-31T21:25:20.604971+00:00",
-    "T10Y2Y": "2026-12-31T21:25:23.367121+00:00",
-    "VIXCLS": "2026-12-31T21:25:21.602619+00:00"
+    "DGS2": "2027-01-01T02:11:19.116859+00:00",
+    "DTWEXBGS": "2027-01-01T02:11:20.653715+00:00",
+    "NASDAQCOM": "2027-01-01T02:11:17.229050+00:00",
+    "T10Y2Y": "2027-01-01T02:11:20.145496+00:00",
+    "VIXCLS": "2027-01-01T02:11:17.869197+00:00"
   },
-  "publication_allowed": true,
+  "publication_allowed": false,
   "schema_version": 1,
   "semantic_changed": true,
-  "source_failures": [],
+  "source_failures": [
+    {
+      "http_status": 404,
+      "reason": "HTTPError",
+      "series_id": "DGS2_DGS10",
+      "source_id": "us_treasury_yield_archive",
+      "stage": "market_treasury"
+    }
+  ],
   "source_status": [
     {
       "series_id": "NASDAQCOM",
@@ -73,7 +81,7 @@
     },
     {
       "series_id": "DGS2",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "series_id": "T10Y2Y",
@@ -84,5 +92,5 @@
       "status": "fresh"
     }
   ],
-  "status": "ready"
+  "status": "hold"
 }
