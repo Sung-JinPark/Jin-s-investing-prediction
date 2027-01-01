@@ -25,7 +25,7 @@
       "h63": "insufficient"
     }
   },
-  "as_of_session": "2026-12-30",
+  "as_of_session": "2026-12-31",
   "bases": {
     "ledger_grid": {
       "cohort": "resolved_ledger_rows",
@@ -2477,7 +2477,7 @@
     }
   },
   "display_only": true,
-  "input_fingerprint": "2c83db80d2771032e4f460e40845e867aa7c2699a43410a09041c4abbb45a642",
+  "input_fingerprint": "0f1782a4aa27c3c5f40f7af5587a13bd95d12dfb93195310c28dbb80efc48937",
   "label_bases": [
     "ledger_grid",
     "xnas_diagnostic_v1"
