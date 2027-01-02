@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "dataset_id": "registered_debt_offerings_v1",
-  "generated_at": "2026-12-03T02:04:43+00:00",
-  "asof": "2026-12-03",
+  "generated_at": "2027-01-02T10:15:12+00:00",
+  "asof": "2027-01-02",
   "window": {
     "start": "2025-01-01",
-    "end": "2026-12-03"
+    "end": "2027-01-02"
   },
   "gate": "D2",
   "probability_space": "reference_only",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-01",
-  "generated_at": "2026-12-03T02:04:46+00:00",
+  "asof": "2026-12-30",
+  "generated_at": "2027-01-02T10:15:15+00:00",
   "probability_space": "reference_only",
   "status": "ok",
   "contract_id": "o_entry_cohort_monthly_v1",
@@ -4853,42 +4853,42 @@
       "source": "yahoo-chart",
       "symbol": "O",
       "interval": "1d",
-      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=852076800&period2=1798934400&events=div%2Csplits",
-      "response_sha256": "46644d5d29451780fa4cbbb71dc87c3ad7680fbbbd9a39df1f85f44702b002e6",
-      "fetched_at": "2026-12-03T02:04:44+00:00"
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/O?interval=1d&period1=852076800&period2=1801526400&events=div%2Csplits",
+      "response_sha256": "0d603a122b4c1acbd440a298ac4368ea538241172b05d08a036af317459d812b",
+      "fetched_at": "2027-01-02T10:15:12+00:00"
     },
     {
       "source": "yahoo-chart",
       "symbol": "^IXIC",
       "interval": "1d",
-      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=852076800&period2=1798934400&events=div%2Csplits",
-      "response_sha256": "6c9e2a31cb690cb4b60fb87b05a835492ad4a9df61dbabf12e82da699b277dec",
-      "fetched_at": "2026-12-03T02:04:44+00:00"
+      "request_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=852076800&period2=1801526400&events=div%2Csplits",
+      "response_sha256": "1256e256a7b06eb18902af52a1e3d01a6cb01590297ed22e1964a35062f4de3c",
+      "fetched_at": "2027-01-02T10:15:13+00:00"
     },
     {
       "source": "fred_market_signals",
       "series_id": "DGS10",
       "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json&observation_start=1997-01-01",
-      "response_sha256": "34d728f481ffa6f740367289ba996e3bb448797d5d63f3f5ac01299b6e8324bd",
-      "fetched_at": "2026-12-03T02:04:44+00:00",
+      "response_sha256": "aaf281ec489c443381fc34a298b7687c9d0f51f64704f8d66272c32877a0fb01",
+      "fetched_at": "2027-01-02T10:15:13+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_market_signals",
       "series_id": "DFF",
       "request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=DFF&file_type=json&observation_start=1997-01-01",
-      "response_sha256": "2de3566b1ef858ce694eead237f5ca73506e4eb93c51971a8d4b5beb6d6e5cc6",
-      "fetched_at": "2026-12-03T02:04:45+00:00",
+      "response_sha256": "ea574277236653b2dd430164ec893119f13e315e4234ae92350c5465aff0ea50",
+      "fetched_at": "2027-01-02T10:15:14+00:00",
       "revision_vintage": "captured_current"
     },
     {
       "source": "fred_historical_event_study",
       "series_id": "BAMLH0A0HYM2",
-      "fetched_at": "2026-12-03T02:04:45+00:00",
+      "fetched_at": "2027-01-02T10:15:14+00:00",
       "revision_vintage": "captured_current",
       "primary_request_url": "https://api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&file_type=json&observation_start=1997-01-01",
-      "primary_response_sha256": "cdb9eb90407bc3f93f95c02b4ae5713a4d5db98a9f1185dec0a54fd6c8de1821",
-      "primary_coverage_start": "2023-12-04",
+      "primary_response_sha256": "e46db5003f301af4f7bf7ef398e0c6894eb7bc83ac983a48a877f678de0f6eeb",
+      "primary_coverage_start": "2024-01-02",
       "redistribution_policy": "derived_event_diagnostics_only",
       "history_status": "legacy_public_fred_capture_plus_current",
       "fallback_request_url": "https://raw.githubusercontent.com/maaurocp/Trading_Protocol/bf64e83fa4c2a6e72c37d3883476dc81bd9d2e31/data/raw/fred_BAMLH0A0HYM2.csv",
@@ -4901,5 +4901,5 @@
   ],
   "warning": "사전 등록 historical cohort이며 진입 시점·가격을 추천하지 않습니다. 현재 O 진입상태 규칙이나 미래 성과 확률이 아닙니다.",
   "entry_count": 840,
-  "entries_ref": "data/realty_income/o_entry_cohort_archive/2026-12-01.json"
+  "entries_ref": "data/realty_income/o_entry_cohort_archive/2026-12-30.json"
 }
